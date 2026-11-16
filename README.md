@@ -45,6 +45,13 @@ num arquivo só, o `textos.json` do projeto, e você escolhe:
 
 Como funciona, com exemplos: [docs/aprovacao-de-textos.md](docs/aprovacao-de-textos.md).
 
+## O painel
+
+O João não precisa do chat para produzir: há uma página privada no claude.ai onde ele pede
+o vídeo, aprova ou edita os textos, acompanha as etapas e recebe o MP4 com a legenda do
+post. A página guarda tudo num banco próprio e chama uma sessão do Claude Code para
+produzir. Como funciona e como a sessão conversa com ela: [docs/painel.md](docs/painel.md).
+
 ## Organização por assunto
 
 Cada vídeo é uma pasta em `projetos/`, com tipo, assunto, estado, textos aprovados,
@@ -84,6 +91,7 @@ Fast-Video-Master-Motion/
 ├── .claude/skills/fastvideo-master/   a skill que conduz o trabalho no Claude Code
 ├── docs/                              regras, esteira, voz, legendas, ambiente e o guia de cada tipo
 ├── nucleo/                            ferramentas comuns: projeto, textos, narração, legenda, conferência
+├── painel/                            a página do João no claude.ai
 ├── tipos/
 │   ├── palito/                        montagem dos clipes do Higgsfield
 │   ├── motion/prints/                 renderizador de prints e gráficos
@@ -115,7 +123,7 @@ geradas, o conector do Higgsfield. Montagem do ambiente: [docs/ambiente.md](docs
 | Histórias com Mapas | template aprovado em teste; falta o primeiro vídeo próprio |
 | Criativos Comerciais | em produção: 1 anúncio entregue em 2 idiomas |
 | Aprovação de textos | ferramenta pronta; ligada ao renderizador de Criativos |
-| Painel com tela | próximo passo: pedir, acompanhar e aprovar vídeos fora do chat |
+| Painel | primeira versão no ar: pedidos, aprovação de textos, biblioteca dos vídeos |
 
-Próximos passos, em ordem: ligar o `textos.json` aos renderizadores dos outros tipos,
-produzir o primeiro vídeo de Mapas, e desenhar o painel.
+Próximos passos, em ordem: produzir um vídeo inteiro pelo painel, ligar o `textos.json`
+aos renderizadores dos outros tipos, e produzir o primeiro vídeo de Mapas.

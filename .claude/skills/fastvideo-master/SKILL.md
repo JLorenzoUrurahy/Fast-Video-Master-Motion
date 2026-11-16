@@ -46,6 +46,14 @@ Siga `docs/esteira.md`. Em resumo:
 8. **Entrega** — MP4 e legenda do post (`docs/legendas.md`), sempre juntos. Registre a
    entrega no `projeto.json` e rode `python3 nucleo/projeto.py registro`.
 
+## Quando a chamada vem do painel
+
+Se a mensagem traz "Projeto do painel: <id>", o João está usando o painel e não o chat.
+Siga `docs/painel.md`: leia o projeto no banco do painel, faça só a etapa que cabe à
+produção, deixe o painel atualizado e pare quando for a vez dele. Perguntas e a folha de
+textos vão para o painel, não para a conversa. A pergunta de rota não se repete: o tipo
+já veio escolhido no pedido.
+
 ## Como falar com o João
 
 - Uma decisão por vez, no chat. Nada de documento longo para ele ler.
@@ -72,3 +80,4 @@ Siga `docs/esteira.md`. Em resumo:
 | rede, chave, fontes, Higgsfield | `docs/ambiente.md` |
 | cada tipo de vídeo | `docs/tipos/*.md` e `tipos/*/` |
 | o que já foi entregue | `registro/videos.md` |
+| painel (página do João) | `docs/painel.md`, `painel/index.html` |
