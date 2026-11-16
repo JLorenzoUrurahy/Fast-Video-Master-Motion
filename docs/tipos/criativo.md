@@ -1,0 +1,57 @@
+# Tipo D — Criativos Comerciais
+
+Anúncio curto (15 a 45 s) feito a partir do **site da empresa**: o site dá o texto, as
+imagens, a prova e a marca. Renderizado aqui, sem Higgsfield (zero crédito). Primeiro
+entregue: institucional da HATI (hatidefense.com), em português e em inglês.
+
+Ordem obrigatória (pedido do João em 15/11: "na tarefa do criativo você precisa incluir
+antes uma habilidade de entender o site e criar o roteiro perfeito"):
+
+1. **Ler o site inteiro** — `tipos/criativo/ler-site.py URL --out PASTA` grava o texto de cada
+   página, baixa as imagens, monta a `folha.jpg` numerada e o `site.json` (contatos, botões
+   de ação, números, cores e fontes da marca). Host novo = uma aprovação de rede.
+2. **Ficha e ângulo** — seguir `docs/tipos/criativo-roteiro.md`: 9 respostas com a frase do site que
+   sustenta cada uma, 2 ou 3 ângulos (público · dor · promessa · prova · ação), o João
+   escolhe um.
+3. **Roteiro** no tamanho da duração, cada bloco com a imagem da folha e o texto de tela,
+   gravado no `textos.json` do projeto. **O João aprova na íntegra ou edita** antes de narrar
+   (ver [aprovação de textos](../aprovacao-de-textos.md)).
+4. **Imagens** — a folha numerada vai para o João, que aponta as que entram e pode mandar
+   outras.
+5. Narração, montagem, legenda queimada, legenda do post. O tom, as cores e as fontes são
+   os **da marca do cliente**, não os do nosso template de conteúdo.
+
+Diferenças para os vídeos de conteúdo: aqui a chamada para ação com site ou contato **é o
+objetivo** (a regra de "sem propaganda do site" vale só para conteúdo); só entra o que o
+site afirma; cliente que o site não nomeia continua sem nome.
+
+Arquivos em `tipos/criativo/`:
+- `ler-site.py` + `folha.py` — leitura do site e folha numerada das imagens.
+- `ROTEIRO.md` — o método do site ao roteiro.
+- `prepara.py` — `imagens` reduz as fotos e gera o fundo desfocado de cada uma;
+  `palavras` transforma o `words.json` em `words.js`, aplicando as trocas.
+- `index.html` — o renderizador do anúncio (abre com `?d=pt` ou `?d=en`): foto nítida em
+  cima com movimento lento de câmera e a borda se desfazendo num fundo desfocado da
+  própria foto; rótulo dourado com linha; **a legenda é a tipografia principal**, frase a
+  frase, cada palavra entrando quando é falada; mosaico; mapa de pontos com marcadores;
+  fecho com logotipo, slogan, botão e endereço. Cores e logotipo vêm de `MARCA`.
+- `render.js PASTA IDIOMA worker total` (com tempos avulsos no fim vira prévia).
+- `cenas.js` por idioma — o plano do anúncio (exemplo completo em `projetos/2026-11-15_hati-criativo-institucional/`). **É o arquivo que
+  muda de um anúncio para outro**: `FOTOS` (tempo, imagem, foco), `ROTULOS`, `LEG`
+  (quebras de frase e palavras fortes) e `FECHO`.
+
+O que o teste da HATI ensinou:
+- Material extra do cliente (PDF de apresentação, cases) entra como **fonte**, igual ao
+  site: `pdftotext` para o texto, `pdfimages` para logotipo e gráficos (juntar a imagem
+  com a máscara para ter transparência). PDF marcado "confidencial" só sustenta a frase;
+  nome de cliente não sai dele.
+- **Sem nome de terceiro em anúncio** por padrão: prova genérica ("nos maiores eventos do
+  mundo, com os clientes mais renomados"), a não ser que o João diga que pode citar.
+- Imagem do site costuma ter 1024 px: não dá para tela cheia em 1080x1920. A foto ocupa a
+  parte de cima e se desfaz no fundo; foto deitada com gente (`modo: 'largo'`) entra
+  inteira na largura.
+- Foto real de celular destoa das editoriais: escurecer com `filtro` no `cenas.js`.
+- Duas línguas = duas narrações e dois `cenas.js` com os tempos de cada uma; as imagens e
+  o renderizador são os mesmos. Inglês usa voz nativa, fora do rodízio.
+- Layout: texto entre y 1186 e 1520, livre da interface do Reels/TikTok embaixo.
+- Sem trilha: o ambiente não tem música licenciada. Colocar o áudio na hora de postar.

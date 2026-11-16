@@ -1,0 +1,95 @@
+{
+ "titulo": "HATI — Criativo institucional",
+ "idioma": "pt",
+ "ritmo": 1.9,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-16"
+ },
+ "trocas": [
+  {
+   "escrito": "HATI",
+   "falado": "Hati"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "calm, confident, low, unhurried",
+   "fala": "Movimento é exposição. E exposição... não admite improviso.",
+   "tela": []
+  },
+  {
+   "id": "problema",
+   "tom": "measured",
+   "fala": "Proteger pessoas em ambientes complexos não pode depender de soluções genéricas.",
+   "tela": []
+  },
+  {
+   "id": "o-que-faz",
+   "tom": "confident",
+   "fala": "A HATI analisa o risco, desenha a operação, seleciona os parceiros e coordena toda a execução. Você não gerencia cinco fornecedores. Fala com um.",
+   "tela": [
+    "Não fornecemos apenas agentes",
+    "01 · Analisa",
+    "02 · Desenha",
+    "03 · Integra",
+    "04 · Coordena",
+    "Um ponto de coordenação"
+   ]
+  },
+  {
+   "id": "capacidades",
+   "tom": "steady",
+   "fala": "Segurança. Defesa. Drones. Inteligência. Tecnologia. Concierge. Seis capacidades, uma única arquitetura.",
+   "tela": [
+    "01 / 06 · Security",
+    "02 / 06 · Defense",
+    "03 / 06 · UAS & C-UAS",
+    "04 / 06 · Intelligence",
+    "05 / 06 · Technology",
+    "06 / 06 · Concierge",
+    "Uma arquitetura operacional"
+   ]
+  },
+  {
+   "id": "metodo",
+   "tom": "low, deliberate",
+   "fala": "Inteligência antes da ação.",
+   "tela": [
+    "Método"
+   ]
+  },
+  {
+   "id": "prova",
+   "tom": "proud, restrained",
+   "fala": "A HATI esteve nos maiores e mais expressivos eventos mundiais... com os mais renomados clientes.",
+   "tela": [
+    "Experiência selecionada"
+   ]
+  },
+  {
+   "id": "presenca",
+   "tom": "calm",
+   "fala": "No Brasil, nos Estados Unidos e em operações internacionais.",
+   "tela": [
+    "Presença internacional",
+    "RIO DE JANEIRO",
+    "LAS VEGAS"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "low, assured",
+   "fala": "HATI. Proteção estratégica. Execução sem improviso. Solicite sua proposta privada.",
+   "tela": [
+    "Proteção estratégica.",
+    "Execução sem improviso.",
+    "Solicitar Proposta Privada",
+    "hatidefense.com"
+   ]
+  }
+ ],
+ "historico": []
+}

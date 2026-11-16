@@ -1,0 +1,29 @@
+{
+ "id": "2026-11-12_drones-sarpas-lite-1-1-1-passo-a-passo",
+ "titulo": "SARPAS Lite 1.1.1 passo a passo",
+ "tipo": "motion",
+ "modo": "prints",
+ "assunto": "Drones",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-12",
+ "formato": "9:16",
+ "fontes": [
+  "prints do app enviados pelo João",
+  "ICA 100-40 (DECEA)"
+ ],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "135,7 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-11-12"
+  }
+ ]
+}

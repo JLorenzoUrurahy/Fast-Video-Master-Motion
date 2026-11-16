@@ -1,0 +1,26 @@
+{
+ "id": "2026-11-14_checagem-voos-suspensos-e-microsoft-ataque-coordenado",
+ "titulo": "Voos suspensos e Microsoft ataque coordenado",
+ "tipo": "motion",
+ "modo": "checagem",
+ "assunto": "Checagem",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-14",
+ "formato": "9:16",
+ "fontes": [],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "103,6 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-11-14"
+  }
+ ]
+}

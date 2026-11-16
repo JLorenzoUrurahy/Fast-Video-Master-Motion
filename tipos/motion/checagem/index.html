@@ -1,0 +1,464 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070C16;font-family:M,sans-serif;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 34%,#12203A 0%,#0B1424 46%,#060A13 100%)}
+#grid{position:absolute;inset:-80px;opacity:.5;
+  background-image:linear-gradient(rgba(0,251,250,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,251,250,.055) 1px,transparent 1px);
+  background-size:72px 72px}
+#blob{position:absolute;width:980px;height:980px;border-radius:50%;left:50px;top:340px;
+  background:radial-gradient(circle,rgba(0,251,250,.15) 0%,rgba(0,251,250,0) 66%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.55) 100%)}
+#grain{position:absolute;inset:0;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* cabecalho: rotulo, titulo (1 ou 2 linhas, tamanho ajustado) e trilha dos blocos */
+#hdr{position:absolute;left:60px;top:106px;width:960px}
+#rot{font-weight:800;font-size:32px;letter-spacing:.14em;color:#00FBFA;text-transform:uppercase;height:40px}
+#titbox{position:absolute;left:0;top:46px;width:960px;height:134px;display:flex;align-items:center}
+#tit{font-weight:900;line-height:1.04;text-transform:uppercase;width:960px}
+#med{position:absolute;left:0;top:-4000px;width:960px;font-weight:900;line-height:1.04;text-transform:uppercase;visibility:hidden}
+#trk{position:absolute;left:0;top:194px;width:960px;height:10px;display:flex;gap:10px}
+#trk i{flex:1;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+#trk i b{position:absolute;inset:0;background:#00FBFA;transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(0,251,250,.8)}
+
+/* cenas: area 960x960 em y 340..1300 (a legenda queimada fica abaixo, com --margem 380) */
+.sc{position:absolute;left:60px;top:340px;width:960px;height:960px;opacity:0;will-change:transform,opacity}
+.abs{position:absolute}
+.tile{position:absolute;border-radius:28px;background:rgba(13,21,39,.95);box-shadow:0 0 0 2px rgba(0,251,250,.45),0 18px 44px rgba(0,0,0,.5);opacity:0}
+.big{font-weight:900;line-height:.98}
+.lab{font-weight:800;font-size:27px;letter-spacing:.1em;text-transform:uppercase;color:#9FB0CC}
+.cy{color:#00FBFA}.ye{color:#FFD21F}.re{color:#FF4D5A}.gr{color:#35E08A}.am{color:#FFB020}.mu{color:#9FB0CC}
+.perg{position:absolute;left:0;width:960px;font-weight:900;font-size:52px;line-height:1.08;opacity:0}
+.selo{position:absolute;left:0;top:0;white-space:nowrap;padding:16px 30px 13px;border:8px solid currentColor;border-radius:20px;
+  font-weight:900;letter-spacing:.05em;text-transform:uppercase;text-align:center;line-height:1.08;
+  background:rgba(6,10,19,.93);box-shadow:0 0 0 5px rgba(6,10,19,.93),0 0 0 8px currentColor,0 20px 50px rgba(0,0,0,.65);transform:translate(-50%,-50%)}
+.bola{flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.bola svg{width:58%;height:58%}
+
+/* janela (e-mail, agente, painel) */
+.jan{position:absolute;border-radius:22px;background:#0F1930;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.6);transform-origin:0 0}
+.jb{height:58px;background:#17233F;display:flex;align-items:center;gap:10px;padding:0 20px;font-weight:800;font-size:24px;color:#9FB0CC;letter-spacing:.04em}
+.jb i{width:15px;height:15px;border-radius:50%;background:#33415f}.jb span{margin-left:10px}
+.jl{display:flex;align-items:center;gap:16px;padding:0 22px;height:64px;border-bottom:1px solid rgba(255,255,255,.06)}
+.jl i{flex:none;width:34px;height:34px;border-radius:50%;background:#26355A}
+.jl b{display:block;height:11px;border-radius:6px;background:#26355A}
+.jerr{position:absolute;left:26px;right:26px;top:128px;height:132px;border-radius:18px;background:#2A0F18;box-shadow:0 0 0 3px #FF4D5A,0 0 34px rgba(255,77,90,.45);display:flex;align-items:center;gap:20px;padding:0 24px}
+.jerr em{display:block;font-style:normal;font-weight:900;font-size:36px;color:#FF4D5A;letter-spacing:.06em}
+.jerr span{font-weight:800;font-size:29px;line-height:1.15}
+</style></head>
+<body><div id="stage">
+  <div id="grid"></div><div id="blob"></div>
+  <div id="hdr"><div id="rot"></div><div id="titbox"><div id="tit"></div></div><div id="med"></div><div id="trk"></div></div>
+  <div id="cenas"></div>
+  <div id="vig"></div><div id="grain"></div>
+</div>
+<script src="mapa-eua.js"></script>
+<script src="cenas.js"></script>
+<script>
+const cl = v => Math.max(0, Math.min(1, v));
+const ss = x => x * x * (3 - 2 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const el = (tag, css, html) => { const d = document.createElement(tag); if (css) d.style.cssText = css; if (html != null) d.innerHTML = html; return d; };
+const pop = (d, t, t0, dur = 0.34, de = 0.55) => { const p = cl((t - t0) / dur); d.style.opacity = cl(p * 1.7); d.style.transform = `scale(${de + (1 - de) * back(p)})`; return p; };
+const sobe = (d, t, t0, dur = 0.34, dy = 36) => { const p = cl((t - t0) / dur); d.style.opacity = p; d.style.transform = `translateY(${(1 - ss(p)) * dy}px)`; return p; };
+
+const VERM = '#FF4D5A', VERD = '#35E08A', AMAR = '#FFB020', CIAN = '#00FBFA', OURO = '#FFD21F';
+const AVIAO = 'M17 0C17-1.6 14-2.4 11-2.4L4-2.4L-3-13L-6.5-13L-2.5-2.4L-10-2.2L-13-6L-15.5-6L-14 0L-15.5 6L-13 6L-10 2.2L-2.5 2.4L-6.5 13L-3 13L4 2.4L11 2.4C14 2.4 17 1.6 17 0Z';
+const ICO = {
+  ok: '<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>',
+  ex: '<svg viewBox="0 0 24 24"><path d="M12 4.5v9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="19" r="2.3" fill="currentColor"/></svg>',
+  pausa: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></svg>',
+  volta: '<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  aviao: `<svg viewBox="-18 -16 36 32"><path d="${AVIAO}" fill="currentColor"/></svg>`,
+  carta: '<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const bola = (ico, tam, fundo, cor = '#0A1322') => `<span class="bola" style="width:${tam}px;height:${tam}px;background:${fundo};color:${cor}">${ICO[ico]}</span>`;
+const DIF = '<svg viewBox="0 0 40 40" style="height:.82em;width:.82em;vertical-align:-.07em"><path d="M6 14h28M6 26h28M27 4L13 36" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"/></svg>';
+
+// selo de classificacao: bate na tela (escala 2,5 -> 1) e treme um instante
+function selo(pai, o) {
+  const d = el('div', `position:absolute;left:${o.x}px;top:${o.y}px;width:0;height:0;opacity:0;z-index:${o.z || 6}`);
+  d.innerHTML = `<div class="selo" style="color:${o.cor};font-size:${o.fs || 54}px">${o.txt}</div>`;
+  pai.appendChild(d);
+  const rot = o.rot == null ? -6 : o.rot;
+  return (t, t0) => {
+    const u = t - t0; if (u < 0) { d.style.opacity = 0; return 0; }
+    const p = cl(u / 0.2), tr = u > 0.2 ? 0.07 * Math.exp(-(u - 0.2) * 9) * Math.sin((u - 0.2) * 36) : 0;
+    d.style.opacity = cl(u / 0.07);
+    d.style.transform = `rotate(${rot + tr * 30}deg) scale(${lerp(2.5, 1, p * p) * (1 + tr)})`;
+    return p;
+  };
+}
+// linha pontilhada que "tenta" ligar A a B (curva quadratica); buraco = trecho central que nunca fecha
+function pontilhado(svg, A, C, B, n, cor) {
+  const P = [];
+  for (let i = 0; i < n; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 6); c.setAttribute('fill', cor); svg.appendChild(c); P.push(c); }
+  return (prog, t, buraco = 0) => P.forEach((c, i) => {
+    let u = (i + (t * 0.9) % 1) / n;                       // marcha das duas pontas para o meio
+    const lado = i % 2; u = lado ? 1 - u / 2 : u / 2;       // metade sai de A, metade de B
+    const d = Math.min(u, 1 - u) * 2;                       // 0 na ponta, 1 no meio
+    const vis = d < prog * (1 - buraco) ? 1 : 0, fim = cl((prog * (1 - buraco) - d) / 0.08);
+    const x = (1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * C[0] + u * u * B[0], y = (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * C[1] + u * u * B[1];
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('opacity', vis * fim);
+  });
+}
+const janela = (tit, erro, w = 620, h = 360) => `<div class="jb"><i></i><i></i><i></i><span>${tit}</span></div>
+  ${[70, 52, 64, 44].map(p => `<div class="jl"><i></i><div style="flex:1"><b style="width:${p}%"></b><b style="width:${p * 0.6}%;margin-top:9px;opacity:.6"></b></div></div>`).join('')}
+  <div class="jerr">${bola('ex', 76, VERM, '#fff')}<span><em>ERRO</em>${erro}</span></div>`;
+// cartao de evento da linha do tempo (Microsoft / FAA)
+const evento = (dia, nome, sub, ico) => `<div style="display:flex;align-items:center;gap:20px">
+    <span style="background:${CIAN};color:#0A1322;font-weight:900;font-size:38px;border-radius:14px;padding:7px 18px 5px;white-space:nowrap">${dia} NOV</span>
+    <span class="bola" style="width:58px;height:58px;background:rgba(0,251,250,.14);color:${CIAN};margin-left:auto">${ICO[ico]}</span></div>
+  <div class="big" style="font-size:66px;margin-top:20px">${nome}</div>
+  <div style="font-weight:800;font-size:36px;line-height:1.12;margin-top:10px">${sub}</div>`;
+
+const box = document.getElementById('cenas');
+const C = window.CENAS, CAB = window.CAB;
+C.forEach((c, i) => { c.fim = i + 1 < C.length ? C[i + 1].t : window.DUR; });
+const T_FECHO = C[C.length - 1].t;
+
+const NAT = {
+  // ---------- 1. abertura: mapa, avioes param, janelas de e-mail com erro, interrogacao, selo ----------
+  abertura(c, sc) {
+    const E = window.EUA, q = c.q, K = E.cid;
+    const R = [['SEA', 'ORD'], ['LAX', 'NYC'], ['SFO', 'DEN'], ['DEN', 'ORD'], ['DFW', 'ATL'], ['ATL', 'NYC'], ['MIA', 'DCA'], ['ORD', 'BOS'], ['PHX', 'DFW'], ['MSP', 'IAH'], ['LAX', 'DFW'], ['IAH', 'MIA'], ['SEA', 'SFO'], ['DEN', 'MSP']]
+      .map(([a, b], i) => {
+        const A = K[a], B = K[b], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy);
+        let nx = -dy / L, ny = dx / L; if (ny > 0) { nx = -nx; ny = -ny; }
+        return { A, B, Cq: [(A[0] + B[0]) / 2 + nx * L * 0.2, (A[1] + B[1]) / 2 + ny * L * 0.2], p0: 0.12 + rnd(i) * 0.3, v: 0.07 + rnd(i + 40) * 0.05 };
+      });
+    let h = `<div id="mp" class="abs" style="left:0;top:0;width:975px;height:610px;transform-origin:0 0"><svg width="975" height="610" viewBox="0 0 975 610" style="overflow:visible">
+      <path d="${E.pais}" fill="#13233F" stroke="${CIAN}" stroke-width="2.4" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px rgba(0,251,250,.45))"/>
+      <path d="${E.divisas}" fill="none" stroke="rgba(0,251,250,.2)" stroke-width="1.1"/>
+      ${R.map(() => '<path class="rt" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/><path class="tr" fill="none" stroke-width="4.5" stroke-linecap="round"/>').join('')}
+      ${Object.values(K).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#fff"/>`).join('')}
+      ${R.map(() => `<g class="av"><circle class="an" r="20" fill="none" stroke="${VERM}" stroke-width="3"/><path d="${AVIAO}" transform="scale(1.35)"/></g>`).join('')}</svg></div>
+      <div id="ch1" class="tile" style="left:0;top:690px;width:960px;height:150px;display:flex;align-items:center;gap:26px;padding:0 32px;box-shadow:0 0 0 3px ${VERM},0 0 40px rgba(255,77,90,.3)">
+        ${bola('pausa', 92, VERM, '#fff')}<span><span class="big" style="display:block;font-size:50px">DECOLAGENS SUSPENSAS</span><span class="mu" style="display:block;font-weight:800;font-size:30px;margin-top:8px">em todos os aeroportos dos EUA · 13/11</span></span></div>`;
+    [['E-mail', 'Não foi possível conectar', 40, 30], ['Caixa de entrada', 'Falha ao enviar mensagem', 300, 215], ['Reuniões', 'Serviço indisponível', 110, 400]].forEach((w, i) => {
+      h += `<div class="jan jn" style="left:0;top:0;width:620px;height:360px;opacity:0" data-x="${w[2]}" data-y="${w[3]}">${janela(w[0], w[1])}</div>`;
+    });
+    h += `<div id="ch2" class="tile" style="left:0;top:800px;width:960px;height:150px;display:flex;align-items:center;gap:26px;padding:0 32px;box-shadow:0 0 0 3px ${VERM},0 0 40px rgba(255,77,90,.3)">
+        ${bola('ex', 92, VERM, '#fff')}<span><span class="big" style="display:block;font-size:50px">SERVIÇOS FORA DO AR</span><span class="mu" style="display:block;font-weight:800;font-size:30px;margin-top:8px">e-mail e reuniões da Microsoft · desde 12/11</span></span></div>
+      <div id="n1" class="abs lab" style="left:0;top:328px;width:460px;text-align:center;color:#fff;opacity:0;font-size:23px;white-space:nowrap">13/11 · voos suspensos</div>
+      <div id="n2" class="abs lab" style="left:500px;top:328px;width:460px;text-align:center;color:#fff;opacity:0;font-size:23px;white-space:nowrap">12/11 · Microsoft com falhas</div>
+      <svg id="lg" class="abs" width="960" height="960" style="left:0;top:0;overflow:visible"></svg>
+      <div id="int" class="abs big ye" style="left:330px;top:392px;width:300px;text-align:center;font-size:250px;opacity:0;text-shadow:0 0 50px rgba(255,210,31,.45)">?</div>`;
+    sc.innerHTML = h;
+    const g = id => sc.querySelector('#' + id);
+    const mp = g('mp'), RT = [...sc.querySelectorAll('.rt')], TR = [...sc.querySelectorAll('.tr')], AV = [...sc.querySelectorAll('.av')], JN = [...sc.querySelectorAll('.jn')];
+    R.forEach((r, i) => RT[i].setAttribute('d', `M${r.A}Q${r.Cq} ${r.B}`));
+    const pt = pontilhado(g('lg'), [230, 400], [480, 800], [730, 400], 34, OURO);
+    const sl = selo(sc, { x: 480, y: 800, txt: 'SEM EVIDÊNCIA<br>PÚBLICA', cor: VERM, fs: 74, rot: -5 });
+    c.draw = t => {
+      // avioes: andam, desaceleram e param em q.para
+      const a = q.para - 0.55, m = 3 + (t <= a ? t : t >= q.para ? a + 0.275 : a + (t - a) - (t - a) * (t - a) / 1.1);
+      const parado = ss(cl((t - a) / 0.55));
+      R.forEach((r, i) => {
+        const p = Math.min(0.9, r.p0 + r.v * m), u = 1 - p;
+        const x = u * u * r.A[0] + 2 * u * p * r.Cq[0] + p * p * r.B[0], y = u * u * r.A[1] + 2 * u * p * r.Cq[1] + p * p * r.B[1];
+        const tx = 2 * u * (r.Cq[0] - r.A[0]) + 2 * p * (r.B[0] - r.Cq[0]), ty = 2 * u * (r.Cq[1] - r.A[1]) + 2 * p * (r.B[1] - r.Cq[1]);
+        const cq = [lerp(r.A[0], r.Cq[0], p), lerp(r.A[1], r.Cq[1], p)];
+        TR[i].setAttribute('d', `M${r.A}Q${cq} ${x} ${y}`);
+        const cor = parado > 0.5 ? VERM : CIAN;
+        TR[i].setAttribute('stroke', cor); RT[i].setAttribute('stroke', parado > 0.5 ? 'rgba(255,77,90,.35)' : 'rgba(255,255,255,.28)');
+        AV[i].setAttribute('transform', `translate(${x} ${y})`);
+        AV[i].lastChild.setAttribute('transform', `rotate(${Math.atan2(ty, tx) * 180 / Math.PI}) scale(1.35)`);
+        AV[i].lastChild.setAttribute('fill', parado > 0.5 ? VERM : '#fff');
+        const pu = (t * 1.1 + i * 0.37) % 1; const an = AV[i].firstChild;
+        an.setAttribute('r', 14 + pu * 26); an.setAttribute('opacity', parado > 0.5 ? (1 - pu) * 0.9 : 0);
+      });
+      const f2 = ss(cl((t - q.micro) / 0.4)), f3 = ss(cl((t - q.liga) / 0.6));
+      mp.style.opacity = lerp(lerp(1, 0.22, f2), 1, f3);
+      mp.style.transform = `translate(${lerp(-7, 0, f3)}px,${lerp(40, 44, f3)}px) scale(${lerp(0.985, 0.472, f3)})`;
+      pop(g('ch1'), t, q.chip1, 0.34, 0.8); g('ch1').style.opacity *= 1 - f2;
+      JN.forEach((j, i) => {
+        const t0 = q.micro + 0.05 + i * 0.5, p = cl((t - t0) / 0.3), tre = p < 1 ? 0 : Math.exp(-(t - t0 - 0.3) * 7) * Math.sin((t - t0) * 40) * 7;
+        let x = +j.dataset.x + tre, y = +j.dataset.y, s = 0.6 + 0.4 * back(p), o = cl(p * 1.8);
+        if (i === 0) { x = lerp(x, 500, f3); y = lerp(y, 52, f3); s = lerp(s, 0.742, f3); } else o *= 1 - f3;
+        j.style.opacity = o; j.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+      });
+      pop(g('ch2'), t, q.chip2, 0.34, 0.8); g('ch2').style.opacity *= 1 - f3;
+      sobe(g('n1'), t, q.liga + 0.5, 0.3, 16); sobe(g('n2'), t, q.liga + 0.65, 0.3, 16);
+      pt(ss(cl((t - q.liga - 0.6) / 1.4)), t, 0);
+      pop(g('int'), t, q.interroga, 0.4, 0.3);
+      g('int').style.transform += ` rotate(${Math.sin(t * 2.2) * 4}deg)`;
+      sl(t, q.selo);
+      if (t > q.pulso) g('int').style.opacity = lerp(1, 0.35, ss(cl((t - q.pulso) / 0.4)));
+    };
+  },
+
+  // ---------- 2. os fatos: linha do tempo com dois eventos separados ----------
+  fatos(c, sc) {
+    const q = c.q;
+    sc.innerHTML = `<div id="ex" class="abs" style="left:0;top:478px;width:960px;height:6px;border-radius:3px;background:${CIAN};transform-origin:0 50%;box-shadow:0 0 14px rgba(0,251,250,.7)"></div>
+      <div id="mes" class="abs lab cy" style="left:292px;top:500px;opacity:0">novembro de 2026</div>
+      <div id="na" class="abs" style="left:216px;top:457px;width:48px;height:48px;border-radius:50%;background:#0A1322;border:8px solid ${CIAN};opacity:0"></div>
+      <div id="nb" class="abs" style="left:696px;top:457px;width:48px;height:48px;border-radius:50%;background:#0A1322;border:8px solid ${CIAN};opacity:0"></div>
+      <div id="la" class="abs" style="left:237px;top:384px;width:6px;height:74px;background:${CIAN};transform-origin:50% 100%"></div>
+      <div id="lb" class="abs" style="left:717px;top:504px;width:6px;height:74px;background:${CIAN};transform-origin:50% 0"></div>
+      <div id="ca" class="tile" style="left:0;top:24px;width:640px;height:360px;padding:30px 34px">${evento(12, 'MICROSOFT', 'pane em serviços', 'carta')}
+        <div class="mu" style="font-weight:600;font-size:29px;margin-top:10px">Outlook, Teams e outros</div></div>
+      <div id="cb" class="tile" style="left:320px;top:578px;width:640px;height:372px;padding:30px 34px">${evento(13, 'FAA', 'suspensão de decolagens', 'aviao')}
+        <div class="mu" style="font-weight:600;font-size:29px;margin-top:10px">agência de aviação dos EUA</div>
+        <div id="enc" style="display:flex;align-items:center;gap:14px;margin-top:16px;font-weight:900;font-size:33px;white-space:nowrap;color:${VERD};opacity:0">${bola('ok', 44, VERD)}encerrada após ~4 horas</div></div>`;
+    const g = id => sc.querySelector('#' + id);
+    const sA = selo(sc, { x: 760, y: 150, txt: 'FATO', cor: VERD, fs: 92, rot: -8 }), sB = selo(sc, { x: 150, y: 764, txt: 'FATO', cor: VERD, fs: 84, rot: 7 });
+    c.draw = t => {
+      g('ex').style.transform = `scaleX(${ss(cl((t - c.t) / 0.6))})`; sobe(g('mes'), t, c.t + 0.4, 0.3, 10);
+      pop(g('na'), t, q.a, 0.3, 0.2); g('la').style.transform = `scaleY(${ss(cl((t - q.a - 0.1) / 0.25))})`; pop(g('ca'), t, q.a + 0.2, 0.34, 0.8);
+      pop(g('nb'), t, q.b, 0.3, 0.2); g('lb').style.transform = `scaleY(${ss(cl((t - q.b - 0.1) / 0.25))})`; pop(g('cb'), t, q.b + 0.2, 0.34, 0.8);
+      sA(t, q.seloA); sB(t, q.seloB);
+      sobe(g('enc'), t, q.encerrada, 0.3, 14);
+    };
+  },
+
+  // ---------- 3. ataque coordenado ou terrorista? a linha tenta ligar e nao fecha ----------
+  conexao(c, sc) {
+    const q = c.q;
+    const no = (x, dia, nome) => `<div class="tile no" style="left:${x}px;top:16px;width:400px;height:150px;display:flex;align-items:center;gap:18px;padding:0 26px">
+      <span style="background:${CIAN};color:#0A1322;font-weight:900;font-size:32px;border-radius:12px;padding:6px 14px 4px;white-space:nowrap">${dia} NOV</span><span class="big" style="font-size:${nome.length > 6 ? 33 : 54}px">${nome}</span></div>`;
+    const tese = (id, y, txt) => `<div id="${id}" class="tile" style="left:0;top:${y}px;width:960px;height:150px;display:flex;align-items:center;padding:0 34px;box-shadow:0 0 0 2px rgba(255,255,255,.22),0 18px 44px rgba(0,0,0,.5)">
+      <span><span class="lab" style="display:block;font-size:24px">circulou nas redes</span><span class="big" style="display:block;font-size:45px;margin-top:8px">“${txt}”</span></span></div>`;
+    sc.innerHTML = no(0, 12, 'MICROSOFT') + no(560, 13, 'FAA') + `<svg id="lg" class="abs" width="960" height="960" style="left:0;top:0;overflow:visible"></svg>
+      <div id="xx" class="abs" style="left:440px;top:262px;width:80px;height:80px;opacity:0">${bola('x', 80, VERM, '#fff')}</div>
+      <div id="av" class="abs" style="left:0;top:356px;width:960px;text-align:center;opacity:0"><span style="display:inline-block;background:${VERM};color:#fff;font-weight:900;font-size:36px;letter-spacing:.08em;border-radius:14px;padding:10px 24px 8px">CONEXÃO NÃO DEMONSTRADA</span></div>
+      ${tese('t1', 458, 'Ataque coordenado')}${tese('t2', 628, 'Ciberterrorismo')}
+      <div id="fo" class="tile" style="left:0;top:800px;width:960px;height:150px;display:flex;align-items:center;gap:24px;padding:0 30px;box-shadow:0 0 0 3px ${VERD},0 0 40px rgba(53,224,138,.25)">
+        ${bola('ok', 84, VERD)}<span><span class="lab" style="display:block;font-size:24px;color:${VERD}">governo dos EUA e Microsoft</span><span class="big" style="display:block;font-size:46px;margin-top:8px">as panes eram separadas</span></span></div>`;
+    const g = id => sc.querySelector('#' + id), N = [...sc.querySelectorAll('.no')];
+    const pt = pontilhado(g('lg'), [200, 176], [480, 420], [760, 176], 30, OURO);
+    const s1 = selo(sc, { x: 762, y: 533, txt: 'SEM EVIDÊNCIA', cor: VERM, fs: 35, rot: -5 }), s2 = selo(sc, { x: 762, y: 703, txt: 'SEM EVIDÊNCIA', cor: VERM, fs: 35, rot: 4 });
+    c.draw = t => {
+      N.forEach((n, i) => pop(n, t, c.t + 0.05 + i * 0.15, 0.3, 0.8));
+      const corte = ss(cl((t - q.aviso) / 0.3));
+      pt(ss(cl((t - q.linha - 0.3) / 3.6)), t, 0.3);
+      g('lg').style.opacity = lerp(1, 0.4, corte);
+      pop(g('xx'), t, q.aviso, 0.3, 0.2); sobe(g('av'), t, q.aviso + 0.25, 0.3, 14);
+      pop(g('t1'), t, q.tese1, 0.34, 0.85); s1(t, q.selo1);
+      pop(g('t2'), t, q.tese2, 0.34, 0.85); s2(t, q.selo2);
+      pop(g('fo'), t, q.fontes, 0.34, 0.85);
+    };
+  },
+
+  // ---------- 4. agente de IA fora de controle? interface executa, descontrola, congela e leva o selo ----------
+  agente(c, sc) {
+    const q = c.q;
+    const L = [[0.25, 'ler chamados da fila', 0], [0.75, 'aplicar ajuste de configuração', 0], [1.3, 'reiniciar serviço 1 de 40', 0], [1.9, 'reiniciar serviço 2 de 40', 0], [2.5, 'reiniciar serviço 3 de 40', 0]];
+    const X = ['reiniciar serviço 9 de 40', 'ignorar aviso de limite', 'reiniciar serviço 17 de 40', 'repetir tarefa', 'reiniciar serviço 26 de 40', 'ignorar aviso de limite', 'reiniciar TODOS os serviços', 'repetir tarefa', 'repetir tarefa', 'reiniciar TODOS os serviços'];
+    X.forEach((x, i) => L.push([q.descontrole - c.t + i * 0.115, x, 1]));
+    sc.innerHTML = `<div id="jw" class="jan" style="left:0;top:16px;width:960px;height:560px;transform-origin:50% 50%">
+        <div class="jb"><i></i><i></i><i></i><span>AGENTE DE IA · executando tarefas</span><span style="margin-left:auto;font-size:21px;border:2px solid #4a5a7c;border-radius:8px;padding:2px 10px">ilustração</span></div>
+        <div id="ls" style="position:absolute;left:0;top:58px;width:960px;height:502px;overflow:hidden;font-weight:800;font-size:34px"></div>
+        <div id="pz" style="position:absolute;inset:58px 0 0 0;display:flex;align-items:center;justify-content:center;opacity:0;background:rgba(6,10,19,.45)"></div></div>
+      <div id="pg" class="perg" style="top:606px">IA provocou a pane da Microsoft?</div>
+      <div id="rs" class="tile" style="left:0;top:700px;width:960px;height:250px;padding:28px 32px;box-shadow:0 0 0 3px ${AMAR},0 0 40px rgba(255,176,32,.22)">
+        <div class="lab" style="color:${AMAR}">o que a Microsoft afirmou</div>
+        <div class="big" style="font-size:43px;line-height:1.12;margin-top:12px">Problema técnico, sem relação com ataque cibernético, IA ou agentes</div>
+        <div id="cs" class="mu" style="font-weight:600;font-size:28px;margin-top:12px;opacity:0">causa apontada: mudança na rede · relatório final pendente</div></div>`;
+    const g = id => sc.querySelector('#' + id), ls = g('ls'), jw = g('jw');
+    const sl = selo(sc, { x: 480, y: 310, txt: 'ESPECULAÇÃO<br>CONTRADITA<br>PELA EMPRESA', cor: AMAR, fs: 66, rot: -5 });
+    c.draw = t => {
+      const tv = Math.min(t, q.congela), u = tv - c.t, cong = cl((t - q.congela) / 0.25);
+      const vis = L.filter(l => u >= l[0]), ult = vis.slice(-7);
+      ls.innerHTML = ult.map((l, i) => {
+        const novo = i === ult.length - 1, feito = !l[2] && !novo;
+        return `<div style="height:70px;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:1px solid rgba(255,255,255,.06);color:${l[2] ? VERM : '#fff'}">
+          <span style="color:${l[2] ? VERM : CIAN}">&gt;</span><span>${l[1]}</span>
+          <span style="margin-left:auto;font-size:26px;color:${l[2] ? VERM : feito ? VERD : AMAR}">${l[2] ? 'em laço' : feito ? 'feito' : 'rodando' + '.'.repeat(1 + Math.floor(tv * 3) % 3)}</span></div>`;
+      }).join('');
+      const louco = u > q.descontrole - c.t && cong < 1 ? 1 - cong : 0;
+      jw.style.transform = `translate(${louco * (rnd(Math.floor(tv * 20)) - 0.5) * 14}px,${louco * (rnd(Math.floor(tv * 20) + 9) - 0.5) * 10}px)`;
+      jw.style.filter = `grayscale(${cong}) brightness(${1 - 0.3 * cong})`;
+      jw.style.boxShadow = louco ? `0 0 0 3px ${VERM},0 0 46px rgba(255,77,90,.5)` : '';
+      g('pz').style.opacity = cong; g('pz').innerHTML = cong ? bola('pausa', 150, 'rgba(255,255,255,.2)', '#fff') : '';
+      sobe(g('pg'), t, q.pergunta, 0.3, 20);
+      sl(t, q.selo);
+      pop(g('rs'), t, q.resposta, 0.34, 0.85); sobe(g('cs'), t, q.causa, 0.3, 10);
+    };
+  },
+
+  // ---------- 5. a meteorologia tambem caiu? radar com falha, que some no esclarecimento ----------
+  radar(c, sc) {
+    const q = c.q, D = 600, ECO = [[0.6, 150, 60, VERD], [1.4, 210, 46, OURO], [2.2, 110, 52, VERD], [2.9, 235, 38, VERD], [3.7, 170, 64, OURO], [4.4, 90, 34, VERD], [5.1, 215, 50, '#FF9B3D'], [5.8, 140, 40, VERD]];
+    const mk = () => {
+      const d = el('div', `position:absolute;left:180px;top:14px;width:${D}px;height:${D}px;border-radius:50%;overflow:hidden;background:#06131B;box-shadow:0 0 0 4px ${CIAN},0 0 50px rgba(0,251,250,.3)`);
+      d.innerHTML = `<div class="vr" style="position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(53,224,138,0) 0deg,rgba(53,224,138,0) 280deg,rgba(53,224,138,.6) 360deg)"></div>
+        <svg width="${D}" height="${D}" style="position:absolute;inset:0"><defs><filter id="bl${mk.n = (mk.n || 0) + 1}"><feGaussianBlur stdDeviation="9"/></filter></defs>
+        ${ECO.map(e => `<circle class="ec" cx="${300 + Math.sin(e[0]) * e[1]}" cy="${300 - Math.cos(e[0]) * e[1]}" r="${e[2]}" fill="${e[3]}" filter="url(#bl${mk.n})"/>`).join('')}
+        ${[75, 150, 225].map(r => `<circle cx="300" cy="300" r="${r}" fill="none" stroke="rgba(0,251,250,.3)" stroke-width="2"/>`).join('')}
+        <path d="M300 0V600M0 300H600" stroke="rgba(0,251,250,.3)" stroke-width="2"/><circle cx="300" cy="300" r="9" fill="${CIAN}"/></svg>`;
+      const vr = d.querySelector('.vr'), EC = [...d.querySelectorAll('.ec')];
+      d.upd = t => { const a = (t * 2.1) % (Math.PI * 2); vr.style.transform = `rotate(${a}rad)`;
+        EC.forEach((e, i) => { const df = ((a - ECO[i][0]) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); e.setAttribute('opacity', 0.3 + 0.7 * Math.exp(-df * 0.7)); }); };
+      return d;
+    };
+    const base = mk(), f1 = mk(), f2 = mk();
+    sc.append(base, f1, f2);
+    sc.insertAdjacentHTML('beforeend', `<div id="tg" class="abs" style="left:0;top:14px;font-weight:900;font-size:30px;letter-spacing:.08em;border-radius:12px;padding:8px 18px 6px"></div>
+      <div id="fx" class="abs big re" style="left:180px;top:262px;width:600px;text-align:center;font-size:74px;text-shadow:0 0 30px rgba(255,77,90,.8)">FORA DO AR?</div>
+      <div id="r1" class="tile" style="left:0;top:646px;width:960px;height:96px;display:flex;align-items:center;gap:22px;padding:0 26px;box-shadow:0 0 0 3px ${VERD},0 0 34px rgba(53,224,138,.22)">${bola('ok', 60, VERD)}<span class="big" style="font-size:41px">Radares operando normalmente</span></div>
+      <div id="r2" class="tile" style="left:0;top:752px;width:960px;height:96px;display:flex;align-items:center;gap:22px;padding:0 26px;box-shadow:0 0 0 3px ${AMAR},0 0 34px rgba(255,176,32,.2)">${bola('ex', 60, AMAR)}<span class="big" style="font-size:30px;white-space:nowrap">Problema regional em rádios meteorológicos</span></div>
+      <div id="r3" class="tile" style="left:0;top:858px;width:960px;height:96px;display:flex;align-items:center;gap:22px;padding:0 26px;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 18px 44px rgba(0,0,0,.5)">${bola('volta', 60, '#9FB0CC')}<span class="big" style="font-size:37px">Aviso antigo circulava como atual</span></div>`);
+    const g = id => sc.querySelector('#' + id);
+    const sl = selo(sc, { x: 480, y: 318, txt: 'ESCLARECIMENTO<br>DO NWS', cor: CIAN, fs: 64, rot: -5 });
+    c.draw = t => {
+      [base, f1, f2].forEach(r => r.upd(t));
+      const gl = 1 - ss(cl((t - q.limpa) / 0.6)), k = Math.floor(t * 13);            // intensidade da falha
+      base.style.filter = gl > 0.02 ? `hue-rotate(${-110 * gl}deg) saturate(${1 + gl}) brightness(${0.6 + 0.4 * (1 - gl) + 0.25 * gl * rnd(k)})` : '';
+      base.style.transform = `translateX(${gl * (rnd(k + 3) - 0.5) * 16}px)`;
+      base.style.boxShadow = `0 0 0 4px ${gl > 0.5 ? VERM : CIAN},0 0 50px ${gl > 0.5 ? 'rgba(255,77,90,.4)' : 'rgba(0,251,250,.3)'}`;
+      [f1, f2].forEach((f, i) => {
+        const y0 = 8 + rnd(k * 2 + i * 5) * 70, hh = 5 + rnd(k + i * 11) * 14;
+        f.style.opacity = gl > 0.02 && rnd(k + i * 17) > 0.2 ? 1 : 0;
+        f.style.clipPath = `inset(${y0}% 0 ${Math.max(0, 100 - y0 - hh)}% 0)`;
+        f.style.borderRadius = '0'; f.style.boxShadow = 'none'; f.style.background = 'transparent';
+        f.style.filter = `hue-rotate(${i ? 150 : -140}deg) brightness(1.5)`;
+        f.style.transform = `translateX(${gl * (rnd(k + i * 23) - 0.5) * 150}px)`;
+      });
+      g('fx').style.opacity = gl > 0.3 && rnd(k + 50) > 0.3 ? 1 : 0;
+      const tg = g('tg'); tg.textContent = gl > 0.5 ? 'SINAL COM FALHA?' : 'RADAR OPERANDO';
+      tg.style.background = gl > 0.5 ? VERM : VERD; tg.style.color = gl > 0.5 ? '#fff' : '#07130D'; tg.style.opacity = cl((t - c.t - 0.2) / 0.3);
+      sl(t, q.selo);
+      pop(g('r1'), t, q.ok, 0.34, 0.85); pop(g('r2'), t, q.radios, 0.34, 0.85); pop(g('r3'), t, q.antigas, 0.34, 0.85);
+    };
+  },
+
+  // ---------- 6. SMART: painel, seta com interrogacao apontando para a falha, selo ----------
+  smart(c, sc) {
+    const q = c.q;
+    sc.innerHTML = `<div id="pn" class="jan" style="left:0;top:16px;width:520px;height:400px;opacity:0;transform-origin:50% 50%;box-shadow:0 0 0 2px rgba(0,251,250,.6),0 0 40px rgba(0,251,250,.2),0 24px 60px rgba(0,0,0,.6)">
+        <div class="jb" style="font-size:21px;white-space:nowrap"><i></i><i></i><i></i><span>planejamento com IA</span><span style="margin-left:auto;font-size:19px;border:2px solid #4a5a7c;border-radius:8px;padding:2px 10px">ilustração</span></div>
+        <div class="big cy" style="position:absolute;left:26px;top:78px;font-size:92px;letter-spacing:.04em">SMART</div>
+        ${[0, 1, 2, 3].map(i => `<div style="position:absolute;left:26px;top:${196 + i * 48}px;width:468px;height:26px;border-radius:13px;background:#1B2947;overflow:hidden"><b class="br" style="display:block;height:100%;border-radius:13px;background:${i === 1 ? OURO : CIAN};opacity:.85"></b></div>`).join('')}</div>
+      <svg id="st" class="abs" width="960" height="430" style="left:0;top:0;overflow:visible">
+        <path id="sl" d="M532 216H672" fill="none" stroke="${OURO}" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 16"/>
+        <path id="sp" d="M662 194L692 216L662 238" fill="none" stroke="${OURO}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div id="si" class="abs" style="left:568px;top:102px;width:76px;height:76px;border-radius:50%;background:${OURO};color:#0A1322;font-weight:900;font-size:54px;text-align:center;line-height:78px;opacity:0">?</div>
+      <div id="sx" class="abs" style="left:574px;top:184px;width:64px;height:64px;opacity:0">${bola('x', 64, VERM, '#fff')}</div>
+      <div id="fa" class="abs" style="left:700px;top:86px;width:260px;opacity:0">
+        <div style="position:relative;width:200px;height:200px;margin:0 30px;border-radius:50%;background:#2A0F18;box-shadow:0 0 0 4px ${VERM},0 0 44px rgba(255,77,90,.4);color:${VERM};display:flex;align-items:center;justify-content:center"><span style="width:124px;height:110px;display:block">${ICO.aviao}</span>
+          <span style="position:absolute;right:-6px;top:-6px">${bola('pausa', 66, VERM, '#fff')}</span></div>
+        <div class="lab" style="text-align:center;margin-top:18px;color:#fff;font-size:26px;letter-spacing:.06em">voos suspensos<br><span class="mu">13/11</span></div></div>
+      <div id="pg" class="perg" style="top:446px">SMART causou a paralisação?</div>
+      <div id="s1" class="tile" style="left:0;top:540px;width:960px;height:150px;display:flex;align-items:center;gap:24px;padding:0 30px;box-shadow:0 0 0 3px ${VERM},0 0 34px rgba(255,77,90,.2)">
+        ${bola('x', 84, VERM, '#fff')}<span><span class="lab" style="display:block;font-size:24px">secretário de Transportes dos EUA</span><span class="big" style="display:block;font-size:38px;margin-top:8px;white-space:nowrap">descartou envolvimento do SMART</span></span></div>
+      <div id="s2" class="tile" style="left:0;top:710px;width:960px;height:240px;padding:28px 32px;box-shadow:0 0 0 3px ${CIAN},0 0 40px rgba(0,251,250,.2)">
+        <div class="lab cy">explicação apresentada pelo governo</div>
+        <div class="big" style="font-size:45px;line-height:1.12;margin-top:14px;width:700px">Sobrecarga em equipamentos antigos de telecomunicações</div>
+        <div style="position:absolute;right:34px;top:74px;width:150px;height:130px;display:flex;align-items:flex-end;gap:12px">${[0, 1, 2, 3].map(() => '<b class="sb" style="flex:1;border-radius:8px 8px 0 0;background:#FF4D5A;transform-origin:50% 100%;height:100%"></b>').join('')}</div></div>`;
+    const g = id => sc.querySelector('#' + id), BR = [...sc.querySelectorAll('.br')], SB = [...sc.querySelectorAll('.sb')];
+    const sl = selo(sc, { x: 480, y: 232, txt: 'HIPÓTESE DESCARTADA<br>PELAS AUTORIDADES', cor: VERM, fs: 56, rot: -5 });
+    c.draw = t => {
+      pop(g('pn'), t, q.painel, 0.36, 0.8); pop(g('fa'), t, q.painel + 0.5, 0.36, 0.7);
+      BR.forEach((b, i) => { b.style.width = (38 + 30 * Math.sin(t * (0.9 + i * 0.23) + i * 1.7) + 26) + '%'; });
+      const ps = ss(cl((t - q.seta) / 0.5));
+      g('sl').setAttribute('stroke-dashoffset', -t * 34); g('sl').style.clipPath = `inset(-20px ${(1 - ps) * 100}% -20px 0)`;
+      g('sp').style.opacity = cl((ps - 0.8) * 5);
+      pop(g('si'), t, q.seta + 0.45, 0.34, 0.3); g('si').style.transform += ` translateY(${Math.sin(t * 3) * 5}px)`;
+      sobe(g('pg'), t, q.pergunta, 0.3, 20);
+      sl(t, q.selo);
+      pop(g('sx'), t, q.corta, 0.3, 0.2);
+      const ap = ss(cl((t - q.corta) / 0.4)); g('st').style.opacity = lerp(1, 0.35, ap); g('si').style.opacity *= lerp(1, 0.35, ap);
+      pop(g('s1'), t, q.corta, 0.34, 0.85); pop(g('s2'), t, q.explica, 0.34, 0.85);
+      SB.forEach((b, i) => { b.style.transform = `scaleY(${0.35 + 0.65 * Math.abs(Math.sin(t * (3.1 + i * 0.7) + i * 2))})`; });
+    };
+  },
+
+  // ---------- 7. apocalipse digital: calendario em 17/11, mensagens desfocadas, selo, e o que e oficial ----------
+  apocalipse(c, sc) {
+    const q = c.q;
+    let dias = '';
+    for (let d = 1; d <= 30; d++) dias += `<span ${d === 17 ? 'id="d17" ' : ''}style="position:relative;height:62px;line-height:62px">${d}</span>`;
+    sc.innerHTML = `<div id="cal" class="abs" style="left:0;top:16px;width:440px;height:480px;border-radius:26px;background:#F4F6FA;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);opacity:0;transform-origin:50% 50%">
+        <div style="height:94px;background:${VERM};color:#fff;font-weight:900;font-size:40px;text-align:center;line-height:98px;letter-spacing:.04em">NOVEMBRO 2026</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;padding:10px 12px 0;color:#7A869C;font-weight:800;font-size:24px">${'DSTQQSS'.split('').map(x => `<span style="height:44px;line-height:44px">${x}</span>`).join('')}</div>
+        <div id="gd" style="position:relative;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;padding:0 12px;color:#1B2740;font-weight:800;font-size:31px">
+          <span id="mk" style="position:absolute;left:${12 + 2 * 59.43 - 2}px;top:${2 * 62 - 2}px;width:64px;height:66px;border-radius:50%;background:${VERM};transform:scale(0)"></span>${dias}</div></div>
+      ${[['“Apocalipse digital em 17/11!!!”', 16], ['“A internet vai ser DESLIGADA”', 180], ['“Contas bancárias serão APAGADAS”', 344]].map((m, i) => `<div class="tile ms" style="left:470px;top:${m[1]}px;width:490px;height:150px;border-radius:26px 26px 26px 6px;background:#22304F;box-shadow:0 18px 44px rgba(0,0,0,.5);display:flex;align-items:center;padding:0 24px"><span style="font-weight:900;font-size:35px;line-height:1.14;filter:blur(2.6px)">${m[0]}</span></div>`).join('')}
+      <div id="pg" class="perg" style="top:524px">Internet desligada?<br>Contas apagadas?</div>
+      <div id="of" class="tile" style="left:0;top:676px;width:960px;height:274px;padding:28px 32px;box-shadow:0 0 0 4px ${VERD},0 0 46px rgba(53,224,138,.28)">
+        <div style="display:flex;align-items:center;gap:16px">${bola('ok', 60, VERD)}<span class="big gr" style="font-size:46px;letter-spacing:.06em">CONFIRMADO</span></div>
+        <div class="big" style="font-size:57px;margin-top:16px;white-space:nowrap">TESTE DE ALERTAS EM 17/11</div>
+        <div class="mu" style="font-weight:600;font-size:29px;line-height:1.25;margin-top:12px">teste nacional do sistema de alerta de emergência dos EUA, em rádio e TV</div></div>`;
+    const g = id => sc.querySelector('#' + id), MS = [...sc.querySelectorAll('.ms')];
+    const sl = selo(sc, { x: 714, y: 256, txt: 'TEORIA<br>SEM EVIDÊNCIA', cor: VERM, fs: 54, rot: -6 });
+    c.draw = t => {
+      pop(g('cal'), t, c.t + 0.05, 0.36, 0.8);
+      const mk = g('mk'); mk.style.transform = `scale(${back(cl((t - q.dia) / 0.34))})`; mk.style.background = t >= q.verde ? VERD : VERM;
+      g('d17').style.color = t >= q.dia + 0.12 ? (t >= q.verde ? '#07130D' : '#fff') : ''; g('d17').style.fontWeight = t >= q.dia + 0.12 ? 900 : '';
+      [q.msg1, q.msg2, q.msg3].forEach((t0, i) => { pop(MS[i], t, t0, 0.3, 0.6); MS[i].style.transform += ` rotate(${Math.sin(t * 6 + i * 2) * (t < q.selo ? 1.2 : 0)}deg)`; });
+      sobe(g('pg'), t, q.msg2, 0.3, 20);
+      sl(t, q.selo);
+      const ap = ss(cl((t - q.selo - 0.3) / 0.5)); MS.forEach(m => { m.style.opacity *= lerp(1, 0.55, ap); });
+      pop(g('of'), t, q.oficial, 0.36, 0.85);
+    };
+  },
+
+  // ---------- 8. fechamento: os dois eventos voltam, separados; a imagem estabiliza ----------
+  fecho(c, sc) {
+    const q = c.q;
+    const no = (x, dia, nome) => `<div class="tile no" style="left:${x}px;top:16px;width:380px;height:170px;padding:22px 26px">
+      <span style="display:inline-block;background:${CIAN};color:#0A1322;font-weight:900;font-size:30px;border-radius:12px;padding:6px 14px 4px">${dia} NOV</span><div class="big" style="font-size:${nome.length > 6 ? 46 : 60}px;margin-top:14px">${nome}</div></div>`;
+    sc.innerHTML = no(0, 12, 'MICROSOFT') + no(580, 13, 'FAA') + `
+      <div id="df" class="abs ye" style="left:400px;top:26px;width:160px;height:150px;font-size:150px;text-align:center;line-height:150px;opacity:0">${DIF}</div>
+      <div id="l1" class="abs big" style="left:0;top:236px;width:960px;text-align:center;font-size:98px;opacity:0">PROXIMIDADE</div>
+      <div id="l2" class="abs big" style="left:0;top:346px;width:960px;text-align:center;font-size:98px;opacity:0">NO TEMPO <span class="ye">${DIF}</span></div>
+      <div id="l3" class="abs big cy" style="left:0;top:456px;width:960px;text-align:center;font-size:98px;opacity:0">CAUSA COMUM</div>
+      <div id="ex" class="abs mu" style="left:0;top:592px;width:960px;text-align:center;font-weight:800;font-size:34px;opacity:0">identificar um ataque exige evidência técnica</div>
+      <div id="cf" class="tile" style="left:0;top:672px;width:960px;height:196px;background:${OURO};color:#0A1322;box-shadow:0 0 60px rgba(255,210,31,.35);display:flex;align-items:center;justify-content:center;text-align:center">
+        <span class="big" style="font-size:66px;line-height:1.06">CONFIRME ANTES<br>DE COMPARTILHAR.</span></div>
+      <div id="rd" class="abs mu" style="left:0;top:900px;width:960px;text-align:center;font-weight:600;font-size:26px;opacity:0">Atualizado em 14/11/2026 • Informações sujeitas a novas conclusões.</div>`;
+    const g = id => sc.querySelector('#' + id), N = [...sc.querySelectorAll('.no')];
+    c.draw = t => {
+      N.forEach((n, i) => pop(n, t, c.t + 0.05 + i * 0.15, 0.3, 0.8));
+      pop(g('df'), t, q.dif, 0.36, 0.3);
+      sobe(g('l1'), t, q.l1, 0.3, 26); sobe(g('l2'), t, q.l2, 0.3, 26); sobe(g('l3'), t, q.l3, 0.3, 26);
+      sobe(g('ex'), t, q.exige, 0.3, 14); pop(g('cf'), t, q.confirme, 0.36, 0.8); sobe(g('rd'), t, q.rodape, 0.4, 10);
+    };
+  },
+};
+
+C.forEach(c => { const sc = el('div'); sc.className = 'sc'; c.el = sc; box.appendChild(sc); NAT[c.tipo](c, sc); });
+
+// ---------- cabecalho ----------
+const trk = document.getElementById('trk');
+C.forEach(() => trk.appendChild(el('i', '', '<b></b>')));
+const TB = [...trk.querySelectorAll('b')];
+const rot = document.getElementById('rot'), tit = document.getElementById('tit'), med = document.getElementById('med');
+function mede() {   // maior corpo em que o titulo cabe em 134 px de altura (1 linha grande ou 2 medias)
+  CAB.forEach(k => { med.textContent = k[2]; for (const fs of [92, 84, 76, 68, 62, 58, 54, 50, 46]) { med.style.fontSize = fs + 'px'; k[3] = fs; if (med.offsetHeight <= 134) break; } });
+}
+
+window.render = function (t) {
+  // fundo vivo; no fechamento a deriva desacelera ate parar ("a imagem estabiliza")
+  const tau = t < T_FECHO ? t : T_FECHO + (1 - Math.exp(-(t - T_FECHO) * 0.9)) / 0.9;
+  document.getElementById('grid').style.transform = `translate(${(tau * 5) % 72}px,${(tau * 3.2) % 72}px)`;
+  document.getElementById('blob').style.transform = `translate(${Math.sin(tau * 0.31) * 90}px,${Math.cos(tau * 0.23) * 120}px)`;
+  let k = 0; while (k + 1 < C.length && t >= C[k + 1].t) k++;
+  C.forEach((c, i) => {
+    if (i !== k) { c.el.style.opacity = 0; c.el.style.visibility = 'hidden'; return; }
+    c.el.style.visibility = 'visible';
+    const e = cl((t - c.t) / 0.3);
+    c.el.style.opacity = k === 0 ? 1 : cl(e * 1.6);
+    c.el.style.transform = k === 0 ? 'none' : `translateY(${(1 - back(e)) * 44}px) scale(${0.965 + 0.035 * back(e)})`;
+    c.draw(t);
+  });
+  let h = 0; while (h + 1 < CAB.length && t >= CAB[h + 1][0]) h++;
+  const cb = CAB[h];
+  rot.textContent = cb[1]; tit.textContent = cb[2]; tit.style.fontSize = cb[3] + 'px';
+  const e = h === 0 ? 1 : cl((t - cb[0]) / 0.3);
+  tit.style.transform = `translateY(${(1 - ss(e)) * 16}px)`; tit.style.opacity = e;
+  rot.style.opacity = h > 0 && CAB[h - 1][1] === cb[1] ? 1 : cl(e * 1.4);
+  TB.forEach((b, i) => { b.style.transform = `scaleX(${cl((t - C[i].t) / (C[i].fim - C[i].t))})`; });
+};
+window.ready = document.fonts.ready.then(() => Promise.all(['900', '800', '600'].map(w => document.fonts.load(w + ' 40px M')))).then(mede);
+</script></body></html>

@@ -1,0 +1,95 @@
+{
+ "titulo": "HATI — Institutional creative",
+ "idioma": "en",
+ "ritmo": 1.9,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-16"
+ },
+ "trocas": [
+  {
+   "escrito": "HATI",
+   "falado": "Hati"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "calm, confident, low, unhurried",
+   "fala": "Movement is exposure. And exposure... leaves no room for improvisation.",
+   "tela": []
+  },
+  {
+   "id": "problema",
+   "tom": "measured",
+   "fala": "Protecting people in complex environments cannot depend on generic solutions.",
+   "tela": []
+  },
+  {
+   "id": "o-que-faz",
+   "tom": "confident",
+   "fala": "HATI analyzes the risk, designs the operation, selects the partners and coordinates the entire execution. You don't manage five vendors. You talk to one.",
+   "tela": [
+    "We do not simply provide agents",
+    "01 · Analyze",
+    "02 · Design",
+    "03 · Integrate",
+    "04 · Coordinate",
+    "One point of coordination"
+   ]
+  },
+  {
+   "id": "capacidades",
+   "tom": "steady",
+   "fala": "Security. Defense. Drones. Intelligence. Technology. Concierge. Six capabilities, one architecture.",
+   "tela": [
+    "01 / 06 · Security",
+    "02 / 06 · Defense",
+    "03 / 06 · UAS & C-UAS",
+    "04 / 06 · Intelligence",
+    "05 / 06 · Technology",
+    "06 / 06 · Concierge",
+    "One operational architecture"
+   ]
+  },
+  {
+   "id": "metodo",
+   "tom": "low, deliberate",
+   "fala": "Intelligence before action.",
+   "tela": [
+    "Method"
+   ]
+  },
+  {
+   "id": "prova",
+   "tom": "proud, restrained",
+   "fala": "HATI has been at the world's largest and most prestigious events... with the most renowned clients.",
+   "tela": [
+    "Selected experience"
+   ]
+  },
+  {
+   "id": "presenca",
+   "tom": "calm",
+   "fala": "In Brazil, the United States and international operations.",
+   "tela": [
+    "International presence",
+    "RIO DE JANEIRO",
+    "LAS VEGAS"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "low, assured",
+   "fala": "HATI. Strategic protection. Execution without improvisation. Request your private proposal.",
+   "tela": [
+    "Strategic protection.",
+    "Execution without improvisation.",
+    "Request Private Proposal",
+    "hatidefense.com"
+   ]
+  }
+ ],
+ "historico": []
+}

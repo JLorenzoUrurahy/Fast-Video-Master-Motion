@@ -1,0 +1,271 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070C16;font-family:M,sans-serif;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 34%,#12203A 0%,#0B1424 46%,#060A13 100%)}
+#grid{position:absolute;inset:-80px;opacity:.5;
+  background-image:linear-gradient(rgba(0,251,250,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,251,250,.055) 1px,transparent 1px);
+  background-size:72px 72px}
+#blob{position:absolute;width:980px;height:980px;border-radius:50%;left:50px;top:300px;
+  background:radial-gradient(circle,rgba(0,251,250,.17) 0%,rgba(0,251,250,0) 66%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.55) 100%)}
+#grain{position:absolute;inset:0;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* cabecalho */
+#hdr{position:absolute;left:60px;top:122px;width:960px}
+#rot{font-weight:800;font-size:33px;letter-spacing:.14em;color:#00FBFA;text-transform:uppercase}
+#tit{font-weight:900;font-size:70px;line-height:1.02;margin-top:6px;text-transform:uppercase;transform-origin:0 60%;white-space:nowrap}
+#trk{position:absolute;left:0;top:140px;width:960px;height:10px;display:flex;gap:10px}
+#trk i{flex:1;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+#trk i b{position:absolute;inset:0;background:#00FBFA;transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(0,251,250,.8)}
+
+/* cenas */
+.sc{position:absolute;left:60px;top:300px;width:960px;height:960px;opacity:0;will-change:transform,opacity}
+.win{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:#0D1527;
+  box-shadow:0 0 0 2px rgba(0,251,250,.5),0 0 46px rgba(0,251,250,.22),0 30px 70px rgba(0,0,0,.6)}
+.wrap{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;will-change:transform}
+.wrap img{position:absolute;left:0;display:block}
+.wrap svg{position:absolute;left:0;top:0}
+
+/* papel (norma) */
+.paper{position:absolute;background:#fff;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.08);transform-origin:50% 50%}
+.paper img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.paper svg{position:absolute;left:0;top:0}
+.tape{position:absolute;width:150px;height:42px;background:rgba(232,222,190,.9);box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
+.src{position:absolute;font-weight:600;font-size:25px;color:#8FA0BC;letter-spacing:.02em}
+
+/* blocos nativos */
+.tile{position:absolute;border-radius:30px;background:rgba(13,21,39,.94);box-shadow:0 0 0 2px rgba(0,251,250,.45),0 18px 44px rgba(0,0,0,.5);opacity:0}
+.big{font-weight:900;line-height:.95}
+.cy{color:#00FBFA}.ye{color:#FFD21F}.re{color:#FF4D5A}.gr{color:#35E08A}.mu{color:#9FB0CC}
+</style></head>
+<body><div id="stage">
+  <div id="grid"></div><div id="blob"></div>
+  <div id="hdr"><div id="rot"></div><div id="tit"></div><div id="trk"></div></div>
+  <div id="cenas"></div>
+  <div id="vig"></div><div id="grain"></div>
+</div>
+<script src="cenas.js"></script>
+<script>
+const W = 960, H = 960;
+const cl = v => Math.max(0, Math.min(1, v));
+const ss = x => x * x * (3 - 2 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const el = (tag, css, html) => { const d = document.createElement(tag); if (css) d.style.cssText = css; if (html != null) d.innerHTML = html; return d; };
+const pop = (d, t, t0, dur = 0.34, de = 0.55) => { const p = cl((t - t0) / dur); d.style.opacity = cl(p * 1.7); d.style.transform = `scale(${de + (1 - de) * back(p)})`; return p; };
+const sobe = (d, t, t0, dur = 0.34, dy = 36) => { const p = cl((t - t0) / dur); d.style.opacity = p; d.style.transform = `translateY(${(1 - ss(p)) * dy}px)`; return p; };
+
+const box = document.getElementById('cenas');
+const C = window.CENAS, PR = window.PRINTS;
+C.forEach((c, i) => { c.fim = i + 1 < C.length ? C[i + 1].t : window.DUR + 1; });
+
+// ---------- cabecalho ----------
+const trk = document.getElementById('trk');
+for (let i = 0; i < 8; i++) trk.appendChild(el('i', '', '<b></b>'));
+const TB = [...trk.querySelectorAll('b')];
+
+// ---------- construtores ----------
+function fazPrint(c) {
+  const m = PR[c.img], ch = m.base - m.topo;
+  const sc = el('div'); sc.className = 'sc';
+  const win = el('div'); win.className = 'win';
+  const wrap = el('div', `width:${m.w}px;height:${ch}px`); wrap.className = 'wrap';
+  wrap.innerHTML = `<img src="../prints/${c.img}.png" style="top:${-m.topo}px;width:${m.w}px">
+    <svg width="${m.w}" height="${ch}" viewBox="0 0 ${m.w} ${ch}">
+      <path class="dim" fill-rule="evenodd" fill="rgba(3,6,13,0)"/>
+      <rect class="ring" fill="none" stroke="#00FBFA" stroke-width="6" rx="26" style="filter:drop-shadow(0 0 14px #00FBFA)"/>
+    </svg>`;
+  win.appendChild(wrap); sc.appendChild(win);
+  const s0 = Math.min(W / m.w, H / ch);
+  const alvo = b => {
+    if (!b) return { s: s0, cx: m.w / 2, cy: ch / 2, b: null };
+    const bx = [b[0], b[1] - m.topo, b[2], b[3] - m.topo], bw = bx[2] - bx[0], bh = bx[3] - bx[1];
+    const s = Math.max(s0 * 1.03, Math.min(1.5, W * 0.965 / bw, H * 0.60 / bh));
+    let cx = (bx[0] + bx[2]) / 2, cy = (bx[1] + bx[3]) / 2;
+    cx = m.w * s > W ? Math.max(W / (2 * s), Math.min(m.w - W / (2 * s), cx)) : m.w / 2;
+    cy = ch * s > H ? Math.max(H / (2 * s), Math.min(ch - H / (2 * s), cy)) : ch / 2;
+    return { s, cx, cy, b: bx };
+  };
+  const K = c.kf.map(k => ({ t: k[0], a: alvo(k[1]) }));
+  const dim = wrap.querySelector('.dim'), ring = wrap.querySelector('.ring');
+  c.el = sc;
+  c.draw = t => {
+    let i = 0; while (i + 1 < K.length && t >= K[i + 1].t - 0.12) i++;
+    const cur = K[i].a, prev = i > 0 ? K[i - 1].a : cur;
+    const p = i > 0 ? ss(cl((t - (K[i].t - 0.12)) / 0.62)) : 1;
+    const prox = i + 1 < K.length ? K[i + 1].t : c.fim;
+    const emp = 1 + 0.045 * cl((t - K[i].t) / Math.max(0.5, prox - K[i].t));   // empurrao lento, nunca congela
+    const s = lerp(prev.s, cur.s, p) * emp, cx = lerp(prev.cx, cur.cx, p), cy = lerp(prev.cy, cur.cy, p);
+    wrap.style.transform = `translate(${W / 2 - cx * s}px,${H / 2 - cy * s}px) scale(${s})`;
+    // holofote: o furo desliza de uma caixa para a outra
+    const a = prev.b || cur.b, b = cur.b || prev.b;
+    let alfa = lerp(prev.b ? 1 : 0, cur.b ? 1 : 0, p);
+    if (i === 0 && cur.b) alfa = ss(cl((t - c.t - 0.18) / 0.4));
+    if (a && b) {
+      const x0 = lerp(a[0], b[0], p) - 6, y0 = lerp(a[1], b[1], p) - 6, x1 = lerp(a[2], b[2], p) + 6, y1 = lerp(a[3], b[3], p) + 6, r = 28;
+      dim.setAttribute('d', `M0 0H${m.w}V${ch}H0Z M${x0 + r} ${y0}H${x1 - r}Q${x1} ${y0} ${x1} ${y0 + r}V${y1 - r}Q${x1} ${y1} ${x1 - r} ${y1}H${x0 + r}Q${x0} ${y1} ${x0} ${y1 - r}V${y0 + r}Q${x0} ${y0} ${x0 + r} ${y0}Z`);
+      dim.setAttribute('fill', `rgba(3,6,13,${(0.60 * alfa).toFixed(3)})`);
+      ring.setAttribute('x', x0); ring.setAttribute('y', y0); ring.setAttribute('width', x1 - x0); ring.setAttribute('height', y1 - y0);
+      ring.style.opacity = alfa * (0.55 + 0.45 * Math.sin((t - c.t) * 6.2));
+    } else { dim.setAttribute('fill', 'rgba(0,0,0,0)'); ring.style.opacity = 0; }
+  };
+}
+
+// recorte de documento em papel, com marcador desenhando em volta do destaque
+function papel(pai, o) {
+  const pw = (o.crop[2] - o.crop[0]) * o.s, ph = (o.crop[3] - o.crop[1]) * o.s;
+  const d = el('div', `left:${(W - pw) / 2}px;top:${o.y}px;width:${pw}px;height:${ph}px`); d.className = 'paper';
+  d.innerHTML = `<img src="../prints/${o.img}" style="width:${o.w}px;transform:translate(${-o.crop[0] * o.s}px,${-o.crop[1] * o.s}px) scale(${o.s})">
+    <svg width="${pw}" height="${ph}"><ellipse cx="${o.m[0]}" cy="${o.m[1]}" rx="${o.m[2]}" ry="${o.m[3]}" fill="none" stroke="#FF3B47" stroke-width="7" stroke-linecap="round" transform="rotate(-1.2 ${o.m[0]} ${o.m[1]})"/></svg>`;
+  const t1 = el('span', 'left:-38px;top:-16px;transform:rotate(-22deg)'); t1.className = 'tape';
+  const t2 = el('span', `right:-38px;bottom:-16px;transform:rotate(-22deg)`); t2.className = 'tape';
+  const fora = el('div', `position:absolute;left:0;top:0;width:${W}px;height:${o.y + ph + 40}px`);
+  const gira = el('div', `position:absolute;left:${(W - pw) / 2}px;top:${o.y}px;width:${pw}px;height:${ph}px;transform-origin:50% 50%`);
+  d.style.left = '0'; d.style.top = '0';
+  gira.append(d, t1, t2); pai.appendChild(gira);
+  const e = d.querySelector('ellipse'), L = 2 * Math.PI * Math.sqrt((o.m[2] ** 2 + o.m[3] ** 2) / 2);
+  e.setAttribute('stroke-dasharray', L);
+  return (t, t0) => {
+    const p = cl((t - t0) / 0.36);
+    gira.style.opacity = cl(p * 1.8);
+    gira.style.transform = `rotate(${o.rot + (1 - back(p)) * -5}deg) scale(${0.72 + 0.28 * back(p)})`;
+    e.setAttribute('stroke-dashoffset', L * (1 - ss(cl((t - t0 - 0.42) / 0.5))));
+  };
+}
+
+const NAT = {
+  versao(c, sc) {
+    sc.innerHTML = `<div id="v1" class="big" style="position:absolute;left:0;top:176px;width:960px;text-align:center;font-size:112px;white-space:nowrap">SARPAS <span class="cy">LITE</span></div>
+      <div id="v2" style="position:absolute;left:270px;top:350px;width:420px;height:210px;border-radius:44px;background:#00FBFA;color:#0A1322;font-weight:900;font-size:150px;text-align:center;line-height:210px;box-shadow:0 0 60px rgba(0,251,250,.55)">1.1.1</div>
+      <div id="v3" style="position:absolute;left:0;top:626px;width:960px;text-align:center;font-weight:900;font-size:47px;text-transform:uppercase;white-space:nowrap">agora solicita voo de drone</div>
+      <div id="v4" class="mu" style="position:absolute;left:0;top:716px;width:960px;text-align:center;font-weight:600;font-size:31px">lojas atualizadas no fim de outubro de 2026</div>`;
+    const g = id => sc.querySelector('#' + id);
+    c.draw = t => { const u = t - c.t; sobe(g('v1'), u, 0.05); pop(g('v2'), u, 0.42, 0.4, 0.3); sobe(g('v3'), u, 0.9); sobe(g('v4'), u, 1.15); };
+  },
+  etapas(c, sc) {
+    const N = ['Dados', 'Local', 'Referência', 'Altura', 'Datas', 'Períodos', 'Docs', 'Verificação'];
+    let h = `<div id="e0" class="tile" style="left:0;top:0;width:960px;height:112px;display:flex;align-items:center;gap:22px;padding:0 34px;font-weight:900;font-size:46px">
+        <span style="width:22px;height:22px;border-radius:50%;background:#00FBFA;box-shadow:0 0 16px #00FBFA"></span>MAPA<span class="mu" style="font-weight:600;font-size:29px;margin-left:auto">marca o local e toca em Solicitar Voo</span></div>`;
+    N.forEach((n, i) => {
+      const x = (i % 2) * 492, y = 140 + Math.floor(i / 2) * 168;
+      h += `<div class="tile et" style="left:${x}px;top:${y}px;width:468px;height:146px;display:flex;align-items:center;gap:22px;padding:0 26px">
+        <span style="flex:none;width:84px;height:84px;border-radius:50%;background:#00FBFA;color:#0A1322;font-weight:900;font-size:50px;text-align:center;line-height:84px">${i + 1}</span>
+        <span style="font-weight:900;font-size:${n.length > 9 ? 37 : 43}px;text-transform:uppercase">${n}</span></div>`;
+    });
+    h += `<div id="e9" class="tile" style="left:0;top:826px;width:960px;height:120px;display:flex;align-items:center;gap:22px;padding:0 34px;font-weight:900;font-size:46px;box-shadow:0 0 0 2px rgba(53,224,138,.7),0 0 40px rgba(53,224,138,.25)">
+        <span style="width:60px;height:60px;border-radius:50%;background:#35E08A;color:#07130D;font-size:38px;text-align:center;line-height:60px">✓</span><span class="gr">PROTOCOLO</span>
+        <span class="mu" style="font-weight:600;font-size:29px;margin-left:auto">o número que identifica o voo</span></div>`;
+    sc.innerHTML = h;
+    const e0 = sc.querySelector('#e0'), e9 = sc.querySelector('#e9'), E = [...sc.querySelectorAll('.et')];
+    c.draw = t => { pop(e0, t, c.t + 1.36, 0.34, 0.8); pop(e9, t, c.t + 2.14, 0.34, 0.8); E.forEach((e, i) => pop(e, t, c.t + 2.46 + i * 0.13, 0.3, 0.6)); };
+  },
+  art38(c, sc) {
+    const pp = papel(sc, { img: '06.png', w: 1870, crop: [262, 20, 1250, 395], s: 0.95, y: 70, rot: -1.5, m: [490, 246, 304, 37] });
+    sc.insertAdjacentHTML('beforeend', `
+      <div class="src" style="left:14px;top:452px">ICA 100-40, art. 38, III · fonte: DECEA</div>
+      <div id="a1" class="tile" style="left:0;top:520px;width:466px;height:300px;padding:34px"><div class="big ye" style="font-size:118px">400</div><div class="big" style="font-size:54px;margin-top:4px">PÉS</div><div class="mu" style="font-weight:800;font-size:31px;margin-top:20px;text-transform:uppercase">categoria aberta</div></div>
+      <div id="a2" class="tile" style="left:494px;top:520px;width:466px;height:300px;padding:34px"><div class="big ye" style="font-size:118px">200</div><div class="big" style="font-size:54px;margin-top:4px">PÉS</div><div class="mu" style="font-weight:800;font-size:31px;margin-top:20px;text-transform:uppercase">voo recreativo</div></div>
+      <div id="a3" class="mu" style="position:absolute;left:0;top:856px;width:960px;text-align:center;font-weight:600;font-size:30px">no app: 121,92 m e 60,96 m · a norma arredonda para 120 e 60</div>`);
+    const g = id => sc.querySelector('#' + id);
+    c.draw = t => { pp(t, c.t + 0.02); pop(g('a1'), t, c.t + 0.5, 0.3, 0.7); pop(g('a2'), t, c.t + 0.72, 0.3, 0.7); sobe(g('a3'), t, c.t + 1.0); };
+  },
+  art57(c, sc) {
+    const pp = papel(sc, { img: '13.png', w: 1870, crop: [30, 755, 1040, 965], s: 0.93, y: 44, rot: 1.3, m: [430, 154, 180, 36] });
+    const L = [['30 min', 'categoria aberta e caso simples', 'art. 57, I', 0.24, '#FFD21F'],
+               ['4 dias', 'cruza FRZ ou área restrita', 'art. 57, II', 0.60, '#00FBFA'],
+               ['8 dias', 'acima de 400 pés, BVLOS ou +25 kg', 'art. 57, III', 1.0, '#00FBFA']];
+    let h = `<div class="src" style="left:14px;top:262px">ICA 100-40, art. 57 · fonte: DECEA</div>
+      <div id="b0" style="position:absolute;left:0;top:318px;font-weight:900;font-size:44px;text-transform:uppercase">antecedência mínima do pedido</div>`;
+    L.forEach((l, i) => {
+      const y = 396 + i * 186;
+      h += `<div class="bl" style="position:absolute;left:0;top:${y}px;width:960px;height:168px;opacity:0">
+        <div style="position:absolute;left:0;top:0;font-weight:900;font-size:76px;color:${l[4]};line-height:1">${l[0]}</div>
+        <div class="mu" style="position:absolute;right:0;top:34px;font-weight:800;font-size:27px">${l[2]}</div>
+        <div style="position:absolute;left:0;top:86px;width:960px;height:20px;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden"><b style="display:block;height:100%;width:${l[3] * 100}%;border-radius:10px;background:${l[4]};transform-origin:0 50%;box-shadow:0 0 16px ${l[4]}"></b></div>
+        <div style="position:absolute;left:0;top:120px;font-weight:800;font-size:31px">${l[1]}</div></div>`;
+    });
+    sc.insertAdjacentHTML('beforeend', h);
+    const b0 = sc.querySelector('#b0'), B = [...sc.querySelectorAll('.bl')];
+    c.draw = t => {
+      pp(t, c.t + 0.02); sobe(b0, t, c.t + 0.5);
+      B.forEach((b, i) => { const t0 = c.t + 0.72 + i * 0.3; sobe(b, t, t0, 0.3, 26); b.querySelector('b').style.transform = `scaleX(${ss(cl((t - t0 - 0.08) / 0.55))})`; });
+    };
+  },
+  aviso(c, sc) {
+    const s = Math.min(W / 1070, H / 1239), w = 1070 * s, h = 1239 * s;
+    sc.innerHTML = `<div id="av" style="position:absolute;left:${(W - w) / 2}px;top:0;width:${w}px;height:${h}px;border-radius:26px;overflow:hidden;isolation:isolate;transform-origin:50% 50%;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 30px 70px rgba(0,0,0,.6)">
+        <img src="../prints/14.jpg" style="position:absolute;left:0;top:0;width:${w}px;display:block">
+        <div id="hl" style="position:absolute;left:${62 * s}px;top:${232 * s}px;width:${822 * s}px;height:${60 * s}px;background:#FFD21F;mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)"></div></div>
+      <div class="src" style="left:${(W - w) / 2 + 8}px;top:${h - 50}px;display:none"></div>`;
+    const av = sc.querySelector('#av'), hl = sc.querySelector('#hl');
+    c.draw = t => { const u = t - c.t; av.style.transform = `scale(${1 + 0.03 * cl(u / 2.6)})`; hl.style.transform = `scaleX(${ss(cl((u - 1.25) / 0.6))})`; };
+  },
+  limites(c, sc) {
+    const L = [['✕', '#FF4D5A', 'Não lê anexos nem Observações', 'o app repete o aviso em três telas'],
+               ['!', '#FFB020', 'Aeronave tripulada por perto? Encerre', 'ICA 100-40, art. 36'],
+               ['!', '#FFB020', 'Os dados do pedido são responsabilidade sua', 'ICA 100-40, art. 58'],
+               ['!', '#FFB020', 'ANAC e ANATEL têm regras próprias', 'ICA 100-40, art. 35']];
+    let h = '';
+    L.forEach((l, i) => {
+      h += `<div class="tile lm" style="left:0;top:${24 + i * 232}px;width:960px;height:206px;display:flex;align-items:center;gap:30px;padding:0 34px;box-shadow:0 0 0 2px ${l[1]}99,0 18px 44px rgba(0,0,0,.5)">
+        <span style="flex:none;width:96px;height:96px;border-radius:50%;background:${l[1]};color:#0A1322;font-weight:900;font-size:62px;text-align:center;line-height:96px">${l[0]}</span>
+        <span><span style="display:block;font-weight:900;font-size:${l[2].length > 34 ? 36 : 41}px;line-height:1.12">${l[2]}</span><span class="mu" style="display:block;font-weight:600;font-size:29px;margin-top:10px">${l[3]}</span></span></div>`;
+    });
+    sc.innerHTML = h;
+    const R = [...sc.querySelectorAll('.lm')];
+    c.draw = t => R.forEach((r, i) => pop(r, t, c.t + 0.2 + i * 0.72, 0.34, 0.82));
+  },
+  fim(c, sc) {
+    sc.innerHTML = `<div id="f0" style="position:absolute;left:380px;top:70px;width:200px;height:200px;border-radius:50%;background:#35E08A;color:#07130D;font-weight:900;font-size:130px;text-align:center;line-height:200px;box-shadow:0 0 80px rgba(53,224,138,.55)">✓</div>
+      <div id="f1" class="big" style="position:absolute;left:0;top:340px;width:960px;text-align:center;font-size:150px">8 <span class="cy">ETAPAS</span></div>
+      <div id="f2" class="big" style="position:absolute;left:0;top:520px;width:960px;text-align:center;font-size:104px">1 <span class="gr">PROTOCOLO</span></div>
+      <div id="f3" class="mu" style="position:absolute;left:0;top:690px;width:960px;text-align:center;font-weight:800;font-size:38px;text-transform:uppercase;letter-spacing:.06em">direto do celular</div>`;
+    const g = id => sc.querySelector('#' + id);
+    c.draw = t => { const u = t - c.t; pop(g('f0'), u, 0.05, 0.4, 0.3); sobe(g('f1'), u, 0.4); sobe(g('f2'), u, 0.7); sobe(g('f3'), u, 1.0);
+      g('f0').style.transform += ` scale(${1 + 0.03 * Math.sin(u * 3)})`; };
+  },
+};
+
+C.forEach(c => {
+  if (c.tipo === 'print') fazPrint(c);
+  else { const sc = el('div'); sc.className = 'sc'; c.el = sc; NAT[c.tipo](c, sc); }
+  box.appendChild(c.el);
+});
+
+const rot = document.getElementById('rot'), tit = document.getElementById('tit');
+const T_TRILHA = (C.find(x => x.tipo === 'etapas') || C[0]).t, T_VERDE = (C.find(x => x.passo >= 9) || { t: 1e9 }).t;
+window.render = function (t) {
+  // fundo vivo
+  document.getElementById('grid').style.transform = `translate(${(t * 5) % 72}px,${(t * 3.2) % 72}px)`;
+  document.getElementById('blob').style.transform = `translate(${Math.sin(t * 0.31) * 90}px,${Math.cos(t * 0.23) * 120}px)`;
+  let k = 0; while (k + 1 < C.length && t >= C[k + 1].t) k++;
+  C.forEach((c, i) => {
+    if (i !== k) { c.el.style.opacity = 0; c.el.style.visibility = 'hidden'; return; }
+    c.el.style.visibility = 'visible';
+    const e = cl((t - c.t) / 0.3);
+    c.el.style.opacity = k === 0 ? 1 : cl(e * 1.6);
+    c.el.style.transform = k === 0 ? 'none' : `translateY(${(1 - back(e)) * 44}px) scale(${0.965 + 0.035 * back(e)})`;
+    c.draw(t);
+  });
+  const c = C[k];
+  rot.textContent = c.rot; tit.textContent = c.tit;
+  const mudou = k === 0 ? 0 : C[k - 1].tit === c.tit ? -9 : c.t;
+  const e = cl((t - mudou) / 0.3);
+  tit.style.transform = `translateY(${(1 - ss(e)) * 16}px)`; tit.style.opacity = e; rot.style.opacity = cl(e * 1.4);
+  // trilha das 8 etapas: aparece a partir da cena das etapas
+  trk.style.opacity = t >= T_TRILHA ? cl((t - T_TRILHA) / 0.4) : 0;
+  TB.forEach((b, i) => {
+    const n = i + 1;
+    const quando = (C.find(x => x.passo >= n) || { t: 1e9 }).t;
+    b.style.transform = `scaleX(${ss(cl((t - quando) / 0.45))})`;
+    b.style.background = t >= T_VERDE ? '#35E08A' : '#00FBFA';
+  });
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
+</script></body></html>

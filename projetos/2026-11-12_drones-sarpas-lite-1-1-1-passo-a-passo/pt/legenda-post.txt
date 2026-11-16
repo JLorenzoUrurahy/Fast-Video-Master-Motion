@@ -1,0 +1,30 @@
+O aplicativo do DECEA agora pede voo de drone direto do celular. Testei a versão 1.1.1 do SARPAS Lite, do mapa ao protocolo.
+
+As 8 etapas, na ordem:
+
+1️⃣ Dados: aeronave, perfil e tipo de voo. O nome da operação é obrigatório, e o campo Observações não entra na análise automática.
+
+2️⃣ Local: por GPS, toque ou área desenhada. O app avisa se a área cruza uma zona de restrição (FRZ), e aceita importar KML, GPX ou GeoJSON.
+
+3️⃣ Referência: o ponto de onde a altura é medida, a partir do solo e dentro da área de voo. Se souber a elevação real do terreno, informe.
+
+4️⃣ Altura: em metros ou pés. O limite aparece na tela: 400 pés na categoria aberta, 200 pés no voo recreativo (ICA 100-40, art. 38).
+
+5️⃣ Datas: início e término da janela do voo. Foi aqui o meu primeiro "Não aceito": o horário de início já tinha passado, e a operação exige 30 minutos de antecedência (art. 57, I). Corrigi e voltou para aprovação automática.
+
+6️⃣ Períodos: os dias e horários em que o drone voa de verdade. Um intervalo, toda semana, todos os dias ou uma agenda com vários blocos, até 16 regras por pedido.
+
+7️⃣ Docs: o app prefere PDF. No meu perfil o anexo era opcional, e a análise automática não lê anexo.
+
+8️⃣ Verificação: o app cruza as zonas de restrição e as regras antes de enviar. A pré-análise veio favorável, e o pedido foi aprovado, com protocolo.
+
+Depois, em Meus Voos, o menu de cada pedido deixa ver, clonar, imprimir ou cancelar.
+
+Aprovação automática não é licença para ignorar o entorno: se aparecer aeronave tripulada, a operação se encerra (art. 36), e os dados do pedido são responsabilidade de quem solicita (art. 58).
+
+Salva este post pra quando for pedir o seu voo.
+
+—
+Teste feito em 01/11/2026, versão 1.1.1, Android, conta de piloto. Norma: ICA 100-40 (DECEA).
+
+#drone #drones #sarpas #sarpaslite #decea #pilotodedrone #dronebrasil #regulamentacaodedrones #ica10040 #anac #voodedrone #dronepilot #dji #djimini #espacoaereo #legislacaodedrones #dronelife #aerolevantamento #filmagemaerea #rpas

@@ -1,0 +1,26 @@
+{
+ "id": "2026-11-13_tdah-os-lutos-silenciosos-do-tdah",
+ "titulo": "Os lutos silenciosos do TDAH",
+ "tipo": "palito",
+ "modo": "",
+ "assunto": "TDAH",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-13",
+ "formato": "9:16",
+ "fontes": [],
+ "voz": {
+  "pt": "1 · Lendário"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "69 s",
+   "voz": "1 · Lendário",
+   "rodizio": true,
+   "data": "2026-11-13"
+  }
+ ]
+}

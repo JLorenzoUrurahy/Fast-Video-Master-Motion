@@ -1,0 +1,15 @@
+[serious, urgent news anchor tone] Voos suspensos nos Estados Unidos. Serviços da Microsoft fora do ar. [measured] A proximidade dos episódios alimentou suspeitas de um ataque coordenado. [pointed] Mas o que está confirmado?
+
+[matter-of-fact] A pane da Microsoft começou no dia doze. No dia seguinte, uma falha nas comunicações do controle aéreo interrompeu decolagens por horas. A suspensão foi posteriormente encerrada.
+
+[measured] A hipótese de ataque cibernético coordenado circulou nas redes. Até esta atualização, não havia evidência pública que sustentasse essa conexão... ou classificasse o episódio como terrorismo. [firm] Governo e Microsoft disseram que as panes eram separadas.
+
+[measured] Outra narrativa apontou um agente de inteligência artificial fora de controle. [firm] A Microsoft afirmou que o problema foi técnico, sem relação com ataque cibernético, inteligência artificial ou agentes.
+
+[matter-of-fact] A meteorologia entrou na história como um terceiro alvo. Mas o serviço meteorológico esclareceu que seus radares funcionavam normalmente. Houve relato de problema regional em rádios, enquanto informações antigas circulavam como atuais.
+
+[measured] O novo sistema de planejamento aéreo com inteligência artificial, chamado Smart, também levantou suspeitas. [firm] O secretário de Transportes descartou seu envolvimento. A explicação apresentada pelo governo apontou sobrecarga em equipamentos antigos de telecomunicações.
+
+[measured] Também circularam previsões de um apocalipse digital em dezessete de novembro, com internet desligada e contas bancárias apagadas. [firm] Não há evidência apresentada para isso. O evento oficialmente anunciado para essa data é um teste nacional de alertas de emergência.
+
+[calm, deliberate] A proximidade no tempo não prova uma causa comum. Identificar um ataque exige evidência técnica. Informação responsável começa separando o que aconteceu... daquilo que se imagina.

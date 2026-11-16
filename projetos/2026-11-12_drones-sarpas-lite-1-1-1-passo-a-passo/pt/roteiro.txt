@@ -1,0 +1,29 @@
+[conversational, leaning in] O aplicativo do DECEA agora pede voo de drone direto do celular.
+
+[matter-of-fact] É a nova versão do SARPAS Laite. No teste, o pedido foi do mapa ao protocolo, em oito etapas.
+
+Começa no mapa. Você marca o local por GPS, por toque ou desenhando a área... e toca em Solicitar Voo.
+
+[measured] Etapa um, os dados. Você escolhe a aeronave, confere o perfil e o tipo de voo. O nome da operação é obrigatório. E atenção: o campo Observações não entra na análise automática.
+
+Etapa dois, o local. No teste, um círculo com raio de cinquenta metros. O próprio aplicativo avisa se a área cruza uma zona de restrição. E quem já tem a área pronta pode importar o arquivo.
+
+[steady] Etapa três, a referência. É o ponto de onde a altura é medida: a partir do solo, dentro da área de voo. O aplicativo mostra a elevação do terreno, e pede que você informe a real, se souber.
+
+Etapa quatro, a altura. Em metros ou em pés. O limite aparece escrito na tela: quatrocentos pés na categoria aberta, duzentos no voo recreativo. É o artigo trinta e oito da norma.
+
+[building] Etapa cinco, as datas. Você informa o início e o término da janela do voo. E foi aqui que veio o primeiro Não aceito. O horário de início já tinha passado, e a tela ficou vermelha: a operação exige trinta minutos de antecedência.
+
+[matter-of-fact] Corrigido o horário, o resultado voltou para aprovação automática.
+
+Etapa seis, os períodos. É aqui que você diz em quais dias e horários o drone voa de verdade: um intervalo só, toda semana, todos os dias, ou uma agenda com vários blocos. Cabem até dezesseis regras por pedido.
+
+Etapa sete, os documentos. O aplicativo prefere PDF. No perfil do teste, o anexo era opcional. Mas a análise automática não lê anexo.
+
+[brighter] Etapa oito, a verificação. O aplicativo cruza as zonas de restrição e as regras antes de enviar. A pré-análise veio favorável. Pedido enviado... e aprovado, com protocolo.
+
+[matter-of-fact] Depois, em Meus Voos, o menu de cada pedido deixa ver, clonar, imprimir ou cancelar.
+
+[direct] Só não confunda: aprovação automática não é licença para ignorar o entorno.
+
+[closing, warm] Salva este vídeo pra quando for pedir o seu voo.

@@ -1,0 +1,15 @@
+# Registro de vídeos entregues
+
+Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.json`. Não editar à mão.
+
+| # | Data | Assunto | Vídeo | Tipo | Idioma | Duração | Voz |
+|---|---|---|---|---|---|---|---|
+| 1 | 2026-11-09 | Geopolítica | Hezbollah no Brasil e na América Latina | Motion Stories · cenas geradas | pt | 79,5 s | 1 · Lendário |
+| 2 | 2026-11-12 | Drones | SARPAS Lite 1.1.1 passo a passo | Motion Stories · prints | pt | 135,7 s | 2 · Beto |
+| 3 | 2026-11-13 | Jiu-jitsu | Regras que ninguém precisava escrever no tatame | Bonecos Palito | pt | 107 s | 3 · Vagner |
+| 4 | 2026-11-13 | TDAH | Os lutos silenciosos do TDAH | Bonecos Palito | pt | 69 s | 1 · Lendário |
+| 5 | 2026-11-14 | Checagem | Voos suspensos e Microsoft ataque coordenado | Motion Stories · checagem | pt | 103,6 s | 2 · Beto |
+| 6 | 2026-11-15 | HATI | Criativo institucional | Criativos Comerciais | pt | 50,2 s | 3 · Vagner |
+| 7 | 2026-11-15 | HATI | Criativo institucional | Criativos Comerciais | en | 51,1 s | Brian (americana, fora do rodízio) |
+
+Vídeos no rodízio de vozes: 6. Última voz do rodízio: **3 · Vagner**.

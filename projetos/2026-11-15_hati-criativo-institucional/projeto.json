@@ -1,0 +1,39 @@
+{
+ "id": "2026-11-15_hati-criativo-institucional",
+ "titulo": "Criativo institucional",
+ "tipo": "criativo",
+ "modo": "",
+ "assunto": "HATI",
+ "idiomas": [
+  "pt",
+  "en"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-15",
+ "formato": "9:16",
+ "fontes": [
+  "https://hatidefense.com",
+  "PDF Apresentação Institucional (PT/EN)",
+  "PDF Cases (PT/EN, confidencial: sem nomes)"
+ ],
+ "voz": {
+  "pt": "3 · Vagner",
+  "en": "Brian (americana, fora do rodízio)"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "50,2 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-11-15"
+  },
+  {
+   "idioma": "en",
+   "duracao": "51,1 s",
+   "voz": "Brian (americana, fora do rodízio)",
+   "rodizio": false,
+   "data": "2026-11-15"
+  }
+ ]
+}
