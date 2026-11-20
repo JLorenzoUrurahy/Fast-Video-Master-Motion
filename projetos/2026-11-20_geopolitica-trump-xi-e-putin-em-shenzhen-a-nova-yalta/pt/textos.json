@@ -1,11 +1,8 @@
 {
  "titulo": "Trump, Xi e Putin em Shenzhen: a nova Yalta?",
  "idioma": "pt",
- "estado": "aprovado",
- "aprovacao": {
-  "modo": "editado",
-  "data": "2026-11-20"
- },
+ "estado": "rascunho",
+ "aprovacao": null,
  "trocas": [
   {
    "escrito": "Yalta",
@@ -35,18 +32,18 @@
  "blocos": [
   {
    "id": "gancho",
-   "tom": "serious, urgent news anchor tone",
-   "fala": "Nesta quinta-feira, pela primeira vez na história, os líderes das três maiores potências nucleares do planeta sentaram à mesma mesa. Trump, Xi Jinping e Putin. Em Shenzhen, na China.",
+   "tom": "playful, intrigued, leaning in",
+   "fala": "Olha essa foto. Trump, Xi Jinping e Putin, lado a lado... igualzinho a Yalta, em 1945. Calma: essa aqui é montagem. Mas a reunião? Aconteceu de verdade.",
    "tela": [
-    "19 NOV 2026 · SHENZHEN",
-    "TRUMP · XI JINPING · PUTIN",
-    "1ª REUNIÃO A TRÊS DA HISTÓRIA"
+    "2026",
+    "MONTAGEM INSPIRADA NO ENCONTRO",
+    "TRUMP · XI JINPING · PUTIN"
    ]
   },
   {
    "id": "yalta",
-   "tom": "measured",
-   "fala": "A comparação veio na hora: Yalta, 1945. Churchill, Roosevelt e Stalin redesenhando o mapa do pós-guerra. 81 anos depois, três líderes de novo, lado a lado.",
+   "tom": "storytelling, a bit dramatic",
+   "fala": "Em 1945, Churchill, Roosevelt e Stalin sentaram assim e redesenharam o mapa do pós-guerra. 81 anos depois, a cena se repete. Coincidência?",
    "tela": [
     "YALTA · 1945",
     "CHURCHILL · ROOSEVELT · STALIN",
@@ -54,67 +51,68 @@
    ]
   },
   {
-   "id": "o-que-mudou",
-   "tom": "matter-of-fact",
-   "fala": "Mas o cenário mudou. Desta vez, a anfitriã é a China. E a Rússia, que o Ocidente tentou isolar, voltou à mesa como interlocutora direta.",
+   "id": "reuniao",
+   "tom": "energetic, news flash",
+   "fala": "Nesta quinta-feira, em Shenzhen, na China, os líderes das três maiores potências nucleares do planeta sentaram à mesma mesa. Pela primeira vez na história.",
    "tela": [
-    "ANFITRIÃ: CHINA",
-    "RÚSSIA DE VOLTA À MESA"
+    "19 NOV 2026 · SHENZHEN",
+    "1ª REUNIÃO A TRÊS DA HISTÓRIA"
    ]
   },
   {
-   "id": "pauta",
-   "tom": "matter-of-fact",
-   "fala": "Na pauta: a guerra na Ucrânia, o Irã e a redução dos arsenais nucleares. A conversa a três durou menos de uma hora e meia.",
+   "id": "teoria",
+   "tom": "excited, mock alarm, then sly",
+   "fala": "E a internet pirou: é a nova Yalta! Vão dividir o mundo de novo! Nova ordem mundial! ... Teoria da conspiração? Ou será mesmo?",
    "tela": [
-    "UCRÂNIA",
-    "IRÃ",
-    "ARSENAIS NUCLEARES",
-    "MENOS DE 1H30 DE REUNIÃO"
+    "A NOVA YALTA?",
+    "NOVA ORDEM MUNDIAL?",
+    "TEORIA DA CONSPIRAÇÃO... OU SERÁ MESMO?"
    ]
   },
   {
-   "id": "o-que-saiu",
-   "tom": "measured",
-   "fala": "O que saiu de lá? Uma declaração de quatro pontos: mais produção de petróleo, reforma da ONU, um recado aos tribunais internacionais... e a frase de que uma guerra nuclear não pode ser vencida e nunca deve ser travada.",
+   "id": "o-que-rolou",
+   "tom": "quick, matter-of-fact, a little wry",
+   "fala": "Vamos aos fatos. Menos de uma hora e meia de conversa. Na pauta: Ucrânia, Irã e arsenais nucleares. O resultado? Uma declaração de quatro pontos: mais petróleo, reforma da ONU, um recado aos tribunais internacionais... e a promessa de que guerra nuclear ninguém vence.",
    "tela": [
+    "MENOS DE 1H30 DE CONVERSA",
+    "UCRÂNIA · IRÃ · ARSENAIS NUCLEARES",
     "DECLARAÇÃO DE 4 PONTOS",
     "1 · MAIS PETRÓLEO",
     "2 · REFORMA DA ONU",
     "3 · RECADO AOS TRIBUNAIS INTERNACIONAIS",
-    "4 · GUERRA NUCLEAR NÃO SE VENCE"
+    "4 · GUERRA NUCLEAR NINGUÉM VENCE"
    ]
   },
   {
-   "id": "o-que-nao-saiu",
-   "tom": "firm",
-   "fala": "O que não saiu: acordo sobre a Ucrânia. Cessar-fogo. Acordo sobre o Irã. E um novo tratado de armas nucleares. A China já tinha avisado que negociar isso a três não era realista.",
+   "id": "o-que-nao-rolou",
+   "tom": "deadpan, punchy",
+   "fala": "E dividir o mundo? Nada. Zero acordo sobre a Ucrânia. Zero cessar-fogo. Zero acordo sobre o Irã. E nenhum tratado nuclear novo.",
    "tela": [
-    "SEM ACORDO",
-    "UCRÂNIA",
-    "CESSAR-FOGO",
-    "IRÃ",
-    "NOVO TRATADO NUCLEAR"
+    "DIVIDIR O MUNDO?",
+    "UCRÂNIA: ZERO ACORDO",
+    "CESSAR-FOGO: ZERO",
+    "IRÃ: ZERO ACORDO",
+    "TRATADO NUCLEAR: NENHUM"
    ]
   },
   {
-   "id": "nova-yalta",
-   "tom": "measured",
-   "fala": "Moscou vendeu o encontro como uma nova Yalta. A maior parte dos analistas discorda: muito símbolo, pouca substância.",
+   "id": "veredito",
+   "tom": "amused, then thoughtful",
+   "fala": "Então... nova Yalta? Moscou adorou a ideia. Os analistas, nem tanto: muito símbolo, pouca substância. Só que símbolo também é poder. E os três na mesma mesa, sem intermediários, já dizem muita coisa.",
    "tela": [
-    "UMA NOVA YALTA?",
-    "MOSCOU: SIM",
-    "ANALISTAS: MAIS SÍMBOLO QUE SUBSTÂNCIA"
+    "MOSCOU: NOVA YALTA!",
+    "ANALISTAS: MUITO SÍMBOLO, POUCA SUBSTÂNCIA",
+    "SÍMBOLO TAMBÉM É PODER"
    ]
   },
   {
    "id": "fecho",
-   "tom": "calm, deliberate",
-   "fala": "Só que símbolo também é poder. A cena aconteceu: Washington, Pequim e Moscou à mesma mesa, sem intermediários. Se Yalta definiu o século 20, Shenzhen mostrou quem quer escrever as regras do século 21. E desta vez, ninguém pode dizer que não estava vendo.",
+   "tom": "confident, inviting, playful",
+   "fala": "Se Yalta definiu o século 20, Shenzhen mostrou quem quer mandar no século 21. E você? Teoria da conspiração... ou só o começo? Comenta aí.",
    "tela": [
-    "WASHINGTON · PEQUIM · MOSCOU",
     "YALTA: O SÉCULO 20",
-    "SHENZHEN: O SÉCULO 21?"
+    "SHENZHEN: O SÉCULO 21?",
+    "CONSPIRAÇÃO OU SÓ O COMEÇO?"
    ]
   }
  ],
@@ -125,6 +123,13 @@
    "campo": "fala",
    "de": "Ontem, pela primeira vez na história, os líderes das três maiores potências nucleares do planeta sentaram à mesma mesa. Trump, Xi Jinping e Putin. Em Shenzhen, na China.",
    "para": "Nesta quinta-feira, pela primeira vez na história, os líderes das três maiores potências nucleares do planeta sentaram à mesma mesa. Trump, Xi Jinping e Putin. Em Shenzhen, na China."
+  },
+  {
+   "data": "2026-11-20",
+   "bloco": "todos",
+   "campo": "reescrita",
+   "de": "versão 1 (tom de checagem)",
+   "para": "versão 2: tom de Instagram, com a montagem e a polêmica da \"nova Yalta\", a pedido do João"
   }
  ]
 }
