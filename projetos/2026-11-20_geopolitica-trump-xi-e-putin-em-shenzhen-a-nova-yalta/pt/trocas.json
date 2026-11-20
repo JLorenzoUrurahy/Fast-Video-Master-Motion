@@ -1,9 +1,5 @@
 [
  {
-  "de": "Ialta",
-  "para": "Yalta"
- },
- {
   "de": "mil novecentos e quarenta e cinco",
   "para": "1945"
  },
@@ -18,6 +14,10 @@
  {
   "de": "século vinte",
   "para": "século 20"
+ },
+ {
+  "de": "Ialta",
+  "para": "Yalta"
  },
  {
   "de": "Onu",

@@ -30,6 +30,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .item .ic{flex:none;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:36px;color:#0a0c12}
 .item .ic svg{width:60%;height:60%}
 .item .tx{font-weight:900;text-transform:uppercase;white-space:nowrap;line-height:1}
+.etq{left:0;top:0;white-space:nowrap;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px 9px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.6)}
 .selo{white-space:nowrap;padding:16px 28px 13px;border:7px solid currentColor;border-radius:18px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;text-align:center;line-height:1.08;
   background:rgba(6,8,13,.93);box-shadow:0 0 0 5px rgba(6,8,13,.93),0 0 0 8px currentColor,0 20px 50px rgba(0,0,0,.65)}
 #ilu{position:absolute;right:56px;top:118px;font-weight:800;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:5px 12px 4px;background:rgba(5,7,12,.55);opacity:0}
@@ -67,6 +68,7 @@ function monta() {
   (window.PECAS || []).forEach(p => {
     const d = el('div', 'pc'), im = el('img'); im.src = arq(p.img); d.appendChild(im); d.style.width = p.w + 'px';
     if (p.mistura) d.style.mixBlendMode = p.mistura;
+    if (p.moldura) d.style.boxShadow = '0 0 0 10px #f1e7cf,0 0 0 12px rgba(0,0,0,.35),0 26px 60px rgba(0,0,0,.75)';
     p.h = p.w * I[p.img].h / I[p.img].w; p.el = d; document.getElementById(p.frente ? 'pecas1' : 'pecas0').appendChild(d);
   });
   const telas = document.getElementById('telas');
@@ -78,10 +80,11 @@ function monta() {
       med.textContent = txt; med.style.cssText = `font-size:${um}px;white-space:nowrap`;
       if (med.offsetWidth <= 960 || !txt.includes(' ')) { d.style.fontSize = um + 'px'; d.style.whiteSpace = 'nowrap'; d.textContent = txt; }
       else { const P = txt.split(' '); let melhor = null;
-        for (let k = 1; k < P.length; k++) { const a = P.slice(0, k).join(' '), b = P.slice(k).join(' '), fs = Math.min(cabe(a, 960, [112, 102, 94, 86, 78, 70, 62]), cabe(b, 960, [112, 102, 94, 86, 78, 70, 62])); if (!melhor || fs > melhor[0]) melhor = [fs, a, b]; }
+        for (let k = 1; k < P.length; k++) { const a = P.slice(0, k).join(' '), b = P.slice(k).join(' '), fs = Math.min(cabe(a, 960, [112, 102, 94, 86, 78, 70, 62, 56, 50, 46]), cabe(b, 960, [112, 102, 94, 86, 78, 70, 62, 56, 50, 46])); if (!melhor || fs > melhor[0]) melhor = [fs, a, b]; }
         d.style.fontSize = melhor[0] + 'px'; d.innerHTML = esc(melhor[1]) + '<br>' + esc(melhor[2]); }
       if (e.centro) { d.style.textAlign = 'center'; }
       telas.appendChild(d); e.els.push(d); }
+    else if (e.tipo === 'etq') { const d = el('div', 'tl etq', `font-size:${e.tam || 34}px;background:${COR[e.fundo] || e.fundo || COR.amarelo};color:${e.cor ? cor : '#0a0c12'}`); d.textContent = txt; telas.appendChild(d); e.els.push(d); }
     else if (e.tipo === 'tags') { txt.split(/\s*·\s*/).forEach((p, k) => { const d = el('div', 'tl tag', `left:0;top:0`); d.textContent = p; telas.appendChild(d); d._x = (e.xs || [190, 540, 890])[k]; d._y = e.y; d._t = e.ts[k]; e.els.push(d); }); }
     else if (e.tipo === 'item') { const m = /^(\d+)\s*·\s*(.*)$/.exec(txt), rot = m ? m[2] : txt, fs = cabe(rot, 820, [50, 46, 42, 38, 34, 31, 28]);
       const d = el('div', 'tl item', `top:${e.y}px`); if (e.borda) d.style.boxShadow = `0 0 0 3px ${COR[e.borda] || e.borda},0 14px 34px rgba(0,0,0,.55)`;
@@ -129,6 +132,8 @@ window.render = function (t) {
       if (u < -0.02 || t > fim + 0.05) { d.style.opacity = 0; return; }
       const p = cl(u / 0.34);
       if (e.tipo === 'tags') { d.style.opacity = cl(p * 1.8) * sai; d.style.transform = `translate(${d._x}px,${d._y}px) translate(-50%,-50%) scale(${0.5 + 0.5 * back(p)})`; }
+      else if (e.tipo === 'etq') { const b = e.bate != null ? Math.max(0, 1 - Math.abs(t - e.bate - 0.12) / 0.3) : 0;
+        d.style.opacity = cl(p * 1.8) * sai; d.style.transform = `translate(${e.x}px,${e.y}px) translate(-50%,-50%) rotate(${e.rot || 0}deg) scale(${(0.5 + 0.5 * back(p)) * (1 + 0.16 * ss(b))})`; }
       else if (e.tipo === 'selo') { const q = cl(u / 0.2), tr = u > 0.2 ? 0.07 * Math.exp(-(u - 0.2) * 9) * Math.sin((u - 0.2) * 36) : 0;
         d.style.opacity = cl(u / 0.07) * sai; d.style.transform = `rotate(${(e.rot == null ? -5 : e.rot) + tr * 30}deg) scale(${lerp(2.4, 1, q * q) * (1 + tr)})`; }
       else if (e.tipo === 'item') { d.style.opacity = cl(p * 1.6) * sai; d.style.transform = `translateX(${(1 - back(p)) * -70}px)`; }

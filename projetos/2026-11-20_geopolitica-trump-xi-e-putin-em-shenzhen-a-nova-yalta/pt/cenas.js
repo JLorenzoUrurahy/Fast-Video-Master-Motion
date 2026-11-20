@@ -1,75 +1,75 @@
-// Trump, Xi e Putin em Shenzhen — plano de cenas (voz 1, Lendário, 94,0 s). Tempos tirados do words.json.
+// Trump, Xi e Putin em Shenzhen, versão 2 (tom de Instagram) — voz 1, Lendário, 92,33 s. Tempos do words.json.
 // Os textos de tela vêm do textos.json aprovado (chave "bloco.N"); aqui ficam só tempos, imagens e posições.
 // Câmera: [tempo, escala, foco x, foco y]; o foco da imagem fica preso em (540, 800) na tela.
-window.DUR = 95.6;
+window.DUR = 93.9;
 window.ILUSTRA = 'Ilustração · IA';
 window.FUNDOS = [
-  { t: 0.00, img: 'p-lideres', ilustra: true, cam: [[0, 1.06, .5, .5], [12.4, 1.2, .5, .48]] },
-  { t: 12.39, img: 'p-yalta', ilustra: true, cam: [[12.39, 1.22, .5, .2], [20.5, 1.3, .5, .21], [22.4, 1.16, .5, .6], [25.3, 1.22, .5, .6]] },
-  { t: 25.20, img: 'p-mesa', ilustra: true, cam: [[25.2, 1.08, .5, .42], [34.3, 1.2, .5, .45]] },
-  { t: 34.30 },
-  { t: 42.07, img: 'p-mesa', ilustra: true, escuro: .66, cam: [[42.07, 1.3, .5, .6], [55.9, 1.42, .5, .62]] },
-  { t: 55.91, img: 'p-nuclear', ilustra: true, escuro: .5, cam: [[55.91, 1.0, .5, .417], [68.1, 1.08, .5, .44]] },
-  { t: 68.08, img: 'p-yalta', ilustra: true, escuro: .4, cam: [[68.08, 1.1, .5, .36], [75.9, 1.18, .5, .4]] },
-  { t: 75.84, img: 'p-lideres', ilustra: true, cam: [[75.84, 1.2, .5, .47], [84.5, 1.08, .5, .5]] },
-  { t: 84.48 },
+  { t: 0.00, img: 'p-mesa', escuro: .74, cam: [[0, 1.25, .5, .5], [13.4, 1.36, .5, .52]] },
+  { t: 13.36, img: 'p-yalta', ilustra: true, cam: [[13.36, 1.22, .5, .2], [20.4, 1.3, .5, .21], [22.3, 1.16, .5, .6], [24.9, 1.22, .5, .6]] },
+  { t: 24.88, img: 'p-lideres', ilustra: true, cam: [[24.88, 1.06, .5, .5], [34.3, 1.18, .5, .48]] },
+  { t: 34.32, img: 'p-nuclear', ilustra: true, escuro: .42, cam: [[34.32, 1.0, .5, .417], [42.8, 1.1, .5, .36]] },
+  { t: 42.81, img: 'p-mesa', ilustra: true, escuro: .66, cam: [[42.81, 1.3, .5, .6], [60.1, 1.42, .5, .62]] },
+  { t: 60.14, img: 'p-nuclear', ilustra: true, escuro: .5, cam: [[60.14, 1.05, .5, .44], [68.9, 1.12, .5, .46]] },
+  { t: 68.89, img: 'p-yalta', ilustra: true, escuro: .4, cam: [[68.89, 1.1, .5, .36], [76.5, 1.16, .5, .4]] },
+  { t: 76.45, img: 'p-lideres', ilustra: true, cam: [[76.45, 1.2, .5, .47], [83.2, 1.08, .5, .5]] },
+  { t: 83.13 },
 ];
 window.PECAS = [
-  // 3 · anfitriã China, Rússia de volta
-  { img: 'band-china', t0: 27.36, t1: 34.1, x: 330, y: 800, w: 430, ent: 'pop', flutua: 6, frente: 1 },
-  { img: 'band-russia', t0: 29.12, t1: 34.1, x: 765, y: 870, w: 430, ent: 'pop', flutua: 6, fase: 2, frente: 1 },
-  // 4 · pauta
-  { img: 'mapa-hud', t0: 34.3, t1: 41.9, x: 540, y: 470, w: 700, ent: 'pop', gira: 4, op: .62 },
-  { img: 'radar-p', t0: 34.7, t1: 41.9, x: 900, y: 240, w: 210, ent: 'pop', gira: -24, op: .9 },
-  { img: 'satelite', t0: 35.0, t1: 41.9, x: 210, y: 250, w: 300, ent: 'esq', flutua: 8, deriva: 6 },
-  // 5 · declaração
-  { img: 'papel', t0: 43.34, t1: 55.75, x: 540, y: 462, w: 1040, ent: 'pop', frente: 1 },
-  // 6 · o que não saiu
-  { img: 'lancador', t0: 61.6, t1: 67.95, x: 730, y: 1190, w: 620, ent: 'dir', frente: 1 },
-  { img: 'radiacao', t0: 62.56, t1: 67.95, x: 190, y: 1160, w: 250, ent: 'pop', gira: 8, frente: 1 },
+  // 1 · gancho: a montagem (2026) e a foto de Yalta (1945)
+  { img: 'm-2026', t0: 0.05, t1: 13.2, x: 540, y: 520, w: 900, ent: 'pop', rot: -1.5, cresce: .002, moldura: 1, frente: 1 },
+  { img: 'm-1945', t0: 4.72, t1: 13.2, x: 540, y: 1085, w: 840, ent: 'sobe', rot: 1.5, cresce: .002, moldura: 1, frente: 1 },
+  // 4 · a teoria
+  { img: 'fumaca', t0: 34.4, t1: 42.7, x: 820, y: 330, w: 640, ent: 'dir', deriva: -10, op: .55 },
+  { img: 'radar', t0: 34.8, t1: 42.7, x: 190, y: 300, w: 300, ent: 'pop', gira: 30, op: .8 },
+  // 5 · o que rolou
+  { img: 'papel', t0: 50.45, t1: 60.0, x: 540, y: 462, w: 1040, ent: 'pop', frente: 1 },
+  // 6 · o que não rolou
+  { img: 'lancador', t0: 66.81, t1: 68.8, x: 730, y: 1190, w: 620, ent: 'dir', frente: 1 },
   // 8 · fecho
-  { img: 'globo', t0: 84.48, x: 540, y: 1310, w: 1080, ent: 'sobe', op: .95 },
-  { img: 'sol', t0: 86.5, x: 540, y: 1250, w: 620, ent: 'pop', pulsa: .03, mistura: 'screen', op: .75 },
-  { img: 'triangulo', t0: 84.6, x: 540, y: 930, w: 600, ent: 'pop', pulsa: .012 },
-  { img: 'band-china', t0: 85.0, x: 540, y: 640, w: 200, ent: 'pop', flutua: 4, frente: 1 },
-  { img: 'band-eua', t0: 85.3, x: 250, y: 1110, w: 200, ent: 'pop', flutua: 4, fase: 1, frente: 1 },
-  { img: 'band-russia', t0: 85.6, x: 830, y: 1110, w: 200, ent: 'pop', flutua: 4, fase: 2, frente: 1 },
+  { img: 'globo', t0: 83.13, x: 540, y: 1310, w: 1080, ent: 'sobe', op: .95 },
+  { img: 'sol', t0: 85.1, x: 540, y: 1250, w: 620, ent: 'pop', pulsa: .03, mistura: 'screen', op: .7 },
+  { img: 'triangulo', t0: 83.3, x: 540, y: 930, w: 600, ent: 'pop', pulsa: .012 },
+  { img: 'band-china', t0: 83.7, x: 540, y: 640, w: 200, ent: 'pop', flutua: 4, frente: 1 },
+  { img: 'band-eua', t0: 84.0, x: 250, y: 1110, w: 200, ent: 'pop', flutua: 4, fase: 1, frente: 1 },
+  { img: 'band-russia', t0: 84.3, x: 830, y: 1110, w: 200, ent: 'pop', flutua: 4, fase: 2, frente: 1 },
 ];
 window.TELAS = [
-  // 1 · gancho
-  { tipo: 'chip', txt: 'gancho.1', t: 0.15, ate: 12.25, y: 150 },
-  { tipo: 'tit', txt: 'gancho.3', t: 1.20, ate: 12.25, y: 208, cor: 'amarelo' },
-  { tipo: 'tags', txt: 'gancho.2', ts: [8.32, 8.96, 9.92], ate: 12.25, y: 1150 },
+  // 1 · gancho (na montagem a ordem da esquerda para a direita é Xi, Putin, Trump)
+  { tipo: 'etq', txt: 'gancho.1', t: 0.30, ate: 13.2, x: 158, y: 366, tam: 46 },
+  { tipo: 'etq', txt: 'gancho.2', t: 0.45, ate: 13.2, x: 540, y: 772, tam: 38, fundo: '#E0392F', cor: 'branco', bate: 9.70 },
+  { tipo: 'tags', txt: 'gancho.3', ts: [1.36, 2.00, 2.96], xs: [840, 240, 540], ate: 13.2, y: 676 },
+  { tipo: 'etq', txt: 'yalta.1', t: 5.68, ate: 13.2, x: 238, y: 893, tam: 36 },
   // 2 · Yalta
-  { tipo: 'chip', txt: 'yalta.1', t: 14.24, ate: 20.7, y: 150 },
-  { tipo: 'tags', txt: 'yalta.2', ts: [17.04, 17.52, 18.16], ate: 20.7, y: 1200 },
-  { tipo: 'tit', txt: 'yalta.3', t: 20.88, ate: 25.05, y: 190, cor: 'amarelo' },
-  // 3 · o que mudou
-  { tipo: 'tit', txt: 'o-que-mudou.1', t: 27.36, ate: 29.0, y: 190, cor: 'amarelo' },
-  { tipo: 'tit', txt: 'o-que-mudou.2', t: 29.12, ate: 34.15, y: 190 },
-  // 4 · pauta
-  { tipo: 'item', txt: 'pauta.1', t: 35.60, ate: 41.95, y: 830 },
-  { tipo: 'item', txt: 'pauta.2', t: 36.40, ate: 41.95, y: 952 },
-  { tipo: 'item', txt: 'pauta.3', t: 37.84, ate: 41.95, y: 1074 },
-  { tipo: 'selo', txt: 'pauta.4', t: 40.60, ate: 41.95, y: 1290, cor: 'amarelo', rot: -4 },
-  // 5 · o que saiu
-  { tipo: 'tit', txt: 'o-que-saiu.1', t: 43.52, ate: 55.8, y: 168 },
-  { tipo: 'item', txt: 'o-que-saiu.2', t: 45.48, ate: 55.8, y: 590 },
-  { tipo: 'item', txt: 'o-que-saiu.3', t: 46.96, ate: 55.8, y: 712 },
-  { tipo: 'item', txt: 'o-que-saiu.4', t: 48.20, ate: 55.8, y: 834 },
-  { tipo: 'item', txt: 'o-que-saiu.5', t: 51.60, ate: 55.8, y: 956 },
-  // 6 · o que não saiu
-  { tipo: 'tit', txt: 'o-que-nao-saiu.1', t: 56.16, ate: 67.95, y: 190, cor: 'vermelho' },
-  { tipo: 'item', txt: 'o-que-nao-saiu.2', t: 57.24, ate: 67.95, y: 470, ico: 'x', borda: 'vermelho' },
-  { tipo: 'item', txt: 'o-que-nao-saiu.3', t: 58.76, ate: 67.95, y: 592, ico: 'x', borda: 'vermelho' },
-  { tipo: 'item', txt: 'o-que-nao-saiu.4', t: 59.96, ate: 67.95, y: 714, ico: 'x', borda: 'vermelho' },
-  { tipo: 'item', txt: 'o-que-nao-saiu.5', t: 61.60, ate: 67.95, y: 836, ico: 'x', borda: 'vermelho' },
-  // 7 · nova Yalta?
-  { tipo: 'tit', txt: 'nova-yalta.1', t: 68.30, ate: 75.7, y: 190, cor: 'amarelo' },
-  { tipo: 'item', txt: 'nova-yalta.2', t: 69.72, ate: 75.7, y: 1050 },
-  { tipo: 'item', txt: 'nova-yalta.3', t: 73.48, ate: 75.7, y: 1172 },
+  { tipo: 'chip', txt: 'yalta.1', t: 13.56, ate: 20.6, y: 150 },
+  { tipo: 'tags', txt: 'yalta.2', ts: [15.50, 15.84, 16.64], ate: 20.6, y: 1200 },
+  { tipo: 'tit', txt: 'yalta.3', t: 20.80, ate: 24.75, y: 190, cor: 'amarelo' },
+  // 3 · a reunião
+  { tipo: 'chip', txt: 'reuniao.1', t: 25.20, ate: 34.2, y: 150 },
+  { tipo: 'tit', txt: 'reuniao.2', t: 32.24, ate: 34.2, y: 208, cor: 'amarelo' },
+  // 4 · a teoria
+  { tipo: 'selo', txt: 'teoria.1', t: 35.76, ate: 42.7, y: 560, cor: 'amarelo', rot: -6 },
+  { tipo: 'selo', txt: 'teoria.2', t: 38.40, ate: 42.7, y: 790, cor: 'vermelho', rot: 4 },
+  { tipo: 'tit', txt: 'teoria.3', t: 40.22, ate: 42.7, y: 960, centro: 1 },
+  // 5 · o que rolou
+  { tipo: 'selo', txt: 'o-que-rolou.1', t: 44.01, ate: 50.3, y: 270, cor: 'amarelo', rot: -3 },
+  { tipo: 'tags', txt: 'o-que-rolou.2', ts: [46.89, 47.61, 48.09], xs: [165, 395, 760], ate: 50.3, y: 470 },
+  { tipo: 'tit', txt: 'o-que-rolou.3', t: 50.69, ate: 60.0, y: 168 },
+  { tipo: 'item', txt: 'o-que-rolou.4', t: 52.49, ate: 60.0, y: 590 },
+  { tipo: 'item', txt: 'o-que-rolou.5', t: 53.49, ate: 60.0, y: 712 },
+  { tipo: 'item', txt: 'o-que-rolou.6', t: 54.57, ate: 60.0, y: 834 },
+  { tipo: 'item', txt: 'o-que-rolou.7', t: 57.85, ate: 60.0, y: 956 },
+  // 6 · o que não rolou
+  { tipo: 'tit', txt: 'o-que-nao-rolou.1', t: 60.17, ate: 68.8, y: 190, cor: 'amarelo' },
+  { tipo: 'item', txt: 'o-que-nao-rolou.2', t: 62.21, ate: 68.8, y: 470, ico: 'x', borda: 'vermelho' },
+  { tipo: 'item', txt: 'o-que-nao-rolou.3', t: 63.85, ate: 68.8, y: 592, ico: 'x', borda: 'vermelho' },
+  { tipo: 'item', txt: 'o-que-nao-rolou.4', t: 65.25, ate: 68.8, y: 714, ico: 'x', borda: 'vermelho' },
+  { tipo: 'item', txt: 'o-que-nao-rolou.5', t: 66.81, ate: 68.8, y: 836, ico: 'x', borda: 'vermelho' },
+  // 7 · veredito
+  { tipo: 'item', txt: 'veredito.1', t: 70.93, ate: 76.35, y: 1050 },
+  { tipo: 'item', txt: 'veredito.2', t: 73.47, ate: 76.35, y: 1172 },
+  { tipo: 'tit', txt: 'veredito.3', t: 76.89, ate: 83.0, y: 190, cor: 'amarelo' },
   // 8 · fecho
-  { tipo: 'tags', txt: 'fecho.1', ts: [79.96, 80.48, 81.04], ate: 84.3, y: 1150 },
-  { tipo: 'tit', txt: 'fecho.2', t: 84.64, y: 140 },
-  { tipo: 'tit', txt: 'fecho.3', t: 86.56, y: 250, cor: 'amarelo' },
+  { tipo: 'tit', txt: 'fecho.1', t: 83.29, y: 140 },
+  { tipo: 'tit', txt: 'fecho.2', t: 85.05, y: 250, cor: 'amarelo' },
+  { tipo: 'selo', txt: 'fecho.3', t: 89.10, y: 1350, cor: 'amarelo', rot: -3 },
 ];

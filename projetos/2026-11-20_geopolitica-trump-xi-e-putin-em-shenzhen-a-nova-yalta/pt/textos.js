@@ -1,47 +1,48 @@
 // gerado por nucleo/textos.py a partir do textos.json aprovado — nao editar aqui
 window.TEXTOS = {
  "gancho": [
-  "19 NOV 2026 · SHENZHEN",
-  "TRUMP · XI JINPING · PUTIN",
-  "1ª REUNIÃO A TRÊS DA HISTÓRIA"
+  "2026",
+  "MONTAGEM INSPIRADA NO ENCONTRO",
+  "TRUMP · XI JINPING · PUTIN"
  ],
  "yalta": [
   "YALTA · 1945",
   "CHURCHILL · ROOSEVELT · STALIN",
   "81 ANOS DEPOIS"
  ],
- "o-que-mudou": [
-  "ANFITRIÃ: CHINA",
-  "RÚSSIA DE VOLTA À MESA"
+ "reuniao": [
+  "19 NOV 2026 · SHENZHEN",
+  "1ª REUNIÃO A TRÊS DA HISTÓRIA"
  ],
- "pauta": [
-  "UCRÂNIA",
-  "IRÃ",
-  "ARSENAIS NUCLEARES",
-  "MENOS DE 1H30 DE REUNIÃO"
+ "teoria": [
+  "A NOVA YALTA?",
+  "NOVA ORDEM MUNDIAL?",
+  "TEORIA DA CONSPIRAÇÃO... OU SERÁ MESMO?"
  ],
- "o-que-saiu": [
+ "o-que-rolou": [
+  "MENOS DE 1H30 DE CONVERSA",
+  "UCRÂNIA · IRÃ · ARSENAIS NUCLEARES",
   "DECLARAÇÃO DE 4 PONTOS",
   "1 · MAIS PETRÓLEO",
   "2 · REFORMA DA ONU",
   "3 · RECADO AOS TRIBUNAIS INTERNACIONAIS",
-  "4 · GUERRA NUCLEAR NÃO SE VENCE"
+  "4 · GUERRA NUCLEAR NINGUÉM VENCE"
  ],
- "o-que-nao-saiu": [
-  "SEM ACORDO",
-  "UCRÂNIA",
-  "CESSAR-FOGO",
-  "IRÃ",
-  "NOVO TRATADO NUCLEAR"
+ "o-que-nao-rolou": [
+  "DIVIDIR O MUNDO?",
+  "UCRÂNIA: ZERO ACORDO",
+  "CESSAR-FOGO: ZERO",
+  "IRÃ: ZERO ACORDO",
+  "TRATADO NUCLEAR: NENHUM"
  ],
- "nova-yalta": [
-  "UMA NOVA YALTA?",
-  "MOSCOU: SIM",
-  "ANALISTAS: MAIS SÍMBOLO QUE SUBSTÂNCIA"
+ "veredito": [
+  "MOSCOU: NOVA YALTA!",
+  "ANALISTAS: MUITO SÍMBOLO, POUCA SUBSTÂNCIA",
+  "SÍMBOLO TAMBÉM É PODER"
  ],
  "fecho": [
-  "WASHINGTON · PEQUIM · MOSCOU",
   "YALTA: O SÉCULO 20",
-  "SHENZHEN: O SÉCULO 21?"
+  "SHENZHEN: O SÉCULO 21?",
+  "CONSPIRAÇÃO OU SÓ O COMEÇO?"
  ]
 };

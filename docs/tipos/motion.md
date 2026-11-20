@@ -153,7 +153,14 @@ tela aprovados. Custo de crédito: zero. Exemplo completo:
     `mistura: 'screen'` para brilho).
   - `TELAS`: textos de tela por chave `bloco.N` do `textos.json` aprovado. Tipos: `chip`,
     `tit` (ajusta sozinho para 1 ou 2 linhas), `tags` (três etiquetas, uma por nome),
-    `item` (lista com número, x ou ponto) e `selo`.
+    `item` (lista com número, x ou ponto), `selo` e `etq` (etiqueta de cor cheia, com `bate` para
+    dar um pulso num momento da fala).
+  - Foto solta (print, montagem) entra como peça com `moldura: 1`. Print pequeno: ampliar 2x com
+    nitidez, cortar os rótulos do vídeo de origem e cobrir o que sobrar com etiquetas nossas.
+- **Montagem com gente real** só entra com a etiqueta "MONTAGEM" na tela o tempo todo em que
+  aparece, e com o aviso na legenda do post (decisão do João em 20/11).
+- **Tom:** vídeo para Instagram pode provocar e brincar ("teoria da conspiração... ou será
+  mesmo?"). O que não muda é o fato: a provocação vai na pergunta, a resposta vai certa.
 - **Legenda da fala**: queimada depois pelo `nucleo/legenda.py`, com `--margem 380`.
   Listas e peças ficam acima de y 1380 para não brigar com ela.
 - **Só entra texto aprovado.** O renderizador não escreve nada que não esteja no

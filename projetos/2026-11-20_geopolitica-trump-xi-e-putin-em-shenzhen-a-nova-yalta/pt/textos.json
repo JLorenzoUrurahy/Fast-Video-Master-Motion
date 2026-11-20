@@ -1,8 +1,11 @@
 {
  "titulo": "Trump, Xi e Putin em Shenzhen: a nova Yalta?",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-11-20"
+ },
  "trocas": [
   {
    "escrito": "Yalta",
