@@ -11,5 +11,6 @@ Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.
 | 5 | 2026-11-14 | Checagem | Voos suspensos e Microsoft ataque coordenado | Motion Stories · checagem | pt | 103,6 s | 2 · Beto |
 | 6 | 2026-11-15 | HATI | Criativo institucional | Criativos Comerciais | pt | 50,2 s | 3 · Vagner |
 | 7 | 2026-11-15 | HATI | Criativo institucional | Criativos Comerciais | en | 51,1 s | Brian (americana, fora do rodízio) |
+| 8 | 2026-11-20 | Geopolítica | Trump, Xi e Putin em Shenzhen: a nova Yalta? | Motion Stories · arte pronta | pt | 93,9 s | 1 · Lendário |
 
-Vídeos no rodízio de vozes: 6. Última voz do rodízio: **3 · Vagner**.
+Vídeos no rodízio de vozes: 7. Última voz do rodízio: **1 · Lendário**.
