@@ -1,6 +1,6 @@
 # Tipo B — Motion Stories
 
-Vídeo de motion graphics sem apresentador. Tem **três modos**, e a escolha depende do que
+Vídeo de motion graphics sem apresentador. Tem **quatro modos**, e a escolha depende do que
 o assunto pede:
 
 | Modo | Quando usar | Crédito do Higgsfield | Onde está |
@@ -8,6 +8,7 @@ o assunto pede:
 | **Cenas geradas** | história com gente, lugares e ação | sim, ~2 créditos por segundo | preset *Editorial Motion Graphics* (abaixo) |
 | **Prints** | tutorial de app, documento, norma, dado | não | `tipos/motion/prints/` |
 | **Checagem** | fato x boato, linha do tempo, selos | não | `tipos/motion/checagem/` |
+| **Arte pronta** | o João manda os cartazes e os elementos recortados | não | `tipos/motion/arte/` |
 
 Os três usam a mesma narração (`nucleo/narrar.py`) e a mesma legenda queimada
 (`nucleo/legenda.py`). Exemplos entregues: vídeos 1, 2 e 5 do `registro/videos.md`.
@@ -132,3 +133,36 @@ Regras que valem para toda checagem:
 - Sigla na fala: escrever por extenso o que o TTS pode ler errado ("IA" virou
   "inteligência artificial"; "SMART" foi narrado como "Smart" e trocado na legenda).
 - Legenda do post com linha de fontes e os links num bloco à parte.
+
+# Modo 4 — Arte pronta (testado em 20/11)
+
+O João manda as imagens: cartazes inteiros para o fundo e folhas de elementos recortados
+(PNG com transparência). O renderizador `tipos/motion/arte/` anima isso com os textos de
+tela aprovados. Custo de crédito: zero. Exemplo completo:
+`projetos/2026-11-20_geopolitica-trump-xi-e-putin-em-shenzhen-a-nova-yalta/`.
+
+- **Preparo.** Folha de elementos vira peças soltas: caixa de corte por elemento, zerar o
+  alfa abaixo de 6 e manter só o maior componente de cada recorte (tira o resto do vizinho).
+  A franja vermelha que aparece na prévia do chat some quando a peça é composta sobre o
+  fundo escuro. Cartaz vira `.jpg` e ganha um `_b.jpg` desfocado para preencher a tela.
+- **`cenas.js`** (o que muda de um vídeo para outro):
+  - `FUNDOS`: cartaz por trecho, com câmera em quadros-chave `[tempo, escala, foco x, foco y]`.
+    Escala 1 = largura da tela; o foco fica preso em (540, 800). `escuro` apaga o fundo
+    quando há lista por cima; `ilustra: true` liga a etiqueta "Ilustração · IA".
+  - `PECAS`: recortes animados (`ent`: pop, sobe, dir, esq; `gira`, `flutua`, `pulsa`,
+    `mistura: 'screen'` para brilho).
+  - `TELAS`: textos de tela por chave `bloco.N` do `textos.json` aprovado. Tipos: `chip`,
+    `tit` (ajusta sozinho para 1 ou 2 linhas), `tags` (três etiquetas, uma por nome),
+    `item` (lista com número, x ou ponto) e `selo`.
+- **Legenda da fala**: queimada depois pelo `nucleo/legenda.py`, com `--margem 380`.
+  Listas e peças ficam acima de y 1380 para não brigar com ela.
+- **Só entra texto aprovado.** O renderizador não escreve nada que não esteja no
+  `textos.json`, fora a etiqueta de ilustração.
+- **Imagem de pessoa real feita por IA leva a etiqueta "Ilustração · IA"** e o aviso vai
+  também na legenda do post.
+- Imagem pequena (menos de ~700 px) ou baixada de terceiros serve só de referência.
+- Pasta de trabalho (fora do git, em `midia/work/`): `index.html` copiado de `tipos/motion/arte/`,
+  `fonts/` copiado de `tipos/motion/checagem/fonts/`, `img/` com as peças, os cartazes e o
+  `meta.js`, e `pt/` com `cenas.js` e `textos.js`.
+- Render: `node render.js PASTA_DE_TRABALHO pt worker total`; 2.868 quadros em ~10 min com
+  4 processos.

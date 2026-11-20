@@ -136,7 +136,8 @@ def cmd_exportar(a):
         if not b.get('fala'): continue
         linhas.append((f"[{b['tom']}] " if b.get('tom') else '') + falado(b['fala']))
     open(f'{a.out}/roteiro.txt', 'w', encoding='utf-8').write('\n\n'.join(linhas) + '\n')
-    grava(f'{a.out}/trocas.json', [{'de': x['falado'], 'para': x['escrito']} for x in tr])
+    # a mais longa primeiro: "seculo vinte e um" precisa ser trocada antes de "seculo vinte"
+    grava(f'{a.out}/trocas.json', [{'de': x['falado'], 'para': x['escrito']} for x in sorted(tr, key=lambda x: -len(x['falado']))])
     tela = {b['id']: b.get('tela', []) for b in d['blocos']}
     open(f'{a.out}/textos.js', 'w', encoding='utf-8').write(
         '// gerado por nucleo/textos.py a partir do textos.json aprovado — nao editar aqui\nwindow.TEXTOS = '

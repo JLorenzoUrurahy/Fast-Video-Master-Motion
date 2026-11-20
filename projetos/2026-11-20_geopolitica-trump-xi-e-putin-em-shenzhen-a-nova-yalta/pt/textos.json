@@ -1,8 +1,11 @@
 {
  "titulo": "Trump, Xi e Putin em Shenzhen: a nova Yalta?",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-11-20"
+ },
  "trocas": [
   {
    "escrito": "Yalta",
@@ -17,12 +20,12 @@
    "falado": "oitenta e um anos"
   },
   {
-   "escrito": "século 20",
-   "falado": "século vinte"
-  },
-  {
    "escrito": "século 21",
    "falado": "século vinte e um"
+  },
+  {
+   "escrito": "século 20",
+   "falado": "século vinte"
   },
   {
    "escrito": "ONU",
@@ -33,7 +36,7 @@
   {
    "id": "gancho",
    "tom": "serious, urgent news anchor tone",
-   "fala": "Ontem, pela primeira vez na história, os líderes das três maiores potências nucleares do planeta sentaram à mesma mesa. Trump, Xi Jinping e Putin. Em Shenzhen, na China.",
+   "fala": "Nesta quinta-feira, pela primeira vez na história, os líderes das três maiores potências nucleares do planeta sentaram à mesma mesa. Trump, Xi Jinping e Putin. Em Shenzhen, na China.",
    "tela": [
     "19 NOV 2026 · SHENZHEN",
     "TRUMP · XI JINPING · PUTIN",
@@ -115,5 +118,13 @@
    ]
   }
  ],
- "historico": []
+ "historico": [
+  {
+   "data": "2026-11-20",
+   "bloco": "gancho",
+   "campo": "fala",
+   "de": "Ontem, pela primeira vez na história, os líderes das três maiores potências nucleares do planeta sentaram à mesma mesa. Trump, Xi Jinping e Putin. Em Shenzhen, na China.",
+   "para": "Nesta quinta-feira, pela primeira vez na história, os líderes das três maiores potências nucleares do planeta sentaram à mesma mesa. Trump, Xi Jinping e Putin. Em Shenzhen, na China."
+  }
+ ]
 }

@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Motion com arte pronta: cartazes de fundo com camera lenta, pecas recortadas animadas por cima e os textos de tela
+     aprovados (textos.js, chave "bloco.N"). Abrir com ?d=<idioma>: carrega <idioma>/cenas.js, <idioma>/textos.js e img/meta.js.
+     A legenda da fala e queimada depois pelo nucleo/legenda.py. O que muda de um video para outro esta no cenas.js. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#fff;background:#06080d}
+.shot{position:absolute;inset:0;opacity:0;background:#06080d}
+.shot .b{position:absolute;inset:0;background-size:cover;background-position:50% 50%}
+.shot img{position:absolute;left:0;top:0;display:block;transform-origin:0 0;will-change:transform;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 88%,transparent 100%)}
+.shot .dim{position:absolute;inset:0;background:#05070c}
+#grad{position:absolute;inset:0;background:linear-gradient(rgba(5,7,12,.86) 0,rgba(5,7,12,.5) 17%,rgba(5,7,12,0) 34%,rgba(5,7,12,0) 58%,rgba(5,7,12,.8) 74%,rgba(5,7,12,.95) 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(0,0,0,.5) 100%)}
+#grain{position:absolute;inset:0;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pc{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
+.pc img{display:block;width:100%}
+.tl{position:absolute;opacity:0;will-change:transform,opacity}
+.chip{left:60px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:32px;letter-spacing:.15em;color:#FFC94A;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.chip i{width:8px;height:38px;background:#E0392F;display:block}
+.tit{left:60px;width:960px;font-weight:900;line-height:1.02;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 34px rgba(0,0,0,.9)}
+.tag{transform-origin:50% 50%;font-weight:900;font-size:31px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding:12px 18px 10px;border-radius:10px;
+  background:rgba(8,10,16,.9);box-shadow:0 0 0 2px #FFC94A,0 10px 26px rgba(0,0,0,.6)}
+.item{left:60px;width:960px;height:106px;border-radius:16px;background:rgba(8,10,16,.88);box-shadow:0 0 0 2px rgba(255,201,74,.55),0 14px 34px rgba(0,0,0,.55);display:flex;align-items:center;gap:22px;padding:0 24px}
+.item .ic{flex:none;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:36px;color:#0a0c12}
+.item .ic svg{width:60%;height:60%}
+.item .tx{font-weight:900;text-transform:uppercase;white-space:nowrap;line-height:1}
+.selo{white-space:nowrap;padding:16px 28px 13px;border:7px solid currentColor;border-radius:18px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;text-align:center;line-height:1.08;
+  background:rgba(6,8,13,.93);box-shadow:0 0 0 5px rgba(6,8,13,.93),0 0 0 8px currentColor,0 20px 50px rgba(0,0,0,.65)}
+#ilu{position:absolute;right:56px;top:118px;font-weight:800;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:5px 12px 4px;background:rgba(5,7,12,.55);opacity:0}
+#med{position:absolute;left:0;top:-5000px;visibility:hidden;font-weight:900;text-transform:uppercase}
+</style></head>
+<body><div id="stage">
+  <div id="fundos"></div><div id="pecas0"></div><div id="grad"></div><div id="pecas1"></div><div id="telas"></div><div id="ilu"></div>
+  <div id="vig"></div><div id="grain"></div><div id="med"></div>
+</div>
+<script>
+const D = new URLSearchParams(location.search).get('d') || 'pt';
+const carrega = src => new Promise((ok, err) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => err(new Error('faltou ' + src)); document.head.appendChild(s); });
+const cl = v => Math.max(0, Math.min(1, v)), ss = x => x * x * (3 - 2 * x), lerp = (a, b, p) => a + (b - a) * p;
+const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const el = (tag, cls, css) => { const d = document.createElement(tag); if (cls) d.className = cls; if (css) d.style.cssText = css; return d; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+// "bloco.N" busca a N-esima linha de tela do bloco no textos.js aprovado; qualquer outra coisa e literal
+const tx = s => { const m = /^([\w-]+)\.(\d+)$/.exec(s || ''), T = window.TEXTOS; return m && T && T[m[1]] && T[m[1]][m[2] - 1] != null ? T[m[1]][m[2] - 1] : s; };
+const COR = { branco: '#FFFFFF', ouro: '#FFC94A', amarelo: '#FFD21F', vermelho: '#FF4A3D', verde: '#3DDC84' };
+const ICO = { x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+  ok: '<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="#0a0c12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
+const AX = 540, AY = 800;   // ponto da tela onde o foco da imagem fica preso
+
+function monta() {
+  const I = window.IMG, F = window.FUNDOS, med = document.getElementById('med');
+  const arq = n => 'img/' + n + (I[n].png ? '.png' : '.jpg');
+  const cabe = (txt, larg, tams, extra = '') => { for (const fs of tams) { med.style.cssText = `font-size:${fs}px;white-space:nowrap;${extra}`; med.textContent = txt; if (med.offsetWidth <= larg) return fs; } return tams[tams.length - 1]; };
+  const fundos = document.getElementById('fundos');
+  F.forEach((f, i) => {
+    const sh = el('div', 'shot'); f.el = sh; f.ini = i === 0 ? 0 : f.t - 0.3; f.fim = (i + 1 < F.length ? F[i + 1].t : window.DUR) + 0.3;
+    if (f.img) { const b = el('div', 'b'); b.style.backgroundImage = `url(img/${f.img}_b.jpg)`; sh.appendChild(b);
+      const im = el('img'); im.src = arq(f.img); f.base = 1080 / I[f.img].w; im.style.width = I[f.img].w + 'px'; sh.appendChild(im); f.im = im; f.iw = I[f.img].w; f.ih = I[f.img].h; }
+    const dm = el('div', 'dim'); dm.style.opacity = f.escuro || 0; sh.appendChild(dm); f.dm = dm; fundos.appendChild(sh);
+  });
+  (window.PECAS || []).forEach(p => {
+    const d = el('div', 'pc'), im = el('img'); im.src = arq(p.img); d.appendChild(im); d.style.width = p.w + 'px';
+    if (p.mistura) d.style.mixBlendMode = p.mistura;
+    p.h = p.w * I[p.img].h / I[p.img].w; p.el = d; document.getElementById(p.frente ? 'pecas1' : 'pecas0').appendChild(d);
+  });
+  const telas = document.getElementById('telas');
+  (window.TELAS || []).forEach(e => {
+    const txt = tx(e.txt), cor = COR[e.cor] || e.cor || '#fff'; e.els = [];
+    if (e.tipo === 'chip') { const d = el('div', 'tl chip', `top:${e.y}px`); d.innerHTML = `<i></i><span>${esc(txt)}</span>`; telas.appendChild(d); e.els.push(d); }
+    else if (e.tipo === 'tit') {   // titulo: uma linha grande, ou duas quando nao cabe
+      const d = el('div', 'tl tit', `top:${e.y}px;color:${cor}`); const um = cabe(txt, 960, [118, 108, 98, 90, 82]);
+      med.textContent = txt; med.style.cssText = `font-size:${um}px;white-space:nowrap`;
+      if (med.offsetWidth <= 960 || !txt.includes(' ')) { d.style.fontSize = um + 'px'; d.style.whiteSpace = 'nowrap'; d.textContent = txt; }
+      else { const P = txt.split(' '); let melhor = null;
+        for (let k = 1; k < P.length; k++) { const a = P.slice(0, k).join(' '), b = P.slice(k).join(' '), fs = Math.min(cabe(a, 960, [112, 102, 94, 86, 78, 70, 62]), cabe(b, 960, [112, 102, 94, 86, 78, 70, 62])); if (!melhor || fs > melhor[0]) melhor = [fs, a, b]; }
+        d.style.fontSize = melhor[0] + 'px'; d.innerHTML = esc(melhor[1]) + '<br>' + esc(melhor[2]); }
+      if (e.centro) { d.style.textAlign = 'center'; }
+      telas.appendChild(d); e.els.push(d); }
+    else if (e.tipo === 'tags') { txt.split(/\s*·\s*/).forEach((p, k) => { const d = el('div', 'tl tag', `left:0;top:0`); d.textContent = p; telas.appendChild(d); d._x = (e.xs || [190, 540, 890])[k]; d._y = e.y; d._t = e.ts[k]; e.els.push(d); }); }
+    else if (e.tipo === 'item') { const m = /^(\d+)\s*·\s*(.*)$/.exec(txt), rot = m ? m[2] : txt, fs = cabe(rot, 820, [50, 46, 42, 38, 34, 31, 28]);
+      const d = el('div', 'tl item', `top:${e.y}px`); if (e.borda) d.style.boxShadow = `0 0 0 3px ${COR[e.borda] || e.borda},0 14px 34px rgba(0,0,0,.55)`;
+      const ic = e.ico === 'x' ? `<span class="ic" style="background:#E0392F">${ICO.x}</span>` : e.ico === 'ok' ? `<span class="ic" style="background:#3DDC84">${ICO.ok}</span>`
+        : m ? `<span class="ic" style="background:#FFC94A">${m[1]}</span>` : e.ico === 'nada' ? '' : '<span class="ic" style="background:#FFC94A;width:26px;height:26px;margin:0 19px"></span>';
+      d.innerHTML = `${ic}<span class="tx" style="font-size:${fs}px;color:${cor}">${esc(rot)}</span>`; telas.appendChild(d); e.els.push(d); }
+    else if (e.tipo === 'selo') { const d = el('div', 'tl', `left:${e.x || 540}px;top:${e.y}px;width:0;height:0`), fs = cabe(txt, 820, [70, 64, 58, 52, 46, 40]);
+      d.innerHTML = `<div class="selo" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);color:${cor};font-size:${fs}px">${esc(txt)}</div>`; telas.appendChild(d); e.els.push(d); }
+  });
+  document.getElementById('ilu').textContent = window.ILUSTRA || 'Ilustração';
+}
+
+function camera(f, t) {   // interpola os quadros-chave [tempo, escala, fx, fy]
+  const K = f.cam; let i = 0; while (i + 1 < K.length && t >= K[i + 1][0]) i++;
+  const a = K[i], b = K[Math.min(i + 1, K.length - 1)], p = b === a ? 0 : ss(cl((t - a[0]) / (b[0] - a[0])));
+  return [lerp(a[1], b[1], p), lerp(a[2], b[2], p), lerp(a[3], b[3], p)];
+}
+window.render = function (t) {
+  const F = window.FUNDOS;
+  let k = 0; while (k + 1 < F.length && t >= F[k + 1].t - 0.3) k++;
+  F.forEach((f, i) => {
+    if (i < k - 1 || i > k) { f.el.style.opacity = 0; f.el.style.visibility = 'hidden'; return; }
+    f.el.style.visibility = 'visible'; f.el.style.opacity = i === 0 ? 1 : ss(cl((t - f.ini) / 0.6));
+    if (f.im) { const [s, fx, fy] = camera(f, t), S = s * f.base; f.im.style.transform = `translate(${AX - fx * f.iw * S}px,${(f.ay || AY) - fy * f.ih * S}px) scale(${S})`; }
+    if (f.escuroEm) f.dm.style.opacity = (f.escuro || 0) * ss(cl((t - f.escuroEm) / 0.5));
+  });
+  const fk = F[k]; document.getElementById('ilu').style.opacity = fk.ilustra ? 0.9 * ss(cl((t - fk.t) / 0.5)) : 0;
+  (window.PECAS || []).forEach(p => {
+    const d = p.el, fim = p.t1 == null ? 1e9 : p.t1;
+    if (t < p.t0 - 0.02 || t > fim + 0.4) { d.style.opacity = 0; return; }
+    const e = cl((t - p.t0) / (p.dur || 0.45)), sai = 1 - ss(cl((t - fim) / 0.35)), u = t - p.t0;
+    let x = p.x, y = p.y, s = 1, o = ss(e);
+    if (p.ent === 'pop') s = 0.4 + 0.6 * back(e); else if (p.ent === 'sobe') y += (1 - ss(e)) * 90; else if (p.ent === 'dir') x += (1 - ss(e)) * 520; else if (p.ent === 'esq') x -= (1 - ss(e)) * 520;
+    if (p.flutua) y += Math.sin(u * 1.3 + (p.fase || 0)) * p.flutua;
+    if (p.deriva) x += u * p.deriva;
+    if (p.cresce) s *= 1 + p.cresce * u;
+    if (p.pulsa) s *= 1 + p.pulsa * Math.sin(u * 3.2);
+    d.style.opacity = o * sai * (p.op == null ? 1 : p.op);
+    d.style.transform = `translate(${x - p.w / 2}px,${y - p.h / 2}px) scale(${s}) rotate(${(p.rot || 0) + (p.gira || 0) * u}deg)`;
+  });
+  (window.TELAS || []).forEach(e => {
+    const fim = e.ate == null ? 1e9 : e.ate, sai = 1 - ss(cl((t - fim + 0.25) / 0.25));
+    e.els.forEach(d => {
+      const t0 = d._t != null ? d._t : e.t, u = t - t0;
+      if (u < -0.02 || t > fim + 0.05) { d.style.opacity = 0; return; }
+      const p = cl(u / 0.34);
+      if (e.tipo === 'tags') { d.style.opacity = cl(p * 1.8) * sai; d.style.transform = `translate(${d._x}px,${d._y}px) translate(-50%,-50%) scale(${0.5 + 0.5 * back(p)})`; }
+      else if (e.tipo === 'selo') { const q = cl(u / 0.2), tr = u > 0.2 ? 0.07 * Math.exp(-(u - 0.2) * 9) * Math.sin((u - 0.2) * 36) : 0;
+        d.style.opacity = cl(u / 0.07) * sai; d.style.transform = `rotate(${(e.rot == null ? -5 : e.rot) + tr * 30}deg) scale(${lerp(2.4, 1, q * q) * (1 + tr)})`; }
+      else if (e.tipo === 'item') { d.style.opacity = cl(p * 1.6) * sai; d.style.transform = `translateX(${(1 - back(p)) * -70}px)`; }
+      else { d.style.opacity = p * sai; d.style.transform = `translateY(${(1 - ss(p)) * 26}px)`; }
+    });
+  });
+};
+window.ready = Promise.all([carrega('img/meta.js'), carrega(D + '/cenas.js'), carrega(D + '/textos.js').catch(() => 0)])
+  .then(() => document.fonts.ready).then(() => Promise.all(['900', '800', '600'].map(w => document.fonts.load(w + ' 40px M')))).then(monta)
+  .then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))))
+  .then(() => Promise.all([...document.querySelectorAll('.b')].map(b => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = b.style.backgroundImage.slice(5, -2); }))));
+</script></body></html>
