@@ -46,6 +46,11 @@ O João sempre lê e edita a forma escrita.
    python3 nucleo/textos.py editar projetos/<id>/pt/textos.json 4 tela+ "linha a mais"
    ```
    Qualquer edição devolve o arquivo ao estado de rascunho: a folha é mostrada de novo.
+   Quando o texto veio do [roteirizador](roteirizador.md), a folha traz três ganchos e o
+   João pode só dizer "usa o gancho 2":
+   ```bash
+   python3 nucleo/textos.py gancho projetos/<id>/pt/textos.json 2
+   ```
 
 4. Com o "ok" do João:
    ```bash

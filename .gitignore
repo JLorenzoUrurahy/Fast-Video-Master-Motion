@@ -1,5 +1,6 @@
 # mídia pesada e saídas de render ficam fora do git
 projetos/*/midia/
+painel/midia/
 *.mp4
 *.mp3
 *.wav

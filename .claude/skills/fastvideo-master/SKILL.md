@@ -1,6 +1,6 @@
 ---
 name: fastvideo-master
-description: Produz vídeos verticais (Reels, Shorts, TikTok) de ponta a ponta nos quatro tipos do FastVideo Master — Bonecos Palito, Motion Stories, Histórias com Mapas e Criativos Comerciais. Use sempre que o João enviar um trabalho de vídeo — um roteiro, um tema, prints, um site de empresa para anúncio — ou pedir "novo vídeo", "criativo", "propaganda", "reels", ou quiser listar, organizar ou retomar projetos de vídeo.
+description: Produz vídeos verticais (Reels, Shorts, TikTok) de ponta a ponta nos quatro tipos do FastVideo Master — Bonecos Palito, Motion Stories, Histórias com Mapas e Criativos Comerciais. Use sempre que o João enviar um trabalho de vídeo — um roteiro, um tema, um link, prints, um site de empresa para anúncio — ou pedir para roteirizar algo, ou pedir "novo vídeo", "criativo", "propaganda", "reels", ou quiser listar, organizar ou retomar projetos de vídeo.
 ---
 
 # FastVideo Master
@@ -31,7 +31,13 @@ Siga `docs/esteira.md`. Em resumo:
 2. **Fonte e fatos** — confira cada afirmação com busca e classifique ✅ / ⚠ / ❌ com o
    motivo. Em Criativos, leia o site inteiro (`tipos/criativo/ler-site.py`) e siga
    `docs/tipos/criativo-roteiro.md` (ficha, ângulo, depois roteiro).
-3. **Textos** — escreva fala e textos de tela no `textos.json` do projeto.
+3. **Textos** — escreva fala e textos de tela no `textos.json` do projeto. Se o João
+   mandou link, prints, tema ou texto solto (e não um roteiro fechado), **roteirize**:
+   siga `docs/roteirizador.md`. A técnica vem antes do texto: case a fonte com **uma das
+   11 leis do João** (tema, perfil e alternância: `python3 nucleo/projeto.py leis`),
+   diga a ele a lei recomendada e as alternativas, e só então escreva, com três ganchos.
+   Rode `python3 nucleo/textos.py checar`. Roteiro que ele escreveu não se reescreve sem
+   ele pedir: só se divide em fala e tela, e avisa-se o que a checagem apontou.
 4. **Aprovação** — mostre a folha (`nucleo/textos.py folha`) e pergunte se o João aprova
    na íntegra ou quer editar. Aplique as edições com `nucleo/textos.py editar`, mostre de
    novo, e só exporte depois do "ok". **Não narre texto que ele não aprovou.**
@@ -45,6 +51,14 @@ Siga `docs/esteira.md`. Em resumo:
    (`nucleo/tira.py`). Você não ouve o áudio: liste para o João as pronúncias a conferir.
 8. **Entrega** — MP4 e legenda do post (`docs/legendas.md`), sempre juntos. Registre a
    entrega no `projeto.json` e rode `python3 nucleo/projeto.py registro`.
+
+## Quando a chamada vem do painel
+
+Se a mensagem traz "Projeto do painel: <id>", o João está usando o painel e não o chat.
+Siga `docs/painel.md`: leia o projeto no banco do painel, faça só a etapa que cabe à
+produção, deixe o painel atualizado e pare quando for a vez dele. Perguntas e a folha de
+textos vão para o painel, não para a conversa. A pergunta de rota não se repete: o tipo
+já veio escolhido no pedido.
 
 ## Como falar com o João
 
@@ -65,6 +79,8 @@ Siga `docs/esteira.md`. Em resumo:
 |---|---|
 | regras do João | `docs/regras.md` |
 | as oito etapas | `docs/esteira.md` |
+| roteirizar a partir de link, prints ou texto | `docs/roteirizador.md`, `nucleo/textos.py checar` e `gancho` |
+| as 11 leis do João, os grupos e o critério por perfil | `docs/roteirizador.md` (seção 3), `nucleo/leis.json`, `nucleo/projeto.py lei` e `leis` |
 | aprovar e editar textos | `docs/aprovacao-de-textos.md`, `nucleo/textos.py` |
 | abrir e listar projetos | `nucleo/projeto.py`, `projetos/README.md` |
 | voz e rodízio | `docs/voz.md`, `docs/guia-eleven-v4.md`, `nucleo/narrar.py` |
@@ -72,3 +88,4 @@ Siga `docs/esteira.md`. Em resumo:
 | rede, chave, fontes, Higgsfield | `docs/ambiente.md` |
 | cada tipo de vídeo | `docs/tipos/*.md` e `tipos/*/` |
 | o que já foi entregue | `registro/videos.md` |
+| painel (página do João) | `docs/painel.md`, `painel/index.html` |

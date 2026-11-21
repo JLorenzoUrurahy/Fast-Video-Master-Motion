@@ -17,7 +17,7 @@ no feed) e, em Motion, o modo.
 
 | Tipo | De onde vem o conteúdo |
 |---|---|
-| Palito, Motion, Mapas | roteiro do João, ou tema pesquisado; fatos conferidos na imprensa |
+| Palito, Motion, Mapas | roteiro do João, ou link, prints e tema que passam pelo [roteirizador](roteirizador.md); fatos conferidos na imprensa |
 | Motion · prints | os prints e documentos enviados |
 | Criativos | o site inteiro (`tipos/criativo/ler-site.py`) e PDFs do cliente |
 
@@ -27,6 +27,10 @@ Entregar a conferência dos fatos com ✅ / ⚠ / ❌ e o motivo de cada um. Ano
 ## 3. Textos
 
 Escrever no `textos.json` do projeto, bloco a bloco, a **fala** e os **textos de tela**.
+Quando o João manda a fonte e não o roteiro (link, prints, tema, texto solto), quem
+escreve é o [roteirizador](roteirizador.md): ficha da fonte, a escolha de uma das 11 leis
+do João (a técnica vem antes do texto), três ganchos e a checagem
+(`python3 nucleo/textos.py checar`).
 Em Criativos, antes disso, a ficha e o ângulo ([criativo-roteiro](tipos/criativo-roteiro.md)).
 
 ## 4. Aprovação

@@ -9,6 +9,8 @@ projeto.json (tipo, assunto, estado, voz, entregas) e um textos.json por idioma.
   python3 nucleo/projeto.py lista [--assunto HATI] [--tipo palito] [--estado entregue]
   python3 nucleo/projeto.py estado 2026-11-15_hati-criativo-institucional narrado
   python3 nucleo/projeto.py registro          # reescreve registro/videos.md a partir dos projetos entregues
+  python3 nucleo/projeto.py lei <id> 3 [--perfil joao]   # grava a lei escolhida para o video (docs/roteirizador.md)
+  python3 nucleo/projeto.py leis [--perfil joao]         # sequencia de leis ja usadas e o que o ritmo pede agora
 """
 import argparse, datetime, json, os, re, subprocess, sys, unicodedata
 
@@ -16,6 +18,11 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJ = os.path.join(RAIZ, 'projetos')
 TIPOS = {'palito': 'Bonecos Palito', 'motion': 'Motion Stories', 'mapa': 'Histórias com Mapas', 'criativo': 'Criativos Comerciais'}
 ESTADOS = ['roteiro', 'textos-aprovados', 'narrado', 'renderizado', 'entregue']
+PERFIS = ['joao', 'hati']
+
+
+def leis():
+    return le(os.path.join(RAIZ, 'nucleo', 'leis.json'))
 
 
 def slug(t):
@@ -50,7 +57,7 @@ def cmd_novo(a):
     os.makedirs(os.path.join(pasta, 'midia'))
     grava(os.path.join(pasta, 'projeto.json'), {
         'id': pid, 'titulo': a.titulo, 'tipo': a.tipo, 'modo': a.modo or '', 'assunto': a.assunto, 'idiomas': idiomas,
-        'estado': 'roteiro', 'criado': data, 'formato': '9:16', 'fontes': [], 'voz': {}, 'entregas': []})
+        'estado': 'roteiro', 'criado': data, 'formato': '9:16', 'perfil': a.perfil or '', 'lei': None, 'fontes': [], 'voz': {}, 'entregas': []})
     for l in idiomas:
         os.makedirs(os.path.join(pasta, l))
         subprocess.run([sys.executable, os.path.join(RAIZ, 'nucleo', 'textos.py'), 'novo', os.path.join(pasta, l, 'textos.json'),
@@ -73,16 +80,42 @@ def cmd_estado(a):
     print(a.id, '->', a.novo)
 
 
+def cmd_lei(a):
+    x = next((l for l in leis()['leis'] if l['n'] == a.n), None)
+    if not x: sys.exit('a lei vai de 1 a 11')
+    p = os.path.join(PROJ, a.id, 'projeto.json'); d = le(p)
+    d['lei'] = {'n': x['n'], 'nome': x['nome'], 'grupo': x['grupo']}
+    if a.perfil: d['perfil'] = a.perfil
+    grava(p, d); print(f"{a.id} -> Lei {x['n']} · {x['nome']} ({x['grupo']})")
+
+
+def cmd_leis(a):
+    C = leis(); ritmo = C['ritmo']
+    for pf in ([a.perfil] if a.perfil else PERFIS):
+        U = [d for d in todos() if d.get('perfil') == pf and d.get('lei')]
+        print(f"\n{C['perfis'][pf]['nome']} — vale {C['perfis'][pf]['criterio']}")
+        for d in U:
+            print(f"  {d['criado']}  Lei {d['lei']['n']:>2} · {d['lei']['nome']:<38} {d['lei']['grupo']:<10} {d['titulo']}")
+        ult = next((d['lei'] for d in reversed(U) if d['lei']['grupo'] in ritmo), None)
+        nome = lambda g: ', '.join(str(l['n']) for l in C['leis'] if l['grupo'] == g)
+        if not ult:
+            print(f"  Nenhum vídeo com lei registrada. O ritmo começa em {ritmo[0]} (leis {nome(ritmo[0])}).")
+            continue
+        prox = ritmo[(ritmo.index(ult['grupo']) + 1) % len(ritmo)]
+        print(f"  Último grupo: {ult['grupo']} (Lei {ult['n']}). O ritmo pede agora: {prox} (leis {nome(prox)}).")
+        print(f"  Evitar em sequência: {ult['grupo']} (leis {nome(ult['grupo'])}), a não ser que o João queira repetir.")
+
+
 def cmd_registro(a):
     L = ['# Registro de vídeos entregues', '',
          'Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.json`. Não editar à mão.', '',
-         '| # | Data | Assunto | Vídeo | Tipo | Idioma | Duração | Voz |', '|---|---|---|---|---|---|---|---|']
+         '| # | Data | Assunto | Vídeo | Tipo | Lei | Idioma | Duração | Voz |', '|---|---|---|---|---|---|---|---|---|']
     n = 0
     for d in todos():
         for e in d.get('entregas', []):
             n += 1
             L.append(f"| {n} | {e.get('data', d['criado'])} | {d['assunto']} | {d['titulo']} | {TIPOS[d['tipo']]}"
-                     f"{' · ' + d['modo'] if d.get('modo') else ''} | {e.get('idioma', '')} | {e.get('duracao', '')} | {e.get('voz', '')} |")
+                     f"{' · ' + d['modo'] if d.get('modo') else ''} | {d['lei']['n'] if d.get('lei') else '—'} | {e.get('idioma', '')} | {e.get('duracao', '')} | {e.get('voz', '')} |")
     rod = [e for d in todos() for e in d.get('entregas', []) if e.get('rodizio')]
     L += ['', f"Vídeos no rodízio de vozes: {len(rod)}. Última voz do rodízio: **{rod[-1]['voz'] if rod else '—'}**."]
     open(os.path.join(RAIZ, 'registro', 'videos.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
@@ -93,10 +126,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest='cmd', required=True)
     q = s.add_parser('novo'); q.add_argument('--tipo', required=True, choices=sorted(TIPOS)); q.add_argument('--assunto', required=True)
-    q.add_argument('--titulo', required=True); q.add_argument('--idiomas', default='pt'); q.add_argument('--modo'); q.add_argument('--data'); q.set_defaults(f=cmd_novo)
+    q.add_argument('--titulo', required=True); q.add_argument('--idiomas', default='pt'); q.add_argument('--modo'); q.add_argument('--data'); q.add_argument('--perfil', choices=PERFIS); q.set_defaults(f=cmd_novo)
     q = s.add_parser('lista'); q.add_argument('--assunto'); q.add_argument('--tipo'); q.add_argument('--estado'); q.set_defaults(f=cmd_lista)
     q = s.add_parser('estado'); q.add_argument('id'); q.add_argument('novo'); q.set_defaults(f=cmd_estado)
     q = s.add_parser('registro'); q.set_defaults(f=cmd_registro)
+    q = s.add_parser('lei'); q.add_argument('id'); q.add_argument('n', type=int); q.add_argument('--perfil', choices=PERFIS); q.set_defaults(f=cmd_lei)
+    q = s.add_parser('leis'); q.add_argument('--perfil', choices=PERFIS); q.set_defaults(f=cmd_leis)
     a = p.parse_args(); a.f(a)
 
 

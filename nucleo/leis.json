@@ -1,0 +1,20 @@
+{
+ "ritmo": ["técnica", "vínculo", "tensão", "conversão"],
+ "perfis": {
+  "joao": {"nome": "João · Instagram", "criterio": "a lei que transforma o tema em polêmica produtiva, com \"concordo\" e \"discordo\" nos comentários", "rendem": [3, 5, 10], "raras": [], "peso": [3]},
+  "hati": {"nome": "HATI · LinkedIn", "criterio": "a lei que constrói mais confiança sem soar promocional", "rendem": [1, 4, 6, 8], "raras": [11], "peso": []}
+ },
+ "leis": [
+  {"n": 1, "nome": "Explicar o complexo de forma genial", "grupo": "técnica", "o_que": "uma analogia que vira atalho mental", "serve": "tema técnico que ninguém explica direito"},
+  {"n": 2, "nome": "Resposta que vira print", "grupo": "reforço", "o_que": "três frases densas e citáveis", "serve": "insight curto e forte, para ser salvo e repassado; entra em cima do post que melhor performou"},
+  {"n": 3, "nome": "Quebrar crença com classe", "grupo": "tensão", "o_que": "contraria um mito do nicho com dado e elegância, sem atacar ninguém", "serve": "mito que o nicho repete"},
+  {"n": 4, "nome": "Diagnóstico em poucas linhas", "grupo": "conversão", "o_que": "três perguntas e um veredito; quem assiste se autoavalia", "serve": "conversão e venda"},
+  {"n": 5, "nome": "Chave de mentalidade", "grupo": "tensão", "o_que": "um único insight, com impacto na abertura e reflexão no fecho", "serve": "tema que pede virada de perspectiva, não explicação"},
+  {"n": 6, "nome": "Responder como mentor", "grupo": "conversão", "o_que": "voz de quem já viveu aquilo", "serve": "dúvida real da audiência ou pergunta que se repete"},
+  {"n": 7, "nome": "Três níveis de profundidade", "grupo": "técnica", "o_que": "iniciante, intermediário e avançado no mesmo conteúdo", "serve": "tema evergreen de grande alcance"},
+  {"n": 8, "nome": "Estratégia disfarçada de leve", "grupo": "conversão", "o_que": "valor, autoridade e um CTA sutil", "serve": "converter sem parecer que está vendendo"},
+  {"n": 9, "nome": "\"Isso me descreve\"", "grupo": "vínculo", "o_que": "cinco frases-espelho em que a pessoa se reconhece", "serve": "identificação e compartilhamento"},
+  {"n": 10, "nome": "Clareza cirúrgica", "grupo": "técnica", "o_que": "direto, sem enrolação, com conclusão óbvia", "serve": "tema confuso na cabeça da audiência: regulação nova, notícia mal explicada"},
+  {"n": 11, "nome": "Reativação emocional", "grupo": "vínculo", "o_que": "desabafo ou reflexão real", "serve": "reaquecer audiência fria ou humanizar a marca"}
+ ]
+}

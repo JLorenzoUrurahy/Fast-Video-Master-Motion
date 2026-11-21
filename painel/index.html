@@ -1,0 +1,488 @@
+<title>FastVideo Master</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: mesa de producao. Barra fixa no alto, uma coluna de trabalho; cada projeto e uma ficha com a trilha das etapas. */
+:root {
+  --bg: #F1F2F4; --surface: #FFFFFF; --sunk: #E7E9ED; --ink: #14171C; --muted: #5A616C; --line: #D5D9E0;
+  --accent: #C8321F; --on-accent: #FFFFFF; --ok: #1B7F47; --warn: #A46200; --info: #2553C9;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --text: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1013; --surface: #171A1F; --sunk: #1F242B; --ink: #ECEEF2; --muted: #9AA2AE; --line: #2B313A;
+  --accent: #FF5B49; --on-accent: #1A0704; --ok: #4BC27C; --warn: #EDA63C; --info: #7FA4FF; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1013; --surface: #171A1F; --sunk: #1F242B; --ink: #ECEEF2; --muted: #9AA2AE; --line: #2B313A;
+  --accent: #FF5B49; --on-accent: #1A0704; --ok: #4BC27C; --warn: #EDA63C; --info: #7FA4FF; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 15px; line-height: 1.5 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface) }
+button, input, textarea, select { font: inherit; color: inherit }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar .in, main { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.bar .in { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding-block: 10px }
+.marca { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -.01em; display: flex; align-items: center; gap: 9px }
+.marca i { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); display: inline-block }
+nav { display: flex; gap: 4px; margin-left: auto }
+nav a { text-decoration: none; padding: 7px 13px; border-radius: 8px; font-weight: 500; color: var(--muted) }
+nav a[aria-current="page"] { background: var(--sunk); color: var(--ink) }
+main { padding-block: 22px 60px; display: flex; flex-direction: column; gap: 18px }
+a { color: var(--info) }
+:focus-visible { outline: 2px solid var(--info); outline-offset: 2px }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 9px 15px; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 8px }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+.btn.min { padding: 5px 10px; font-size: 13px; font-weight: 500 }
+.btn[disabled] { opacity: .55; cursor: default }
+.muted { color: var(--muted) } .mono { font-family: var(--mono); font-size: 12.5px }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+.cab { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: baseline; justify-content: space-between }
+.cab h1 { font-size: 26px }
+.chips { display: flex; gap: 6px; flex-wrap: wrap }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; color: var(--muted) }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.lista { display: flex; flex-direction: column; gap: 8px }
+.ficha { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; cursor: pointer; text-align: left; width: 100% }
+.ficha:hover { border-color: var(--muted) }
+.ficha.vez { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent) }
+.letra { width: 38px; height: 38px; border-radius: 8px; background: var(--sunk); font-family: var(--display); font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center }
+.ficha .t { font-weight: 600; min-width: 0; overflow-wrap: anywhere }
+.ficha .s { grid-column: 2; font-size: 13px; color: var(--muted) }
+.ficha .e { grid-row: 1 / span 2; grid-column: 3; text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end }
+.pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); white-space: nowrap }
+.pill.ok { color: var(--ok); border-color: var(--ok) } .pill.vez { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+.pill.and { color: var(--info); border-color: var(--info) } .pill.at { color: var(--warn); border-color: var(--warn) }
+.ganchos { display: flex; flex-direction: column; gap: 8px }
+.gancho { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: start; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg) }
+.gancho.uso { border-color: var(--ok) } .gancho .f { font-weight: 600; overflow-wrap: anywhere } .gancho .x { font-size: 13.5px; color: var(--muted) }
+.lei { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px }
+.lei .f { font-family: var(--display); font-weight: 600; font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap } .lei .x { font-size: 13.5px; color: var(--muted) }
+.lei .alt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 8px }
+.prints { display: flex; gap: 10px; flex-wrap: wrap }
+.print { width: 84px; display: flex; flex-direction: column; gap: 4px; align-items: stretch }
+.print img { width: 84px; height: 112px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--sunk) }
+.porque summary { cursor: pointer; font-weight: 600 } .porque p { margin: 10px 0 0 }
+.porque ol, .porque ul { margin: 10px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 5px }
+.painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.painel h2 { font-size: 17px }
+.aviso { border-left: 3px solid var(--warn); background: var(--sunk); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 14px }
+.aviso.erro { border-color: var(--accent) } .aviso.bom { border-color: var(--ok) }
+.trilha { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px }
+.trilha div { font-size: 11.5px; color: var(--muted); padding-top: 8px; border-top: 4px solid var(--line); overflow-wrap: anywhere; line-height: 1.25 }
+.trilha .feito { border-color: var(--ok); color: var(--ink) } .trilha .agora { border-color: var(--accent); color: var(--ink); font-weight: 600 }
+.abas { display: flex; gap: 4px; border-bottom: 1px solid var(--line) }
+.abas button { border: 0; background: none; padding: 8px 14px; cursor: pointer; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px }
+.abas button[aria-selected="true"] { color: var(--ink); border-color: var(--accent) }
+.bloco { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.bloco header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
+.bloco .n { font-family: var(--display); font-weight: 700 } .bloco .d { margin-left: auto }
+label, .rot { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted) }
+textarea, input[type="text"], input[type="url"], select { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; min-width: 0 }
+textarea { resize: vertical; min-height: 64px; line-height: 1.45 }
+.telas { display: flex; flex-direction: column; gap: 6px }
+.telas .l { display: flex; gap: 6px } .telas .l input { flex: 1 }
+.leitura p { margin: 0 } .leitura .tela { font-size: 13.5px; color: var(--muted) }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px }
+.campo { display: flex; flex-direction: column; gap: 5px; min-width: 0 }
+.tipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px }
+.tipo { border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; background: var(--bg); text-align: left }
+.tipo[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.tipo b { font-family: var(--display) } .tipo span { font-size: 12.5px; color: var(--muted) }
+.entregas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px }
+.entrega { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.entrega video { width: 100%; max-width: 300px; aspect-ratio: 9 / 16; background: #000; border-radius: 8px; align-self: center }
+.entrega pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0; max-height: 220px; overflow: auto }
+.msg { border-radius: 8px; padding: 9px 12px; background: var(--sunk); max-width: 640px; overflow-wrap: anywhere }
+.msg.eu { align-self: flex-end; background: transparent; border: 1px solid var(--line) }
+.msg .q { font-size: 12px; color: var(--muted) }
+.cmd { font-family: var(--mono); font-size: 12.5px; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 9px 11px; overflow-wrap: anywhere; user-select: all }
+.vazio { text-align: center; padding: 34px 16px; color: var(--muted) }
+@media (max-width: 560px) { .gancho, .lei .alt { grid-template-columns: minmax(0, 1fr) } .ficha { grid-template-columns: 38px minmax(0, 1fr) } .ficha .e { grid-column: 2; grid-row: auto; align-items: flex-start; flex-direction: row; flex-wrap: wrap } .trilha { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px } .cab h1 { font-size: 22px } }
+@media (prefers-reduced-motion: no-preference) { .ficha, .btn, .chip { transition: border-color .12s } }
+</style>
+
+<div class="bar"><div class="in">
+  <div class="marca"><i></i>FastVideo Master</div>
+  <nav><a href="#projetos" id="nav-projetos">Projetos</a><a href="#novo" id="nav-novo">Novo vídeo</a></nav>
+</div></div>
+<main id="view"><div class="vazio">Abrindo o painel…</div></main>
+
+<script>
+const SRV = 'Claude Code Remote';
+const TIPOS = {
+  palito: { l: 'A', n: 'Bonecos Palito', c: 'Usa créditos do Higgsfield: cerca de 2 por segundo de vídeo.' },
+  motion: { l: 'B', n: 'Motion Stories', c: 'Só gasta crédito no modo de cenas geradas.' },
+  mapa: { l: 'C', n: 'Histórias com Mapas', c: 'Sem crédito de geração.' },
+  criativo: { l: 'D', n: 'Criativos Comerciais', c: 'Sem crédito de geração. Parte do site da empresa.' },
+};
+const MODOS = [['', 'A produção sugere'], ['cenas geradas', 'Cenas geradas (usa crédito)'], ['prints', 'Prints e tutorial'], ['checagem', 'Checagem de fatos'], ['arte pronta', 'Arte pronta (você manda as imagens)']];
+const TONS = [['provocador', 'Provocador, de Instagram'], ['didatico', 'Didático, explica com calma'], ['sobrio', 'Sóbrio, sem brincadeira']];
+const LEIS = [   // as 11 leis do Joao: uma por video, escolhida antes do texto (nucleo/leis.json)
+  ['Explicar o complexo de forma genial', 'técnica'], ['Resposta que vira print', 'reforço'], ['Quebrar crença com classe', 'tensão'], ['Diagnóstico em poucas linhas', 'conversão'],
+  ['Chave de mentalidade', 'tensão'], ['Responder como mentor', 'conversão'], ['Três níveis de profundidade', 'técnica'], ['Estratégia disfarçada de leve', 'conversão'],
+  ['“Isso me descreve”', 'vínculo'], ['Clareza cirúrgica', 'técnica'], ['Reativação emocional', 'vínculo']];
+const PERFIS = [['joao', 'João · Instagram'], ['hati', 'HATI · LinkedIn']];
+const nomeLei = n => LEIS[n - 1] ? `Lei ${n} · ${LEIS[n - 1][0]}` : '';
+const TRILHA = ['Pedido', 'Fonte e fatos', 'Textos', 'Aprovação', 'Narração', 'Cenas e render', 'Entrega'];
+const ESTADOS = {   // [rotulo, etapas concluidas]
+  pedido: ['Na fila', 1], roteiro: ['Escrevendo os textos', 2], 'aguardando-aprovacao': ['Aguardando sua aprovação', 3],
+  'textos-aprovados': ['Textos aprovados', 4], narrado: ['Narrado', 5], renderizado: ['Renderizado', 6], entregue: ['Entregue', 7],
+};
+const RITMO = { pt: 2.4, en: 2.5, es: 2.5 };
+const FORM0 = () => ({ tipo: '', modo: '', assunto: '', titulo: '', pt: true, en: false, briefing: '', site: '', duracao: '', obs: '', roteiro: 'roteirizar', link: '', tom: 'provocador', prints: [], perfil: 'joao', lei: '' });
+const S = { db: null, mcp: null, baixar: null, assets: null, subindo: false, porque: false, cfg: {}, projetos: null, erro: '', lento: false, sel: null, det: null, aba: null,
+  filtro: { assunto: '', tipo: '' }, rasc: {}, sujo: false, aviso: null, ocupado: false,
+  form: FORM0() };
+const view = document.getElementById('view');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hoje = () => new Date().toISOString().slice(0, 10), agora = () => new Date().toISOString();
+const slug = t => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const palavras = t => (String(t || '').match(/[\wÀ-ÿ'’-]+/g) || []).length;
+const dataBR = iso => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '';
+const rota = () => ['projetos', 'novo', 'projeto'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'projetos';
+try { S.sel = localStorage.getItem('fvm-sel'); } catch (e) {}
+
+// ---------- desenho ----------
+function pede() {   // nao redesenha por cima de quem esta digitando
+  const a = document.activeElement;
+  if (a && view.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { S.sujo = true; return; }
+  S.sujo = false; desenha();
+}
+function desenha() {
+  const r = rota();
+  document.getElementById('nav-projetos').setAttribute('aria-current', r === 'novo' ? 'false' : 'page');
+  document.getElementById('nav-novo').setAttribute('aria-current', r === 'novo' ? 'page' : 'false');
+  view.innerHTML = r === 'novo' ? vNovo() : r === 'projeto' && S.sel ? vProjeto() : vLista();
+}
+const aviso = () => S.aviso ? `<div class="aviso ${S.aviso.t || ''}" role="status">${S.aviso.h}</div>` : '';
+function pillEstado(p) {
+  if (p.vez === 'joao') return '<span class="pill vez">Sua vez</span>';
+  if (p.estado === 'entregue') return '<span class="pill ok">Entregue</span>';
+  return `<span class="pill and">${esc((ESTADOS[p.estado] || [p.estado])[0])}</span>`;
+}
+function vLista() {
+  if (S.erro) return `<div class="aviso erro">${esc(S.erro)}</div>`;
+  if (!S.projetos) return `<div class="vazio">${S.lento ? 'O banco do painel ainda não respondeu. A lista aparece assim que ele responder.' : 'Carregando os projetos…'}</div>`;
+  const P = S.projetos, ass = [...new Set(P.map(p => p.assunto).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const L = P.filter(p => (!S.filtro.assunto || p.assunto === S.filtro.assunto) && (!S.filtro.tipo || p.tipo === S.filtro.tipo));
+  const vez = P.filter(p => p.vez === 'joao').length;
+  return `<div class="cab"><div><h1>Projetos</h1><div class="muted">${P.length} no total${vez ? ` · <b>${vez} esperando você</b>` : ''}</div></div>
+      <a class="btn pri" href="#novo">Novo vídeo</a></div>${aviso()}
+    <div class="chips" role="group" aria-label="Filtrar por tipo">${Object.entries(TIPOS).map(([k, t]) => `<button class="chip" data-a="f-tipo" data-v="${k}" aria-pressed="${S.filtro.tipo === k}">${t.l} · ${t.n}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Filtrar por assunto">${ass.map(a => `<button class="chip" data-a="f-assunto" data-v="${esc(a)}" aria-pressed="${S.filtro.assunto === a}">${esc(a)}</button>`).join('')}</div>
+    <div class="lista">${L.length ? L.map(p => { const t = TIPOS[p.tipo] || { l: '?', n: p.tipo };
+      return `<button class="ficha ${p.vez === 'joao' ? 'vez' : ''}" data-a="abre" data-id="${esc(p.id)}">
+        <span class="letra" title="${esc(t.n)}">${t.l}</span><span class="t">${esc(p.titulo)}</span>
+        <span class="e">${pillEstado(p)}<span class="mono muted">${dataBR(p.criado)}</span></span>
+        <span class="s">${esc(p.assunto)} · ${esc(t.n)}${p.modo ? ' · ' + esc(p.modo) : ''} · ${esc((p.idiomas || []).join(', '))}</span></button>`; }).join('')
+      : `<div class="vazio">${P.length ? 'Nenhum projeto com esse filtro.' : 'Nenhum projeto ainda. Comece por “Novo vídeo”.'}</div>`}</div>`;
+}
+function vNovo() {
+  const f = S.form, ass = [...new Set((S.projetos || []).map(p => p.assunto).filter(Boolean))], cri = f.tipo === 'criativo', rot = !cri && f.roteiro === 'roteirizar';
+  return `<div class="cab"><h1>Novo vídeo</h1></div>${aviso()}
+  <form class="painel" id="form-novo" novalidate>
+    <div class="campo"><span class="rot">Tipo</span><div class="tipos">${Object.entries(TIPOS).map(([k, t]) => `<button type="button" class="tipo" data-a="tipo" data-v="${k}" aria-pressed="${f.tipo === k}"><b>${t.l} · ${t.n}</b><span>${t.c}</span></button>`).join('')}</div></div>
+    ${f.tipo === 'motion' ? `<div class="campo"><label for="f-modo">Modo do Motion</label><select id="f-modo" data-f="modo">${MODOS.map(m => `<option value="${m[0]}" ${f.modo === m[0] ? 'selected' : ''}>${m[1]}</option>`).join('')}</select></div>` : ''}
+    <div class="campos">
+      <div class="campo"><label for="f-assunto">Assunto</label><input type="text" id="f-assunto" data-f="assunto" list="lista-assuntos" value="${esc(f.assunto)}" placeholder="HATI, Drones, TDAH…"><datalist id="lista-assuntos">${ass.map(a => `<option value="${esc(a)}">`).join('')}</datalist></div>
+      <div class="campo"><label for="f-titulo">Título do vídeo</label><input type="text" id="f-titulo" data-f="titulo" value="${esc(f.titulo)}"></div>
+    </div>
+    ${cri ? `<div class="campo"><label for="f-site">Site da empresa</label><input type="url" id="f-site" data-f="site" value="${esc(f.site)}" placeholder="https://"></div>`
+      : `<div class="campo"><span class="rot">Roteiro</span><div class="tipos">
+        <button type="button" class="tipo" data-a="roteiro" data-v="roteirizar" aria-pressed="${rot}"><b>Roteirizar para mim</b><span>Mande link, prints ou texto. A produção escolhe a lei, escreve o roteiro com três ganchos, e você aprova.</span></button>
+        <button type="button" class="tipo" data-a="roteiro" data-v="pronto" aria-pressed="${!rot}"><b>Já tenho o roteiro</b><span>A produção só divide em fala e texto de tela, sem reescrever.</span></button></div></div>`}
+    ${rot ? `<div class="campo"><label for="f-link">Link da fonte (opcional)</label><input type="url" id="f-link" data-f="link" value="${esc(f.link)}" placeholder="https://"></div>
+      <div class="campo"><span class="rot">Prints da fonte (opcional)</span>${S.assets ? `${f.prints.length ? `<div class="prints">${f.prints.map((x, k) => `<div class="print"><img src="/_blob/${esc(x.id)}" alt="Print ${k + 1}"><button type="button" class="btn min" data-a="tira-print" data-i="${k}">Remover</button></div>`).join('')}</div>` : ''}
+        <div class="row"><button type="button" class="btn min" data-a="pega-prints" ${S.subindo ? 'disabled' : ''}>${S.subindo ? 'Enviando…' : 'Escolher imagens'}</button><span class="muted" style="font-size:13.5px">ou cole um print com Ctrl+V</span></div>
+        <input type="file" id="f-prints" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>` : '<div class="muted">Esta tela não envia imagens. Mande os prints na conversa da sessão de produção.</div>'}</div>` : ''}
+    <div class="campo"><label for="f-briefing">${cri ? 'O que o anúncio deve dizer (opcional)' : rot ? 'Texto, tema ou anotações' : 'O roteiro pronto'}</label><textarea id="f-briefing" data-f="briefing" rows="6">${esc(f.briefing)}</textarea></div>
+    ${rot ? `<div class="campos">
+      <div class="campo"><label for="f-perfil">Perfil</label><select id="f-perfil" data-f="perfil">${PERFIS.map(m => `<option value="${m[0]}" ${f.perfil === m[0] ? 'selected' : ''}>${m[1]}</option>`).join('')}</select></div>
+      <div class="campo"><label for="f-lei">Lei</label><select id="f-lei" data-f="lei"><option value="">A produção escolhe e explica</option>${LEIS.map((l, i) => `<option value="${i + 1}" ${String(f.lei) === String(i + 1) ? 'selected' : ''}>${i + 1} · ${esc(l[0])} (${l[1]})</option>`).join('')}</select></div>
+      <div class="campo"><label for="f-tom">Tom</label><select id="f-tom" data-f="tom">${TONS.map(m => `<option value="${m[0]}" ${f.tom === m[0] ? 'selected' : ''}>${m[1]}</option>`).join('')}</select></div></div>` : ''}
+    <div class="campos">
+      <div class="campo"><span class="rot">Idiomas</span><div class="row"><label style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)"><input type="checkbox" id="f-pt" data-f="pt" ${f.pt ? 'checked' : ''}> Português</label><label style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)"><input type="checkbox" id="f-en" data-f="en" ${f.en ? 'checked' : ''}> Inglês</label></div></div>
+      <div class="campo"><label for="f-duracao">Duração desejada (opcional)</label><input type="text" id="f-duracao" data-f="duracao" value="${esc(f.duracao)}" placeholder="sem limite"></div>
+    </div>
+    <div class="campo"><label for="f-obs">Observações para a produção (opcional)</label><textarea id="f-obs" data-f="obs" rows="2">${esc(f.obs)}</textarea></div>
+    <div class="row"><button class="btn pri" type="submit" ${S.ocupado ? 'disabled' : ''}>${S.ocupado ? 'Enviando…' : 'Enviar para a produção'}</button><span class="muted">Você aprova os textos antes de qualquer narração.</span></div>
+  </form>`;
+}
+function vProjeto() {
+  const p = (S.projetos || []).find(x => x.id === S.sel);
+  if (!p) return `<div class="vazio">${S.projetos ? 'Projeto não encontrado.' : 'Carregando…'}</div><a class="btn" href="#projetos">Voltar para os projetos</a>`;
+  const t = TIPOS[p.tipo] || { l: '?', n: p.tipo }, feitas = (ESTADOS[p.estado] || ['', 0])[1], d = S.det || {};
+  const cmd = `Use a skill fastvideo-master e produza o projeto ${p.id} do painel ${S.cfg.painel_url || ''}`;
+  let h = `<div class="row"><a class="btn min" href="#projetos">← Projetos</a><span class="mono muted">${esc(p.id)}</span></div>
+    <div class="cab"><div><h1>${esc(p.titulo)}</h1><div class="muted">${esc(p.assunto)} · ${t.l} · ${esc(t.n)}${p.modo ? ' · ' + esc(p.modo) : ''} · ${esc((p.idiomas || []).join(', '))}</div></div>${pillEstado(p)}</div>${aviso()}
+    <div class="painel"><div class="trilha">${TRILHA.map((n, i) => `<div class="${i < feitas ? 'feito' : i === feitas ? 'agora' : ''}">${n}</div>`).join('')}</div>
+      ${p.etapa_msg ? `<div><span class="rot">Última nota da produção</span><div>${esc(p.etapa_msg)}</div></div>` : ''}
+      ${p.vez === 'producao' ? `<div class="row"><button class="btn pri" data-a="chama" ${S.ocupado ? 'disabled' : ''}>${p.sessao_id ? 'Avisar a produção' : 'Chamar a produção'}</button>
+        ${p.sessao_id ? `<a class="btn" href="https://claude.ai/code/${esc(p.sessao_id)}" target="_blank" rel="noopener">Abrir a sessão de produção</a>` : ''}</div>
+        <div class="muted" style="font-size:13.5px">Se o botão não funcionar daqui, cole isto numa conversa do Claude Code:</div>
+        <div class="row" style="align-items:stretch"><div class="cmd" id="cmd" style="flex:1;min-width:0">${esc(cmd)}</div><button class="btn min" data-a="copia" data-alvo="cmd">Copiar</button></div>` : ''}
+    </div>`;
+  const pd = p.pedido || {}, pr = pd.prints || [];
+  if (pd.briefing || pd.site || pd.link || pr.length) h += `<div class="painel"><h2>Pedido</h2>${pd.site ? `<div><span class="rot">Site</span><div class="mono">${esc(pd.site)}</div></div>` : ''}
+    ${pd.roteiro ? `<div><span class="rot">Roteiro</span><div>${pd.roteiro === 'roteirizar' ? 'A produção roteiriza' + (pd.perfil ? ' para ' + esc((PERFIS.find(m => m[0] === pd.perfil) || ['', pd.perfil])[1]) : '') + '. ' + (pd.lei ? 'Lei pedida: ' + esc(nomeLei(+pd.lei).slice(4)) : 'A produção escolhe a lei') + (pd.tom ? '. Tom: ' + esc((TONS.find(m => m[0] === pd.tom) || ['', pd.tom])[1]) : '') : 'Roteiro seu, sem reescrever'}</div></div>` : ''}
+    ${pd.link ? `<div><span class="rot">Link da fonte</span><div class="mono" style="overflow-wrap:anywhere">${esc(pd.link)}</div></div>` : ''}
+    ${pr.length ? `<div><span class="rot">Prints</span><div class="prints">${pr.map((x, k) => `<div class="print"><img src="/_blob/${esc(x.id)}" alt="Print ${k + 1}" loading="lazy"></div>`).join('')}</div></div>` : ''}
+    ${pd.briefing ? `<div><span class="rot">${pd.roteiro === 'pronto' ? 'Roteiro enviado' : 'Briefing'}</span><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(pd.briefing)}</div></div>` : ''}${pd.obs ? `<div><span class="rot">Observações</span><div>${esc(pd.obs)}</div></div>` : ''}</div>`;
+  h += vTextos(p, d) + vEntregas(p, d) + vConversa(p, d);
+  return h;
+}
+function vTextos(p, d) {
+  const T = d.textos || {}, ids = Object.keys(T);
+  if (!ids.length) return d.pronto ? '' : '<div class="painel"><div class="muted">Carregando os textos…</div></div>';
+  const lg = ids.includes(S.aba) ? S.aba : ids[0], t = T[lg], edita = t.estado !== 'aprovado' && p.estado !== 'entregue';
+  const B = edita ? rasc(p.id, lg, t) : (t.blocos || []), rit = t.ritmo || RITMO[lg] || 2.4, tot = B.reduce((a, b) => a + palavras(b.fala), 0);
+  let h = `<div class="painel"><div class="cab"><h2>Textos: o que será falado e escrito</h2><span class="muted" id="tot">${tot} palavras · ~${Math.round(tot / rit)} s de fala</span></div>
+    ${ids.length > 1 ? `<div class="abas" role="tablist">${ids.map(i => `<button role="tab" data-a="aba" data-v="${i}" aria-selected="${i === lg}">${i.toUpperCase()}${T[i].estado === 'aprovado' ? ' ✓' : ''}</button>`).join('')}</div>` : ''}
+    ${t.estado === 'aprovado' ? `<div class="aviso bom">Aprovado ${t.aprovacao && t.aprovacao.modo === 'editado' ? 'com as suas edições' : 'na íntegra'}${t.aprovacao ? ' em ' + dataBR(t.aprovacao.data) : ''}.</div>` : '<div class="muted">Edite o que quiser e aprove. Nada é narrado antes disso.</div>'}`;
+  const G = t.ganchos || [], R = t.roteirizador;
+  if (R && R.lei && LEIS[R.lei.n - 1]) h += `<div class="lei"><div><span class="rot">A lei deste roteiro</span><div class="f">${esc(nomeLei(R.lei.n))} <span class="pill">${LEIS[R.lei.n - 1][1]}</span></div>${R.lei.porque ? `<div class="x">${esc(R.lei.porque)}</div>` : ''}</div>
+      ${edita ? (R.alternativas || []).filter(x => LEIS[x.n - 1]).map(x => `<div class="alt"><div class="x"><b>Também serviria:</b> ${esc(nomeLei(x.n))}${x.porque ? '. ' + esc(x.porque) : ''}</div><button class="btn min" data-a="troca-lei" data-v="${+x.n}" ${S.ocupado ? 'disabled' : ''}>Refazer nesta lei</button></div>`).join('') : ''}</div>`;
+  if (edita) h += `<div class="chips" id="chk" aria-label="Checagem rápida do roteiro">${vChk(B, rit)}</div>`;
+  if (edita && G.length && B.length) h += `<div class="ganchos"><span class="rot">Abertura: escolha o gancho</span>${G.map((g, k) => { const uso = (B[0].fala || '').trim() === (g.fala || '').trim();
+      return `<div class="gancho ${uso ? 'uso' : ''}"><div><div class="f">${esc(g.fala)}</div>${g.tela ? `<div class="x">Na tela: ${esc(g.tela)}</div>` : ''}<div class="x">${esc(g.tipo || '')}${g.porque ? ' · ' + esc(g.porque) : ''}</div></div>
+        ${uso ? '<span class="pill ok">Em uso</span>' : `<button class="btn min" data-a="usa-gancho" data-i="${k}">Usar este</button>`}</div>`; }).join('')}</div>`;
+  if (R) h += `<details class="porque" ${S.porque ? 'open' : ''}><summary>Por que este roteiro prende</summary>
+      ${[['A ideia', R.ideia], ['A promessa', R.promessa], ['O laço aberto', R.laco], ['A virada', R.virada]].filter(x => x[1]).map(x => `<p><span class="rot">${x[0]}</span><br>${esc(x[1])}</p>`).join('')}
+      ${(R.sobras || []).length ? `<p><span class="rot">Ficou de fora e rende outro vídeo</span></p><ul>${R.sobras.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</details>`;
+  B.forEach((b, i) => {
+    const dur = Math.max(1, Math.round(palavras(b.fala) / rit));
+    if (edita) h += `<section class="bloco"><header><span class="n">${i + 1}</span><span class="mono muted">${esc(b.id)}</span><span class="mono muted d" id="dur-${i}">~${dur} s</span></header>
+        <label for="fala-${lg}-${i}">Fala</label><textarea id="fala-${lg}-${i}" data-e="fala" data-i="${i}" rows="${Math.max(2, Math.ceil((b.fala || '').length / 80))}">${esc(b.fala)}</textarea>
+        <div class="telas"><span class="rot">Escrito na tela</span>${(b.tela || []).map((x, k) => `<div class="l"><input type="text" id="tela-${lg}-${i}-${k}" data-e="tela" data-i="${i}" data-k="${k}" value="${esc(x)}" aria-label="Texto de tela ${k + 1} do bloco ${i + 1}"><button class="btn min" data-a="tira-tela" data-i="${i}" data-k="${k}" aria-label="Remover esta linha">Remover</button></div>`).join('')}
+          <div><button class="btn min" data-a="mais-tela" data-i="${i}">Acrescentar linha de tela</button></div></div></section>`;
+    else h += `<section class="bloco leitura"><header><span class="n">${i + 1}</span><span class="mono muted">${esc(b.id)}</span><span class="mono muted d">~${dur} s</span></header>
+        <p>${esc(b.fala) || '<span class="muted">sem fala</span>'}</p>${(b.tela || []).map(x => `<p class="tela">Na tela: ${esc(x)}</p>`).join('')}</section>`;
+  });
+  if (edita) h += `<div class="row"><button class="btn pri" data-a="aprova" data-v="${lg}" id="bt-aprova" ${S.ocupado ? 'disabled' : ''}>${mudou(p.id, lg, t) ? 'Aprovar com as minhas edições' : 'Aprovar na íntegra'}</button>
+      <button class="btn" data-a="desfaz" data-v="${lg}" id="bt-desfaz" ${mudou(p.id, lg, t) ? '' : 'hidden'}>Desfazer edições</button></div>`;
+  return h + '</div>';
+}
+function vEntregas(p, d) {
+  const E = Object.values(d.entregas || {});
+  if (!E.length) return '';
+  return `<div class="painel"><h2>Entrega</h2><div class="entregas">${E.map((e, i) => `<div class="entrega">
+      <div class="row"><b>${esc((e.idioma || '').toUpperCase())}</b><span class="muted">${esc(e.duracao || '')}${e.voz ? ' · voz ' + esc(e.voz) : ''}</span></div>
+      ${e.video_url ? `<video controls preload="metadata" playsinline src="${esc(e.video_url)}"></video>${S.baixar ? `<button class="btn min" data-a="baixa" data-i="${i}">Baixar o vídeo</button>` : ''}
+        ${e.video_nota ? `<div class="muted" style="font-size:13px">${esc(e.video_nota)}</div>` : ''}` : '<div class="muted">O vídeo deste idioma não está guardado no painel.</div>'}
+      ${e.legenda_post ? `<span class="rot">Legenda do post</span><pre id="leg-${i}">${esc(e.legenda_post)}</pre><div><button class="btn min" data-a="copia" data-alvo="leg-${i}">Copiar a legenda</button></div>` : ''}</div>`).join('')}</div></div>`;
+}
+function vConversa(p, d) {
+  const M = d.msgs || [];
+  return `<div class="painel"><h2>Conversa com a produção</h2>
+    ${M.length ? M.map(m => `<div class="msg ${m.de === 'joao' ? 'eu' : ''}"><div class="q">${m.de === 'joao' ? 'Você' : 'Produção'} · ${dataBR(m.data)}</div><div style="white-space:pre-wrap">${esc(m.texto)}</div>
+        ${m.opcoes && !m.resposta ? `<div class="row" style="margin-top:8px">${m.opcoes.map(o => `<button class="btn min" data-a="responde" data-id="${esc(m._id)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}
+        ${m.resposta ? `<div class="q" style="margin-top:6px">Sua resposta: <b>${esc(m.resposta)}</b></div>` : ''}</div>`).join('') : '<div class="muted">Nenhuma mensagem. Perguntas da produção aparecem aqui.</div>'}
+    <div class="campo"><label for="msg-nova">Recado para a produção</label><textarea id="msg-nova" rows="2"></textarea></div>
+    <div><button class="btn" data-a="recado" ${S.ocupado ? 'disabled' : ''}>Enviar recado</button></div></div>`;
+}
+
+// ---------- rascunho dos textos ----------
+const chave = (id, lg) => id + '/' + lg;
+function rasc(id, lg, t) { const k = chave(id, lg); if (!S.rasc[k]) S.rasc[k] = JSON.parse(JSON.stringify(t.blocos || [])); return S.rasc[k]; }
+function mudou(id, lg, t) { const r = S.rasc[chave(id, lg)]; return !!r && JSON.stringify(r) !== JSON.stringify(t.blocos || []); }
+const SAUD = /^\W*(oi|olá|ola|fala|e aí|bom dia|boa tarde|boa noite|hoje eu|hoje vou|hoje vamos|neste vídeo|nesse vídeo|meu nome|você sabia|hi|hello|hey|in this video|today i|did you know)(?![\wÀ-ÿ])/i;
+const PEDE = /(^|[^\wÀ-ÿ])(coment\w*|salv\w+|compartilh\w+|mand[ae]\w*|envi[ae]\w*|marc[ao]\w*|segu[ei]\w*|me cont[ae]\w*|me diz\w*|responde\w*|fale|agende|acesse|chame|peça|comment|save|share|send|follow|tell me|book|contact)(?![\wÀ-ÿ])/i;
+function checa(B, rit) {   // a mecanica de retencao que da para medir enquanto se edita (docs/roteirizador.md)
+  const F = B.filter(b => (b.fala || '').trim()); if (!F.length) return [];
+  const f1 = (F[0].fala.match(/[^.!?…]+[.!?…]*/) || [''])[0], n1 = palavras(f1), tela = ((F[0].tela || [])[0] || '').trim(), nt = palavras(tela);
+  const maior = Math.max(...F.map(b => palavras(b.fala) / rit)), u = F[F.length - 1].fala, pede = u.includes('?') || PEDE.test(u), gasto = SAUD.test(f1);
+  return [{ ok: n1 <= 10 && !gasto, t: gasto ? 'Gancho abre com fórmula gasta' : `Gancho: ${n1} palavras${n1 <= 10 ? '' : ' (limite 10)'}` },
+    { ok: !!tela && nt <= 6, t: !tela ? 'Gancho sem texto de tela' : `Tela do gancho: ${nt} palavras${nt <= 6 ? '' : ' (limite 6)'}` },
+    { ok: maior <= 12, t: `Bloco mais longo: ~${Math.round(maior)} s${maior <= 12 ? '' : ' (limite 12)'}` },
+    { ok: pede, t: pede ? 'Fecho pede resposta' : 'Fecho não pergunta nem pede nada' }];
+}
+const vChk = (B, rit) => checa(B, rit).map(c => `<span class="pill ${c.ok ? 'ok' : 'at'}">${c.ok ? '✓' : '⚠'} ${esc(c.t)}</span>`).join('');
+function retoca(p, lg, t) {   // atualiza contagens e botoes sem redesenhar (o foco fica onde esta)
+  const B = rasc(p.id, lg, t), rit = t.ritmo || RITMO[lg] || 2.4, tot = B.reduce((a, b) => a + palavras(b.fala), 0);
+  B.forEach((b, i) => { const e = document.getElementById('dur-' + i); if (e) e.textContent = '~' + Math.max(1, Math.round(palavras(b.fala) / rit)) + ' s'; });
+  const e = document.getElementById('tot'); if (e) e.textContent = `${tot} palavras · ~${Math.round(tot / rit)} s de fala`;
+  const c = document.getElementById('chk'); if (c) c.innerHTML = vChk(B, rit);
+  const m = mudou(p.id, lg, t), ba = document.getElementById('bt-aprova'), bd = document.getElementById('bt-desfaz');
+  if (ba) ba.textContent = m ? 'Aprovar com as minhas edições' : 'Aprovar na íntegra'; if (bd) bd.hidden = !m;
+}
+
+// ---------- producao ----------
+const ERROS = {
+  sem_mcp: 'Esta tela não consegue chamar o Claude Code. Use o comando abaixo numa conversa.',
+  not_granted: 'Esta tela não consegue chamar o Claude Code. Use o comando abaixo numa conversa.',
+  capability_disabled: 'Esta tela não consegue chamar o Claude Code. Use o comando abaixo numa conversa.',
+  server_not_connected: 'O conector Claude Code Remote não está disponível na sua conta nesta tela. Use o comando abaixo numa conversa.',
+  not_in_manifest: 'O painel não tem a sua permissão para usar o Claude Code. Libere no menu de permissões desta página e clique de novo.',
+  approval_required: 'A chamada precisa da sua aprovação. Clique de novo e permita quando o claude.ai perguntar.',
+  blocked_by_policy: 'A sua conta não deixa esta página abrir sessões do Claude Code. Use o comando abaixo numa conversa.',
+  needs_reauth: 'O conector Claude Code Remote precisa ser reconectado em claude.ai, Configurações, Conectores.',
+};
+async function chama(p, motivo) {
+  if (!S.mcp) return { ok: false, code: 'sem_mcp' };
+  const c = S.cfg, prompt = `Você é a produção do FastVideo Master. Use a skill fastvideo-master deste repositório e siga docs/painel.md.\nProjeto do painel: ${p.id}\nPainel: ${c.painel_url}\nMotivo da chamada: ${motivo}\nLeia o projeto no banco do painel, faça a etapa que cabe à produção e pare quando for a vez do João, deixando o painel atualizado.`;
+  try {
+    if (p.sessao_id) { await S.mcp.callTool(SRV, 'send_message', { session_id: p.sessao_id, message: prompt }); return { ok: true, sessao: p.sessao_id }; }
+    const inp = { title: ('FVM · ' + p.titulo).slice(0, 120), prompt, environment_id: c.environment_id, source_url: c.repo_url };
+    if (c.permission_mode) inp.permission_mode = c.permission_mode;
+    if (c.source_revision) inp.source_revision = c.source_revision;
+    const r = await S.mcp.callTool(SRV, 'create_session', inp);
+    const m = /session_[A-Za-z0-9]+/.exec(JSON.stringify(r.payload ?? r.content ?? ''));
+    return { ok: true, sessao: m ? m[0] : null };
+  } catch (e) { return { ok: false, code: (e && e.code) || 'upstream_error', message: e && e.message, reuso: !!p.sessao_id }; }
+}
+async function chamaEAvisa(p, motivo) {
+  const r = await chama(p, motivo);
+  if (r.ok) {
+    if (r.sessao && r.sessao !== p.sessao_id) await S.db.doc('projetos/' + p.id).update({ sessao_id: r.sessao, chamada_em: agora() }).catch(() => {});
+    S.aviso = { t: 'bom', h: `A produção foi chamada.${r.sessao ? ` <a href="https://claude.ai/code/${esc(r.sessao)}" target="_blank" rel="noopener">Abrir a sessão</a>` : ''} O andamento aparece nesta página.` };
+  } else if (r.code === 'tool_error' && r.reuso) {
+    await S.db.doc('projetos/' + p.id).update({ sessao_id: '' }).catch(() => {});
+    S.aviso = { t: 'erro', h: 'A sessão anterior não aceitou o recado. Clique em “Chamar a produção” para abrir uma sessão nova.' };
+  } else if (r.code === 'server_unavailable' || r.code === 'upstream_error') {
+    S.aviso = { t: 'erro', h: 'Não deu para confirmar se a sessão abriu. Confira em <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a> antes de tentar de novo.' };
+  } else S.aviso = { t: 'erro', h: esc(ERROS[r.code] || ('A produção não pôde ser chamada: ' + (r.message || r.code) + '. O pedido está salvo; use o comando abaixo numa conversa do Claude Code.')) };
+}
+
+// ---------- acoes ----------
+const proj = () => (S.projetos || []).find(x => x.id === S.sel);
+async function ocupado(fn) { if (S.ocupado) return; S.ocupado = true; desenha(); try { await fn(); } catch (e) { S.aviso = { t: 'erro', h: esc('Não foi possível salvar: ' + ((e && e.message) || 'erro desconhecido')) }; } S.ocupado = false; desenha(); }
+view.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v, p = proj();
+  if (a === 'f-tipo') { S.filtro.tipo = S.filtro.tipo === v ? '' : v; desenha(); }
+  else if (a === 'f-assunto') { S.filtro.assunto = S.filtro.assunto === v ? '' : v; desenha(); }
+  else if (a === 'abre') abre(b.dataset.id);
+  else if (a === 'tipo') { S.form.tipo = v; desenha(); }
+  else if (a === 'roteiro') { S.form.roteiro = v; desenha(); }
+  else if (a === 'pega-prints') { const i = document.getElementById('f-prints'); if (i) i.click(); }
+  else if (a === 'tira-print') { const x = S.form.prints.splice(+b.dataset.i, 1)[0]; desenha(); if (x && S.assets) S.assets.delete(x.id).catch(() => {}); }
+  else if (a === 'aba') { S.aba = v; desenha(); }
+  else if (a === 'copia') copia(document.getElementById(b.dataset.alvo), b);
+  else if (a === 'baixa') baixa(Object.values(S.det.entregas)[+b.dataset.i], p, b);
+  else if (!p) return;
+  else if (a === 'mais-tela' || a === 'tira-tela') { const lg = abaAtual(), B = rasc(p.id, lg, S.det.textos[lg]), i = +b.dataset.i; B[i].tela = B[i].tela || []; a === 'mais-tela' ? B[i].tela.push('') : B[i].tela.splice(+b.dataset.k, 1); desenha(); }
+  else if (a === 'desfaz') { delete S.rasc[chave(p.id, v)]; desenha(); }
+  else if (a === 'troca-lei') ocupado(() => recado(p, `Refazer o roteiro na ${nomeLei(+v)}.`));
+  else if (a === 'usa-gancho') { const lg = abaAtual(), t = S.det.textos[lg], B = rasc(p.id, lg, t), g = (t.ganchos || [])[+b.dataset.i];
+    if (g && B[0]) { B[0].fala = g.fala || ''; if (g.tela) { B[0].tela = B[0].tela || []; if (B[0].tela.length) B[0].tela[0] = g.tela; else B[0].tela.push(g.tela); } desenha(); } }
+  else if (a === 'aprova') ocupado(() => aprova(p, v));
+  else if (a === 'chama') ocupado(() => chamaEAvisa(p, 'O João pediu para a produção continuar.'));
+  else if (a === 'recado') { const t = document.getElementById('msg-nova').value.trim(); if (t) ocupado(() => recado(p, t)); }
+  else if (a === 'responde') ocupado(() => responde(p, b.dataset.id, v));
+});
+view.addEventListener('input', ev => {
+  const e = ev.target;
+  if (e.dataset.f) { S.form[e.dataset.f] = e.type === 'checkbox' ? e.checked : e.value; return; }
+  if (e.dataset.e) { const p = proj(), lg = abaAtual(), t = S.det.textos[lg], B = rasc(p.id, lg, t), i = +e.dataset.i;
+    if (e.dataset.e === 'fala') B[i].fala = e.value; else B[i].tela[+e.dataset.k] = e.value; retoca(p, lg, t); }
+});
+view.addEventListener('change', ev => { if (ev.target.id === 'f-prints') { sobe(ev.target.files); ev.target.value = ''; } });
+view.addEventListener('toggle', ev => { if (ev.target.classList && ev.target.classList.contains('porque')) S.porque = ev.target.open; }, true);
+document.addEventListener('paste', ev => {   // colar um print direto no formulario
+  if (rota() !== 'novo' || S.form.tipo === 'criativo' || S.form.roteiro !== 'roteirizar') return;
+  const F = [...((ev.clipboardData && ev.clipboardData.files) || [])].filter(x => x.type.startsWith('image/'));
+  if (F.length) { ev.preventDefault(); sobe(F); }
+});
+const ERRO_PRINT = { too_large: 'Essa imagem passa de 20 MB. Mande uma menor.', unsupported_type: 'Esse tipo de imagem não é aceito. Use PNG, JPG, WebP ou GIF.',
+  quota_or_state: 'O painel está sem espaço para guardar arquivos.', rate_limited: 'Muitos envios seguidos. Espere um pouco e tente de novo.' };
+async function sobe(files) {
+  if (!S.assets || S.subindo) return;
+  const F = [...files].filter(x => /^image\/(png|jpeg|webp|gif)$/.test(x.type));
+  if (!F.length) { S.aviso = { t: 'erro', h: 'Envie imagens PNG, JPG, WebP ou GIF.' }; desenha(); return; }
+  S.subindo = true; S.aviso = null; desenha();
+  for (const x of F) {
+    if (S.form.prints.length >= 12) { S.aviso = { t: 'erro', h: 'O limite é de 12 prints por pedido.' }; break; }
+    try { const r = await S.assets.upload(x); S.form.prints.push({ id: r.id, nome: x.name || 'print' }); }
+    catch (e) { S.aviso = { t: 'erro', h: esc(ERRO_PRINT[e && e.code] || 'Um print não pôde ser enviado. Tente de novo.') }; break; }
+  }
+  S.subindo = false; desenha();
+}
+view.addEventListener('focusout', () => setTimeout(() => { if (S.sujo) pede(); }, 0));
+view.addEventListener('submit', ev => { ev.preventDefault(); if (ev.target.id === 'form-novo') ocupado(cria); });
+const abaAtual = () => { const ids = Object.keys(S.det.textos || {}); return ids.includes(S.aba) ? S.aba : ids[0]; };
+async function copia(el, b) {
+  const txt = el.textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado: copie com Ctrl+C'; }
+}
+async function baixa(e, p, b) {
+  b.disabled = true; b.textContent = 'Preparando…';
+  try { const blob = await (await fetch(e.video_url)).blob(); await S.baixar.save({ filename: `${slug(p.assunto + ' ' + p.titulo)}-${e.idioma}.mp4`, data: blob }); b.textContent = 'Baixar o vídeo'; }
+  catch (err) { b.textContent = 'Não foi possível baixar daqui'; }
+  b.disabled = false;
+}
+async function cria() {
+  const f = S.form, idiomas = [f.pt && 'pt', f.en && 'en'].filter(Boolean), rot = f.tipo === 'criativo' ? '' : f.roteiro, link = rot === 'roteirizar' ? f.link.trim() : '', prints = rot === 'roteirizar' ? f.prints : [];
+  const falta = !f.tipo ? 'Escolha o tipo do vídeo.' : !f.assunto.trim() ? 'Diga o assunto.' : !f.titulo.trim() ? 'Dê um título ao vídeo.' : !idiomas.length ? 'Escolha ao menos um idioma.'
+    : f.tipo === 'criativo' && !/^https?:\/\/\S+\.\S+/.test(f.site.trim()) ? 'Informe o site da empresa, começando por https://' : rot === 'pronto' && !f.briefing.trim() ? 'Cole o roteiro pronto.' : rot === 'roteirizar' && !f.briefing.trim() && !link && !prints.length ? 'Mande ao menos uma fonte: link, prints ou texto.'
+    : link && !/^https?:\/\/\S+\.\S+/.test(link) ? 'O link da fonte deve começar por https://' : S.subindo ? 'Espere os prints terminarem de subir.' : '';
+  if (falta) { S.aviso = { t: 'erro', h: falta }; return; }
+  const id = hoje() + '_' + slug(f.assunto + ' ' + f.titulo);
+  if ((S.projetos || []).some(p => p.id === id)) { S.aviso = { t: 'erro', h: 'Já existe um projeto de hoje com esse assunto e título. Mude o título.' }; return; }
+  const p = { id, titulo: f.titulo.trim(), tipo: f.tipo, modo: f.tipo === 'motion' ? f.modo : '', assunto: f.assunto.trim(), idiomas, estado: 'pedido', vez: 'producao',
+    perfil: rot === 'roteirizar' ? f.perfil : '', criado: hoje(), atualizado: agora(), origem: 'painel', etapa_msg: '', sessao_id: '',
+    pedido: { briefing: f.briefing.trim(), site: f.tipo === 'criativo' ? f.site.trim() : '', duracao: f.duracao.trim(), obs: f.obs.trim(), roteiro: rot, link, tom: rot === 'roteirizar' ? f.tom : '', prints, perfil: rot === 'roteirizar' ? f.perfil : '', lei: rot === 'roteirizar' && f.lei ? +f.lei : '' } };
+  await S.db.doc('projetos/' + id).set(p);
+  S.form = FORM0();
+  S.aviso = null; abre(id);
+  await chamaEAvisa(p, 'Pedido novo feito no painel.');
+}
+async function aprova(p, lg) {
+  const t = S.det.textos[lg], B = rasc(p.id, lg, t).map(b => ({ ...b, tela: (b.tela || []).map(x => x.trim()).filter(Boolean) })), hist = [...(t.historico || [])];
+  (t.blocos || []).forEach((o, i) => { const n = B[i];
+    if (o.fala !== n.fala) hist.push({ data: hoje(), bloco: o.id, campo: 'fala', de: o.fala, para: n.fala });
+    if (JSON.stringify(o.tela || []) !== JSON.stringify(n.tela)) hist.push({ data: hoje(), bloco: o.id, campo: 'tela', de: (o.tela || []).join(' | '), para: n.tela.join(' | ') }); });
+  if (B.some(b => !b.fala.trim() && !b.tela.length)) { S.aviso = { t: 'erro', h: 'Há um bloco sem fala e sem texto de tela. Preencha ou peça à produção para remover.' }; return; }
+  const editado = hist.length > (t.historico || []).length;
+  await S.db.doc(`projetos/${p.id}/textos/${lg}`).set({ ...t, blocos: B, estado: 'aprovado', aprovacao: { modo: editado ? 'editado' : 'integra', data: hoje() }, historico: hist });
+  delete S.rasc[chave(p.id, lg)];
+  const resto = Object.entries(S.det.textos).filter(([k, x]) => k !== lg && x.estado !== 'aprovado').map(([k]) => k.toUpperCase());
+  if (resto.length) { S.aviso = { t: 'bom', h: `Textos em ${lg.toUpperCase()} aprovados. Falta aprovar: ${resto.join(', ')}.` }; S.aba = resto[0].toLowerCase(); return; }
+  await S.db.doc('projetos/' + p.id).update({ estado: 'textos-aprovados', vez: 'producao', atualizado: agora() });
+  await chamaEAvisa({ ...p, estado: 'textos-aprovados' }, 'Os textos foram aprovados no painel. Seguir para a narração e o vídeo.');
+}
+async function recado(p, texto) {
+  await S.db.collection(`projetos/${p.id}/mensagens`).add({ de: 'joao', texto, data: agora() });
+  await S.db.doc('projetos/' + p.id).update({ vez: 'producao', atualizado: agora() });
+  await chamaEAvisa({ ...p, vez: 'producao' }, 'O João deixou um recado no painel.');
+}
+async function responde(p, mid, v) {
+  await S.db.doc(`projetos/${p.id}/mensagens/${mid}`).update({ resposta: v, respondida_em: agora() });
+  await S.db.doc('projetos/' + p.id).update({ vez: 'producao', atualizado: agora() });
+  await chamaEAvisa({ ...p, vez: 'producao' }, 'O João respondeu a uma pergunta no painel.');
+}
+
+// ---------- dados ----------
+let solta = [];
+function abre(id) {
+  S.sel = id; S.aba = null; S.aviso = S.aviso && S.aviso.t === 'bom' ? S.aviso : null; try { localStorage.setItem('fvm-sel', id); } catch (e) {}
+  if (rota() !== 'projeto') location.hash = 'projeto'; else { escuta(); desenha(); }
+}
+function escuta() {
+  solta.forEach(f => f()); solta = []; S.det = { textos: {}, entregas: {}, msgs: [], pronto: false };
+  if (!S.db || !S.sel || rota() !== 'projeto') return;
+  const base = 'projetos/' + S.sel, id = S.sel, falha = () => {};
+  solta.push(S.db.collection(base + '/textos').onSnapshot(s => { if (S.sel !== id) return; S.det.textos = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); S.det.pronto = true; pede(); }, falha));
+  solta.push(S.db.collection(base + '/entregas').onSnapshot(s => { if (S.sel !== id) return; S.det.entregas = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); pede(); }, falha));
+  solta.push(S.db.collection(base + '/mensagens').onSnapshot(s => { if (S.sel !== id) return; S.det.msgs = s.docs.map(d => ({ ...d.data(), _id: d.id })).sort((a, b) => String(a.data).localeCompare(String(b.data))); pede(); }, falha));
+}
+window.addEventListener('hashchange', () => { S.aviso = S.aviso && S.aviso.t === 'bom' && rota() === 'projeto' ? S.aviso : null; escuta(); desenha(); });
+async function liga() {
+  const [db, mcp, baixar, assets] = await Promise.all([claude.use('db'), claude.use('mcp'), claude.use('downloads'), claude.use('assets')]);
+  S.db = db; S.mcp = mcp; S.baixar = baixar; S.assets = assets;
+  if (!db) { S.erro = 'O banco do painel não está disponível nesta tela. Abra a página pelo claude.ai, com a sua conta.'; desenha(); return; }
+  const timer = setTimeout(() => { S.lento = true; if (!S.projetos) pede(); }, 10000);
+  db.doc('config/producao').onSnapshot(s => { S.cfg = s.exists ? s.data() : {}; pede(); }, () => {});
+  db.collection('projetos').onSnapshot(s => {
+    if (!s.metadata.fromCache) clearTimeout(timer);
+    S.projetos = s.docs.map(d => d.data()).sort((a, b) => (b.vez === 'joao') - (a.vez === 'joao') || String(b.atualizado || b.criado).localeCompare(String(a.atualizado || a.criado)));
+    pede();
+  }, e => { clearTimeout(timer); S.erro = 'O painel perdeu a ligação com o banco de dados. Recarregue a página.'; desenha(); });
+  escuta();
+}
+desenha();
+if (window.claude && claude.use) liga(); else { S.erro = 'Esta página precisa ser aberta pelo claude.ai para ler e guardar os projetos.'; desenha(); }
+</script>

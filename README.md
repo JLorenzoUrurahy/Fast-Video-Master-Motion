@@ -23,7 +23,7 @@ Todo trabalho novo começa com a mesma pergunta: **PALITO? MOTION? MAPA? CRIATIV
 ```mermaid
 flowchart LR
   A[Pedido<br>tipo, idioma, assunto] --> B[Fonte e fatos<br>busca, site, prints]
-  B --> C[Textos<br>fala e tela]
+  B --> C[Textos<br>roteirizador: uma das 11 leis]
   C --> D{Aprovação<br>na íntegra ou editado}
   D -- editar --> C
   D -- aprovado --> E[Narração<br>ElevenLabs v4]
@@ -35,6 +35,25 @@ flowchart LR
 Só a etapa de cenas muda de um tipo para outro. O resto é comum e está em `nucleo/`.
 Detalhes de cada etapa: [docs/esteira.md](docs/esteira.md).
 
+## O roteirizador
+
+Você não precisa chegar com o roteiro pronto. Mande um **link**, **prints** ou um **texto
+solto** e o roteirizador devolve o roteiro no formato da esteira.
+
+A técnica vem antes do texto: cada fonte é casada com **uma das 11 leis do João** (analogia,
+quebra de mito, diagnóstico, clareza cirúrgica…), escolhida pelo tema, pelo perfil (João no
+Instagram, HATI no LinkedIn) e pela alternância de grupos, para não repetir o mesmo ângulo
+em sequência. Depois vêm três ganchos para escolher e uma checagem que mede o que dá para
+medir (forma da lei, tamanho do gancho, frases e blocos longos, fecho). Os fatos continuam
+sendo conferidos antes. Método: [docs/roteirizador.md](docs/roteirizador.md).
+
+```bash
+python3 nucleo/projeto.py leis                                     # o que o ritmo pede agora
+python3 nucleo/projeto.py lei <id> 3 --perfil joao                 # grava a lei do vídeo
+python3 nucleo/textos.py checar projetos/<id>/pt/textos.json --alvo 60
+python3 nucleo/textos.py gancho projetos/<id>/pt/textos.json 2     # troca a abertura
+```
+
 ## Aprovação de textos
 
 Nada é narrado antes de você aprovar. Tudo que será **falado** e **escrito na tela** fica
@@ -44,6 +63,13 @@ num arquivo só, o `textos.json` do projeto, e você escolhe:
 - **editar** qualquer fala ou texto de tela, e aprovar depois.
 
 Como funciona, com exemplos: [docs/aprovacao-de-textos.md](docs/aprovacao-de-textos.md).
+
+## O painel
+
+O João não precisa do chat para produzir: há uma página privada no claude.ai onde ele pede
+o vídeo, aprova ou edita os textos, acompanha as etapas e recebe o MP4 com a legenda do
+post. A página guarda tudo num banco próprio e chama uma sessão do Claude Code para
+produzir. Como funciona e como a sessão conversa com ela: [docs/painel.md](docs/painel.md).
 
 ## Organização por assunto
 
@@ -82,12 +108,14 @@ cada etapa seja repetível e fique registrada.
 ```
 Fast-Video-Master-Motion/
 ├── .claude/skills/fastvideo-master/   a skill que conduz o trabalho no Claude Code
-├── docs/                              regras, esteira, voz, legendas, ambiente e o guia de cada tipo
+├── docs/                              regras, esteira, roteirizador, voz, legendas, ambiente e o guia de cada tipo
 ├── nucleo/                            ferramentas comuns: projeto, textos, narração, legenda, conferência
+├── painel/                            a página do João no claude.ai
 ├── tipos/
 │   ├── palito/                        montagem dos clipes do Higgsfield
 │   ├── motion/prints/                 renderizador de prints e gráficos
 │   ├── motion/checagem/               renderizador de checagem de fatos
+│   ├── motion/arte/                   renderizador de arte pronta (cartazes e recortes)
 │   ├── mapa/                          template do mapa-múndi
 │   └── criativo/                      leitor de site e renderizador de anúncio
 ├── projetos/                          um projeto por vídeo, organizado por assunto
@@ -115,7 +143,7 @@ geradas, o conector do Higgsfield. Montagem do ambiente: [docs/ambiente.md](docs
 | Histórias com Mapas | template aprovado em teste; falta o primeiro vídeo próprio |
 | Criativos Comerciais | em produção: 1 anúncio entregue em 2 idiomas |
 | Aprovação de textos | ferramenta pronta; ligada ao renderizador de Criativos |
-| Painel com tela | próximo passo: pedir, acompanhar e aprovar vídeos fora do chat |
+| Painel | primeira versão no ar: pedidos, aprovação de textos, biblioteca dos vídeos |
 
-Próximos passos, em ordem: ligar o `textos.json` aos renderizadores dos outros tipos,
-produzir o primeiro vídeo de Mapas, e desenhar o painel.
+Próximos passos, em ordem: produzir um vídeo inteiro pelo painel, ligar o `textos.json`
+aos renderizadores dos outros tipos, e produzir o primeiro vídeo de Mapas.
