@@ -23,7 +23,7 @@ Todo trabalho novo começa com a mesma pergunta: **PALITO? MOTION? MAPA? CRIATIV
 ```mermaid
 flowchart LR
   A[Pedido<br>tipo, idioma, assunto] --> B[Fonte e fatos<br>busca, site, prints]
-  B --> C[Textos<br>fala e tela]
+  B --> C[Textos<br>roteirizador: gancho e 11 leis]
   C --> D{Aprovação<br>na íntegra ou editado}
   D -- editar --> C
   D -- aprovado --> E[Narração<br>ElevenLabs v4]
@@ -34,6 +34,19 @@ flowchart LR
 
 Só a etapa de cenas muda de um tipo para outro. O resto é comum e está em `nucleo/`.
 Detalhes de cada etapa: [docs/esteira.md](docs/esteira.md).
+
+## O roteirizador
+
+Você não precisa chegar com o roteiro pronto. Mande um **link**, **prints** ou um **texto
+solto** e o roteirizador devolve o roteiro no formato da esteira: uma ideia por vídeo,
+três ganchos para escolher, as 11 leis de retenção aplicadas e uma checagem que mede o que
+dá para medir (tamanho do gancho, frases e blocos longos, fecho). Os fatos continuam
+sendo conferidos antes. Método: [docs/roteirizador.md](docs/roteirizador.md).
+
+```bash
+python3 nucleo/textos.py checar projetos/<id>/pt/textos.json --alvo 60
+python3 nucleo/textos.py gancho projetos/<id>/pt/textos.json 2     # troca a abertura
+```
 
 ## Aprovação de textos
 
@@ -89,13 +102,14 @@ cada etapa seja repetível e fique registrada.
 ```
 Fast-Video-Master-Motion/
 ├── .claude/skills/fastvideo-master/   a skill que conduz o trabalho no Claude Code
-├── docs/                              regras, esteira, voz, legendas, ambiente e o guia de cada tipo
+├── docs/                              regras, esteira, roteirizador, voz, legendas, ambiente e o guia de cada tipo
 ├── nucleo/                            ferramentas comuns: projeto, textos, narração, legenda, conferência
 ├── painel/                            a página do João no claude.ai
 ├── tipos/
 │   ├── palito/                        montagem dos clipes do Higgsfield
 │   ├── motion/prints/                 renderizador de prints e gráficos
 │   ├── motion/checagem/               renderizador de checagem de fatos
+│   ├── motion/arte/                   renderizador de arte pronta (cartazes e recortes)
 │   ├── mapa/                          template do mapa-múndi
 │   └── criativo/                      leitor de site e renderizador de anúncio
 ├── projetos/                          um projeto por vídeo, organizado por assunto

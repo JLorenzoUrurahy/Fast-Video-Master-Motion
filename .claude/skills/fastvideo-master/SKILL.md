@@ -1,6 +1,6 @@
 ---
 name: fastvideo-master
-description: Produz vídeos verticais (Reels, Shorts, TikTok) de ponta a ponta nos quatro tipos do FastVideo Master — Bonecos Palito, Motion Stories, Histórias com Mapas e Criativos Comerciais. Use sempre que o João enviar um trabalho de vídeo — um roteiro, um tema, prints, um site de empresa para anúncio — ou pedir "novo vídeo", "criativo", "propaganda", "reels", ou quiser listar, organizar ou retomar projetos de vídeo.
+description: Produz vídeos verticais (Reels, Shorts, TikTok) de ponta a ponta nos quatro tipos do FastVideo Master — Bonecos Palito, Motion Stories, Histórias com Mapas e Criativos Comerciais. Use sempre que o João enviar um trabalho de vídeo — um roteiro, um tema, um link, prints, um site de empresa para anúncio — ou pedir para roteirizar algo, ou pedir "novo vídeo", "criativo", "propaganda", "reels", ou quiser listar, organizar ou retomar projetos de vídeo.
 ---
 
 # FastVideo Master
@@ -31,7 +31,11 @@ Siga `docs/esteira.md`. Em resumo:
 2. **Fonte e fatos** — confira cada afirmação com busca e classifique ✅ / ⚠ / ❌ com o
    motivo. Em Criativos, leia o site inteiro (`tipos/criativo/ler-site.py`) e siga
    `docs/tipos/criativo-roteiro.md` (ficha, ângulo, depois roteiro).
-3. **Textos** — escreva fala e textos de tela no `textos.json` do projeto.
+3. **Textos** — escreva fala e textos de tela no `textos.json` do projeto. Se o João
+   mandou link, prints, tema ou texto solto (e não um roteiro fechado), **roteirize**:
+   siga `docs/roteirizador.md` (ficha da fonte, uma ideia, as 11 leis, três ganchos) e
+   rode `python3 nucleo/textos.py checar`. Roteiro que ele escreveu não se reescreve sem
+   ele pedir: só se divide em fala e tela, e avisa-se o que a checagem apontou.
 4. **Aprovação** — mostre a folha (`nucleo/textos.py folha`) e pergunte se o João aprova
    na íntegra ou quer editar. Aplique as edições com `nucleo/textos.py editar`, mostre de
    novo, e só exporte depois do "ok". **Não narre texto que ele não aprovou.**
@@ -73,6 +77,7 @@ já veio escolhido no pedido.
 |---|---|
 | regras do João | `docs/regras.md` |
 | as oito etapas | `docs/esteira.md` |
+| roteirizar a partir de link, prints ou texto | `docs/roteirizador.md`, `nucleo/textos.py checar` e `gancho` |
 | aprovar e editar textos | `docs/aprovacao-de-textos.md`, `nucleo/textos.py` |
 | abrir e listar projetos | `nucleo/projeto.py`, `projetos/README.md` |
 | voz e rodízio | `docs/voz.md`, `docs/guia-eleven-v4.md`, `nucleo/narrar.py` |

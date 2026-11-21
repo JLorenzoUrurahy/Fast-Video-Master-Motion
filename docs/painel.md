@@ -37,10 +37,21 @@ Banco da página (ferramenta `ArtifactData`, sempre com o endereço do painel em
 | Caminho | Conteúdo |
 |---|---|
 | `config/producao` | `painel_url`, `environment_id`, `repo_url`, `source_revision`, `permission_mode`: com o que o painel abre a sessão |
-| `projetos/<id>` | `id`, `titulo`, `tipo`, `modo`, `assunto`, `idiomas`, `estado`, `vez`, `criado`, `atualizado`, `etapa_msg`, `sessao_id`, `origem`, `pedido{briefing, site, duracao, obs}` |
-| `projetos/<id>/textos/<idioma>` | o mesmo formato do `textos.json`: `blocos[{id, tom, fala, tela[]}]`, `trocas`, `ritmo`, `estado` (`rascunho` ou `aprovado`), `aprovacao`, `historico` |
+| `projetos/<id>` | `id`, `titulo`, `tipo`, `modo`, `assunto`, `idiomas`, `estado`, `vez`, `criado`, `atualizado`, `etapa_msg`, `sessao_id`, `origem`, `pedido{briefing, site, duracao, obs, roteiro, link, tom, prints[]}` |
+| `projetos/<id>/textos/<idioma>` | o mesmo formato do `textos.json`: `blocos[{id, tom, fala, tela[]}]`, `trocas`, `ritmo`, `estado` (`rascunho` ou `aprovado`), `aprovacao`, `historico`; vindo do roteirizador, também `ganchos[]` e `roteirizador{}` |
 | `projetos/<id>/mensagens/<auto>` | `de` (`producao` ou `joao`), `texto`, `data`; pergunta com botões leva `opcoes[]` e recebe `resposta` |
 | `projetos/<id>/entregas/<idioma>` | `idioma`, `duracao`, `voz`, `data`, `legenda_post`, `legenda_extras`, `video_url`, `video_id`, `video_nota` |
+
+Campos do pedido que alimentam o [roteirizador](roteirizador.md):
+
+- `roteiro`: `roteirizar` (a produção escreve o roteiro a partir da fonte, com gancho e as
+  11 leis) ou `pronto` (o texto em `briefing` é o roteiro do João: só dividir em fala e
+  tela, corrigir fato errado e avisar; não reescrever). Vazio em Criativos.
+- `link`: endereço da fonte. `briefing`: texto, tema ou anotações. `tom`: `provocador`,
+  `didatico` ou `sobrio`.
+- `prints[]`: `{id, nome}` de cada imagem enviada. Para ler, use a ferramenta `Artifact`
+  com `action: read`, o `url` do painel e `path` igual ao `id`: o arquivo é salvo
+  localmente e pode ser aberto como imagem.
 
 `estado`: `pedido` → `roteiro` → `aguardando-aprovacao` → `textos-aprovados` → `narrado`
 → `renderizado` → `entregue`. `vez`: `joao`, `producao` ou vazio. O `id` segue a mesma
@@ -57,7 +68,7 @@ Quando a chamada traz "Projeto do painel: `<id>`":
 
 | Estado | O que fazer | Como deixar |
 |---|---|---|
-| `pedido` | abrir a pasta do projeto (`nucleo/projeto.py novo --data ...`), ler a fonte, conferir os fatos, escrever os textos de cada idioma | textos no banco como `rascunho`; uma mensagem com a conferência dos fatos (✅ / ⚠ / ❌ e o motivo); `estado: aguardando-aprovacao`, `vez: joao` |
+| `pedido` | abrir a pasta do projeto (`nucleo/projeto.py novo --data ...`), ler a fonte (link, prints, texto), conferir os fatos e escrever os textos de cada idioma; com `pedido.roteiro: roteirizar`, seguir [roteirizador.md](roteirizador.md) inteiro e rodar `nucleo/textos.py checar` | textos no banco como `rascunho`, com `ganchos` e `roteirizador` quando roteirizado; uma mensagem com a conferência dos fatos (✅ / ⚠ / ❌ e o motivo); `estado: aguardando-aprovacao`, `vez: joao` |
 | `textos-aprovados` | copiar os textos aprovados do banco para o `textos.json` do projeto, exportar, narrar, montar as cenas, renderizar, conferir os quadros, subir o vídeo, escrever a entrega | `estado` avançando (`narrado`, `renderizado`); no fim `entregue`, `vez` vazio |
 | qualquer um, com recado ou resposta nova do João | ler, responder com uma mensagem e fazer o que foi pedido | conforme o caso |
 
@@ -84,6 +95,14 @@ Copie para a pasta do projeto o que precisa durar (`textos.json`, `roteiro.txt`,
 `cenas.js`, `legenda-post.txt`), registre a entrega no `projeto.json`, rode
 `python3 nucleo/projeto.py registro`, e envie por branch e pull request.
 
+### O que o João vê do roteirizador
+
+Na tela de aprovação: quatro medidas que se atualizam enquanto ele edita (tamanho do
+gancho, texto de tela do gancho, bloco mais longo, fecho), os três ganchos com o botão
+"Usar este" (troca a fala e a primeira linha de tela do bloco 1) e a ficha "Por que este
+roteiro prende" (`roteirizador.ideia`, `promessa`, `laco`, `virada`, `leis[]`, `sobras[]`).
+Trocar de gancho conta como edição: a aprovação sai como `editado`.
+
 ## Atualizar a página
 
 Edite `painel/index.html` e publique com a ferramenta `Artifact` passando o `url` do
@@ -100,3 +119,5 @@ mesmas. Os dados do banco e os vídeos guardados sobrevivem às republicações.
 - Uma sessão aberta pelo painel roda no ambiente de nuvem "VIDEOS MOTION", que tem a
   chave do ElevenLabs e os sites liberados.
 - Vídeo guardado no painel: até 15 MB por arquivo.
+- Prints do pedido: PNG, JPG, WebP ou GIF, até 20 MB cada, no máximo 12 por pedido. Link
+  de rede social costuma não abrir para a produção: nesse caso ela pede o print.

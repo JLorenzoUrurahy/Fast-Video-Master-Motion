@@ -12,6 +12,8 @@ aprovar na integra ou editar qualquer trecho; so depois de aprovado o texto e ex
   python3 textos.py editar   textos.json 3 tela+ "linha a mais"     # tela-2 remove a 2a linha
   python3 textos.py aprovar  textos.json                  # registra "integra" ou "editado"
   python3 textos.py exportar textos.json --out PASTA      # roteiro.txt, trocas.json, textos.js
+  python3 textos.py checar   textos.json [--alvo 60]      # as 11 leis do roteirizador (docs/roteirizador.md)
+  python3 textos.py gancho   textos.json 2                # poe o gancho alternativo 2 no bloco 1
 
 `trocas` resolve a diferenca entre o que se escreve e o que o TTS precisa ouvir:
   {"escrito": "HATI", "falado": "Hati"}  ->  o roteiro.txt leva "Hati", a legenda mostra "HATI".
@@ -75,6 +77,13 @@ def folha(d):
             L += [f"- Tela {k}: {t}" for k, t in enumerate(tela, 1)]
         else:
             L.append('- Tela: —')
+        L.append('')
+    if d.get('ganchos'):
+        em_uso = (d['blocos'][0].get('fala') or '').strip()
+        L.append('**Ganchos (aberturas para escolher)**')
+        for k, g in enumerate(d['ganchos'], 1):
+            L.append(f"- {k} · {g.get('tipo', '')}{' · em uso' if g.get('fala', '').strip() == em_uso else ''}: {g.get('fala', '')}"
+                     + (f" | Tela: {g['tela']}" if g.get('tela') else '') + (f" ({g['porque']})" if g.get('porque') else ''))
         L.append('')
     if d.get('trocas'):
         L.append('Pronúncia (escrito → falado): ' + '; '.join(f"{t['escrito']} → {t['falado']}" for t in d['trocas']))
@@ -145,6 +154,97 @@ def cmd_exportar(a):
     print(f'{len(linhas)} blocos de fala -> {a.out}/roteiro.txt, trocas.json e textos.js')
 
 
+# ---------- roteirizador: as 11 leis (docs/roteirizador.md) ----------
+LEIS = ['Gancho em 3 segundos', 'Gancho duplo', 'Uma ideia por vídeo', 'Promessa logo depois do gancho', 'Laço aberto',
+        'Concreto ganha de abstrato', 'Frase de fala', 'Re-gancho a cada 8 a 10 segundos', 'Contraste',
+        'Entrega o que prometeu', 'Fecho que pede resposta']
+SAUDACAO = re.compile(r"^\W*(oi|olá|ola|fala|e aí|eai|bom dia|boa tarde|boa noite|hoje eu|hoje vou|hoje vamos|neste vídeo|nesse vídeo|"
+                      r"meu nome|você sabia|voce sabia|hi|hello|hey|in this video|today i|did you know)\b", re.I)
+PEDIDO = re.compile(r"\b(coment\w*|salv\w+|compartilh\w+|mand[ae]\w*|envi[ae]\w*|marc[ao]\w*|segu[ei]\w*|me cont[ae]\w*|me diz\w*|responde\w*|"
+                    r"fale|agende|acesse|chame|peça|comment|save|share|send|follow|tell me|book|contact)\b", re.I)
+VIRADA = re.compile(r"\b(mas|só que|porém|acontece que|até que|o problema|o detalhe|na verdade|but|except|until|turns out|actually)\b", re.I)
+NUMERO = re.compile(r"\d|\b(um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|vinte|trinta|quarenta|cinquenta|cem|"
+                    r"mil|milh\w+|bilh\w+|metade|dobro|one|two|three|four|five|ten|hundred|thousand|million|billion)\b", re.I)
+
+
+def frases(t):
+    return [x.strip() for x in re.findall(r"[^.!?…]+[.!?…]*", t or '') if palavras(x)]
+
+
+def norm(t):
+    return ' '.join(re.findall(r"[\wÀ-ÿ]+", (t or '').lower()))
+
+
+def checagem(d, alvo=None):
+    """Lista de {n, lei, ok, nota}. ok: True (cumpre), False (aviso) ou None (conferir a mao)."""
+    ritmo = d.get('ritmo') or RITMO.get(d.get('idioma', 'pt'), 2.4)
+    B = [b for b in d['blocos'] if b.get('fala')]
+    R, rot = [], d.get('roteirizador') or {}
+    como = {x.get('n'): x.get('como', '') for x in rot.get('leis', [])}
+    def r(n, ok, nota): R.append({'n': n, 'lei': LEIS[n - 1], 'ok': ok, 'nota': nota})
+    if not B:
+        return [{'n': 0, 'lei': 'Roteiro', 'ok': False, 'nota': 'nenhum bloco tem fala'}]
+    seg = lambda t: palavras(t) / ritmo
+    g = B[0]; f1 = frases(g['fala'])[0]; n1 = palavras(f1)
+    if SAUDACAO.search(f1): r(1, False, f'abre com saudação ou fórmula gasta: "{f1}"')
+    else: r(1, n1 <= 10, f'primeira frase com {n1} palavras (~{seg(f1):.0f} s)' + ('' if n1 <= 10 else '; o limite é 10'))
+    tela = (g.get('tela') or [''])[0]
+    if not tela: r(2, False, 'o bloco do gancho não tem texto de tela')
+    elif norm(tela) == norm(f1) or norm(tela) == norm(g['fala']): r(2, False, 'o texto de tela repete a fala; ele deve somar, não repetir')
+    else: r(2, palavras(tela) <= 6, f'tela do gancho: "{tela}" ({palavras(tela)} palavras' + (')' if palavras(tela) <= 6 else '; o limite é 6)'))
+    r(3, None, rot.get('ideia') or como.get(3) or 'escreva a ideia do vídeo em uma frase e confira se todo bloco serve a ela')
+    ate2 = sum(seg(b['fala']) for b in B[:2])
+    r(4, None if ate2 <= 8 else False, f'os dois primeiros blocos somam ~{ate2:.0f} s' + ('' if ate2 <= 8 else '; a promessa deve caber em 8 s')
+      + (f'. Promessa: {rot["promessa"]}' if rot.get('promessa') else '. Confira se a promessa está dita'))
+    q = any('?' in b['fala'] for b in B[:3])
+    r(5, True if (q or rot.get('laco')) else False, (rot.get('laco') or 'há pergunta aberta nos três primeiros blocos') if (q or rot.get('laco'))
+      else 'nenhuma pergunta aberta nos três primeiros blocos')
+    conc = any(NUMERO.search(b['fala']) or re.search(r"(?<=[a-zà-ÿ,] )[A-ZÀ-Ý][\wÀ-ÿ]+", b['fala']) for b in B[:3])
+    r(6, conc, 'há número ou nome próprio logo no começo' if conc else 'os três primeiros blocos não trazem número, nome nem lugar')
+    longas = [(i + 1, palavras(f)) for i, b in enumerate(B) for f in frases(b['fala']) if palavras(f) > 20]
+    r(7, not longas, 'nenhuma frase passa de 20 palavras' if not longas else 'frases longas: ' + ', '.join(f'bloco {i} ({n} palavras)' for i, n in longas))
+    lentos = [(i + 1, seg(b['fala'])) for i, b in enumerate(B) if seg(b['fala']) > 12]
+    r(8, not lentos, f'{len(B)} blocos, o maior com ~{max(seg(b["fala"]) for b in B):.0f} s' if not lentos
+      else 'blocos com mais de 12 s sem troca de cena: ' + ', '.join(f'{i} (~{s:.0f} s)' for i, s in lentos))
+    v = sum(len(VIRADA.findall(b['fala'])) for b in B)
+    r(9, v > 0, (rot.get('virada') or f'{v} virada(s) no texto ("mas", "só que"…)') if v else 'nenhum "mas": falta o contraste que muda a leitura')
+    r(10, None, como.get(10) or 'confira se a resposta do gancho aparece no roteiro e se ela é verdadeira')
+    u = B[-1]['fala']; fecha = '?' in u or bool(PEDIDO.search(u))
+    r(11, fecha, 'o último bloco termina com pergunta ou pedido' if fecha else 'o último bloco não pergunta nem pede nada a quem assiste')
+    if alvo:
+        tot = sum(seg(b['fala']) for b in B)
+        R.append({'n': 0, 'lei': 'Duração', 'ok': abs(tot - alvo) <= max(5, alvo * .15), 'nota': f'~{tot:.0f} s de fala para um alvo de {alvo:.0f} s'})
+    return R
+
+
+def cmd_checar(a):
+    d = le(a.arquivo); R = checagem(d, a.alvo)
+    if a.json:
+        print(json.dumps(R, ensure_ascii=False, indent=1)); return
+    marca = {True: '✓', False: '⚠', None: '·'}
+    print(f"# As 11 leis — {d.get('titulo', '')} ({d.get('idioma', 'pt')})\n")
+    for x in R:
+        print(f"{marca[x['ok']]} {str(x['n']) + ' · ' if x['n'] else ''}{x['lei']} — {x['nota']}")
+    av = sum(1 for x in R if x['ok'] is False); mao = sum(1 for x in R if x['ok'] is None)
+    print(f"\n{av} aviso(s), {mao} para conferir à mão. Aviso não trava: corrija ou explique ao João.")
+    if not d.get('ganchos'):
+        print('Faltam os ganchos alternativos (campo "ganchos"): o roteirizador entrega três.')
+
+
+def cmd_gancho(a):
+    d = le(a.arquivo); G = d.get('ganchos') or []
+    if not 1 <= a.n <= len(G): sys.exit(f'há {len(G)} gancho(s) no arquivo')
+    g = G[a.n - 1]; b = d['blocos'][0]; b.setdefault('tela', [])
+    antes = b.get('fala', ''); b['fala'] = g['fala']
+    if g.get('tela'):
+        if b['tela']: b['tela'][0] = g['tela']
+        else: b['tela'].append(g['tela'])
+    d.setdefault('historico', []).append({'data': hoje(), 'bloco': b.get('id', 1), 'campo': 'gancho', 'de': antes, 'para': g['fala']})
+    d['estado'] = 'rascunho'; d['aprovacao'] = None
+    grava(a.arquivo, d)
+    print(f'gancho {a.n} ({g.get("tipo", "")}) no bloco 1. Estado voltou para rascunho.')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest='cmd', required=True)
@@ -153,6 +253,8 @@ def main():
     q = s.add_parser('editar'); q.add_argument('arquivo'); q.add_argument('bloco'); q.add_argument('campo'); q.add_argument('texto', nargs='?', default=''); q.set_defaults(f=cmd_editar)
     q = s.add_parser('aprovar'); q.add_argument('arquivo'); q.set_defaults(f=cmd_aprovar)
     q = s.add_parser('exportar'); q.add_argument('arquivo'); q.add_argument('--out', required=True); q.add_argument('--rascunho', action='store_true'); q.set_defaults(f=cmd_exportar)
+    q = s.add_parser('checar'); q.add_argument('arquivo'); q.add_argument('--alvo', type=float); q.add_argument('--json', action='store_true'); q.set_defaults(f=cmd_checar)
+    q = s.add_parser('gancho'); q.add_argument('arquivo'); q.add_argument('n', type=int); q.set_defaults(f=cmd_gancho)
     a = p.parse_args(); a.f(a)
 
 
