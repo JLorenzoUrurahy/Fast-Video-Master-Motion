@@ -12,7 +12,7 @@ aprovar na integra ou editar qualquer trecho; so depois de aprovado o texto e ex
   python3 textos.py editar   textos.json 3 tela+ "linha a mais"     # tela-2 remove a 2a linha
   python3 textos.py aprovar  textos.json                  # registra "integra" ou "editado"
   python3 textos.py exportar textos.json --out PASTA      # roteiro.txt, trocas.json, textos.js
-  python3 textos.py checar   textos.json [--alvo 60]      # as 11 leis do roteirizador (docs/roteirizador.md)
+  python3 textos.py checar   textos.json [--alvo 60]      # a lei escolhida e a mecanica de retencao (docs/roteirizador.md)
   python3 textos.py gancho   textos.json 2                # poe o gancho alternativo 2 no bloco 1
 
 `trocas` resolve a diferenca entre o que se escreve e o que o TTS precisa ouvir:
@@ -78,6 +78,10 @@ def folha(d):
         else:
             L.append('- Tela: —')
         L.append('')
+    L1 = lei_do(d)
+    if L1:
+        rz = (d['roteirizador'].get('lei') or {}).get('porque')
+        L.insert(2, f"Lei: **{L1['n']} · {L1['nome']}** ({L1['grupo']})" + (f" — {rz}" if rz else ''))
     if d.get('ganchos'):
         em_uso = (d['blocos'][0].get('fala') or '').strip()
         L.append('**Ganchos (aberturas para escolher)**')
@@ -154,10 +158,23 @@ def cmd_exportar(a):
     print(f'{len(linhas)} blocos de fala -> {a.out}/roteiro.txt, trocas.json e textos.js')
 
 
-# ---------- roteirizador: as 11 leis (docs/roteirizador.md) ----------
-LEIS = ['Gancho em 3 segundos', 'Gancho duplo', 'Uma ideia por vídeo', 'Promessa logo depois do gancho', 'Laço aberto',
-        'Concreto ganha de abstrato', 'Frase de fala', 'Re-gancho a cada 8 a 10 segundos', 'Contraste',
-        'Entrega o que prometeu', 'Fecho que pede resposta']
+# ---------- roteirizador (docs/roteirizador.md) ----------
+# As 11 leis sao do Joao e ficam em nucleo/leis.json: escolhe-se UMA por video, antes de escrever.
+# A mecanica abaixo vale para qualquer lei; DISPENSA diz o que cada lei deixa de exigir.
+MEC = ['Gancho em 3 segundos', 'Gancho duplo', 'Uma ideia por vídeo', 'Promessa logo depois do gancho', 'Laço aberto',
+       'Concreto ganha de abstrato', 'Frase de fala', 'Re-gancho a cada 8 a 10 segundos', 'Contraste',
+       'Entrega o que prometeu', 'Fecho que pede resposta']
+DISPENSA = {2: {2, 4, 5, 9}, 4: {9}, 6: {9}, 7: {9}, 9: {5, 9}, 10: {5}, 11: {5, 9}}
+
+
+def leis():
+    return le(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leis.json'))
+
+
+def lei_do(d):
+    """A lei escolhida no roteiro (roteirizador.lei.n), como registro de leis.json, ou None."""
+    n = ((d.get('roteirizador') or {}).get('lei') or {}).get('n')
+    return next((x for x in leis()['leis'] if x['n'] == n), None)
 SAUDACAO = re.compile(r"^\W*(oi|olá|ola|fala|e aí|eai|bom dia|boa tarde|boa noite|hoje eu|hoje vou|hoje vamos|neste vídeo|nesse vídeo|"
                       r"meu nome|você sabia|voce sabia|hi|hello|hey|in this video|today i|did you know)\b", re.I)
 PEDIDO = re.compile(r"\b(coment\w*|salv\w+|compartilh\w+|mand[ae]\w*|envi[ae]\w*|marc[ao]\w*|segu[ei]\w*|me cont[ae]\w*|me diz\w*|responde\w*|"
@@ -180,8 +197,10 @@ def checagem(d, alvo=None):
     ritmo = d.get('ritmo') or RITMO.get(d.get('idioma', 'pt'), 2.4)
     B = [b for b in d['blocos'] if b.get('fala')]
     R, rot = [], d.get('roteirizador') or {}
-    como = {x.get('n'): x.get('como', '') for x in rot.get('leis', [])}
-    def r(n, ok, nota): R.append({'n': n, 'lei': LEIS[n - 1], 'ok': ok, 'nota': nota})
+    lei = lei_do(d); fora = DISPENSA.get(lei['n'], set()) if lei else set()
+    def r(n, ok, nota):
+        if n in fora: ok, nota = None, f'não se exige na Lei {lei["n"]}'
+        R.append({'n': n, 'lei': MEC[n - 1], 'ok': ok, 'nota': nota})
     if not B:
         return [{'n': 0, 'lei': 'Roteiro', 'ok': False, 'nota': 'nenhum bloco tem fala'}]
     seg = lambda t: palavras(t) / ritmo
@@ -192,7 +211,7 @@ def checagem(d, alvo=None):
     if not tela: r(2, False, 'o bloco do gancho não tem texto de tela')
     elif norm(tela) == norm(f1) or norm(tela) == norm(g['fala']): r(2, False, 'o texto de tela repete a fala; ele deve somar, não repetir')
     else: r(2, palavras(tela) <= 6, f'tela do gancho: "{tela}" ({palavras(tela)} palavras' + (')' if palavras(tela) <= 6 else '; o limite é 6)'))
-    r(3, None, rot.get('ideia') or como.get(3) or 'escreva a ideia do vídeo em uma frase e confira se todo bloco serve a ela')
+    r(3, None, rot.get('ideia') or 'escreva a ideia do vídeo em uma frase e confira se todo bloco serve a ela')
     ate2 = sum(seg(b['fala']) for b in B[:2])
     r(4, None if ate2 <= 8 else False, f'os dois primeiros blocos somam ~{ate2:.0f} s' + ('' if ate2 <= 8 else '; a promessa deve caber em 8 s')
       + (f'. Promessa: {rot["promessa"]}' if rot.get('promessa') else '. Confira se a promessa está dita'))
@@ -208,9 +227,20 @@ def checagem(d, alvo=None):
       else 'blocos com mais de 12 s sem troca de cena: ' + ', '.join(f'{i} (~{s:.0f} s)' for i, s in lentos))
     v = sum(len(VIRADA.findall(b['fala'])) for b in B)
     r(9, v > 0, (rot.get('virada') or f'{v} virada(s) no texto ("mas", "só que"…)') if v else 'nenhum "mas": falta o contraste que muda a leitura')
-    r(10, None, como.get(10) or 'confira se a resposta do gancho aparece no roteiro e se ela é verdadeira')
+    r(10, None, 'confira se a resposta do gancho aparece no roteiro e se ela é verdadeira')
     u = B[-1]['fala']; fecha = '?' in u or bool(PEDIDO.search(u))
     r(11, fecha, 'o último bloco termina com pergunta ou pedido' if fecha else 'o último bloco não pergunta nem pede nada a quem assiste')
+    # o que a lei escolhida pede e da para contar
+    if lei:
+        nf = sum(len(frases(b['fala'])) for b in B); nq = sum(b['fala'].count('?') for b in B); n = lei['n']
+        pede = {2: (nf <= 4, f'{nf} frases; a lei pede três, densas e citáveis'),
+                4: (nq >= 3, f'{nq} pergunta(s); a lei pede três perguntas e um veredito'),
+                7: (len(B) >= 5, f'{len(B)} blocos; a lei pede abertura, três níveis e fecho'),
+                9: (len(B) >= 6, f'{len(B)} blocos; a lei pede cinco frases-espelho, uma por bloco, mais o fecho')}.get(n)
+        R.insert(0, {'n': 0, 'lei': f'Lei {n} · {lei["nome"]} ({lei["grupo"]})', 'ok': pede[0] if pede else None,
+                     'nota': pede[1] if pede else (rot.get('lei') or {}).get('porque') or 'confira se o roteiro tem a forma da lei'})
+    else:
+        R.insert(0, {'n': 0, 'lei': 'Lei', 'ok': False, 'nota': 'nenhuma lei escolhida (roteirizador.lei): a técnica vem antes do texto'})
     if alvo:
         tot = sum(seg(b['fala']) for b in B)
         R.append({'n': 0, 'lei': 'Duração', 'ok': abs(tot - alvo) <= max(5, alvo * .15), 'nota': f'~{tot:.0f} s de fala para um alvo de {alvo:.0f} s'})
@@ -222,7 +252,7 @@ def cmd_checar(a):
     if a.json:
         print(json.dumps(R, ensure_ascii=False, indent=1)); return
     marca = {True: '✓', False: '⚠', None: '·'}
-    print(f"# As 11 leis — {d.get('titulo', '')} ({d.get('idioma', 'pt')})\n")
+    print(f"# Checagem do roteiro — {d.get('titulo', '')} ({d.get('idioma', 'pt')})\n")
     for x in R:
         print(f"{marca[x['ok']]} {str(x['n']) + ' · ' if x['n'] else ''}{x['lei']} — {x['nota']}")
     av = sum(1 for x in R if x['ok'] is False); mao = sum(1 for x in R if x['ok'] is None)

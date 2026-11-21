@@ -37,16 +37,18 @@ Banco da página (ferramenta `ArtifactData`, sempre com o endereço do painel em
 | Caminho | Conteúdo |
 |---|---|
 | `config/producao` | `painel_url`, `environment_id`, `repo_url`, `source_revision`, `permission_mode`: com o que o painel abre a sessão |
-| `projetos/<id>` | `id`, `titulo`, `tipo`, `modo`, `assunto`, `idiomas`, `estado`, `vez`, `criado`, `atualizado`, `etapa_msg`, `sessao_id`, `origem`, `pedido{briefing, site, duracao, obs, roteiro, link, tom, prints[]}` |
+| `projetos/<id>` | `id`, `titulo`, `tipo`, `modo`, `assunto`, `idiomas`, `estado`, `vez`, `criado`, `atualizado`, `etapa_msg`, `sessao_id`, `perfil`, `origem`, `pedido{briefing, site, duracao, obs, roteiro, link, tom, prints[], perfil, lei}` |
 | `projetos/<id>/textos/<idioma>` | o mesmo formato do `textos.json`: `blocos[{id, tom, fala, tela[]}]`, `trocas`, `ritmo`, `estado` (`rascunho` ou `aprovado`), `aprovacao`, `historico`; vindo do roteirizador, também `ganchos[]` e `roteirizador{}` |
 | `projetos/<id>/mensagens/<auto>` | `de` (`producao` ou `joao`), `texto`, `data`; pergunta com botões leva `opcoes[]` e recebe `resposta` |
 | `projetos/<id>/entregas/<idioma>` | `idioma`, `duracao`, `voz`, `data`, `legenda_post`, `legenda_extras`, `video_url`, `video_id`, `video_nota` |
 
 Campos do pedido que alimentam o [roteirizador](roteirizador.md):
 
-- `roteiro`: `roteirizar` (a produção escreve o roteiro a partir da fonte, com gancho e as
-  11 leis) ou `pronto` (o texto em `briefing` é o roteiro do João: só dividir em fala e
+- `roteiro`: `roteirizar` (a produção escolhe a lei e escreve o roteiro a partir da fonte) ou `pronto` (o texto em `briefing` é o roteiro do João: só dividir em fala e
   tela, corrigir fato errado e avisar; não reescrever). Vazio em Criativos.
+- `perfil`: `joao` (Instagram) ou `hati` (LinkedIn); muda o critério de escolha da lei.
+  `lei`: número de 1 a 11 quando o João já escolheu, ou vazio para a produção escolher,
+  respeitando a alternância (`python3 nucleo/projeto.py leis`).
 - `link`: endereço da fonte. `briefing`: texto, tema ou anotações. `tom`: `provocador`,
   `didatico` ou `sobrio`.
 - `prints[]`: `{id, nome}` de cada imagem enviada. Para ler, use a ferramenta `Artifact`
@@ -97,11 +99,21 @@ Copie para a pasta do projeto o que precisa durar (`textos.json`, `roteiro.txt`,
 
 ### O que o João vê do roteirizador
 
-Na tela de aprovação: quatro medidas que se atualizam enquanto ele edita (tamanho do
-gancho, texto de tela do gancho, bloco mais longo, fecho), os três ganchos com o botão
-"Usar este" (troca a fala e a primeira linha de tela do bloco 1) e a ficha "Por que este
-roteiro prende" (`roteirizador.ideia`, `promessa`, `laco`, `virada`, `leis[]`, `sobras[]`).
-Trocar de gancho conta como edição: a aprovação sai como `editado`.
+Na tela de aprovação:
+
+- **A lei do roteiro** (`roteirizador.lei{n, porque}`) e as alternativas
+  (`roteirizador.alternativas[{n, porque}]`), cada uma com o botão "Refazer nesta lei".
+  O botão manda o recado "Refazer o roteiro na Lei N" e chama a produção: reescreva os
+  textos na lei pedida, atualize `lei` e `alternativas`, e devolva para aprovação.
+- Quatro medidas que se atualizam enquanto ele edita: tamanho do gancho, texto de tela do
+  gancho, bloco mais longo e fecho.
+- Os três ganchos com o botão "Usar este" (troca a fala e a primeira linha de tela do
+  bloco 1). Trocar de gancho conta como edição: a aprovação sai como `editado`.
+- A ficha "Por que este roteiro prende" (`roteirizador.ideia`, `promessa`, `laco`,
+  `virada`, `sobras[]`).
+
+Ao gravar os textos roteirizados, registre a lei também no projeto
+(`python3 nucleo/projeto.py lei <id> N --perfil ...`), para a alternância do próximo.
 
 ## Atualizar a página
 

@@ -40,6 +40,16 @@ crédito do Higgsfield e o saldo não cobre, dizer isso na própria pergunta.
   objetivo, e a assinatura é a marca do cliente.
 - Gancho forte nos 3 primeiros segundos, tom direto.
 
+## As 11 leis
+
+- **A técnica vem antes do texto.** Todo roteiro que a produção escreve nasce de uma das
+  11 leis do João, escolhida pelo tema e pelo perfil ([roteirizador](roteirizador.md)).
+- **Alternância:** nunca duas leis do mesmo grupo em sequência no mesmo perfil. Ritmo:
+  técnica (1, 7, 10) → vínculo (9, 11) → tensão (3, 5) → conversão (4, 6, 8). A Lei 2 é
+  reforço, em cima do que melhor performou. Repetir lei só por decisão do João.
+- **João (Instagram):** polêmica produtiva; leis 3, 5 e 10, com peso extra para a 3.
+  **HATI (LinkedIn):** confiança sem soar promocional; leis 1, 4, 6 e 8; a 11 é rara.
+
 ## Textos
 
 - **Nada é narrado sem aprovação.** O João aprova na íntegra ou edita o que será falado e

@@ -28,8 +28,9 @@ Entregar a conferência dos fatos com ✅ / ⚠ / ❌ e o motivo de cada um. Ano
 
 Escrever no `textos.json` do projeto, bloco a bloco, a **fala** e os **textos de tela**.
 Quando o João manda a fonte e não o roteiro (link, prints, tema, texto solto), quem
-escreve é o [roteirizador](roteirizador.md): ficha da fonte, uma ideia, as 11 leis, três
-ganchos e a checagem (`python3 nucleo/textos.py checar`).
+escreve é o [roteirizador](roteirizador.md): ficha da fonte, a escolha de uma das 11 leis
+do João (a técnica vem antes do texto), três ganchos e a checagem
+(`python3 nucleo/textos.py checar`).
 Em Criativos, antes disso, a ficha e o ângulo ([criativo-roteiro](tipos/criativo-roteiro.md)).
 
 ## 4. Aprovação

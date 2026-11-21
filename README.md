@@ -23,7 +23,7 @@ Todo trabalho novo começa com a mesma pergunta: **PALITO? MOTION? MAPA? CRIATIV
 ```mermaid
 flowchart LR
   A[Pedido<br>tipo, idioma, assunto] --> B[Fonte e fatos<br>busca, site, prints]
-  B --> C[Textos<br>roteirizador: gancho e 11 leis]
+  B --> C[Textos<br>roteirizador: uma das 11 leis]
   C --> D{Aprovação<br>na íntegra ou editado}
   D -- editar --> C
   D -- aprovado --> E[Narração<br>ElevenLabs v4]
@@ -38,12 +38,18 @@ Detalhes de cada etapa: [docs/esteira.md](docs/esteira.md).
 ## O roteirizador
 
 Você não precisa chegar com o roteiro pronto. Mande um **link**, **prints** ou um **texto
-solto** e o roteirizador devolve o roteiro no formato da esteira: uma ideia por vídeo,
-três ganchos para escolher, as 11 leis de retenção aplicadas e uma checagem que mede o que
-dá para medir (tamanho do gancho, frases e blocos longos, fecho). Os fatos continuam
+solto** e o roteirizador devolve o roteiro no formato da esteira.
+
+A técnica vem antes do texto: cada fonte é casada com **uma das 11 leis do João** (analogia,
+quebra de mito, diagnóstico, clareza cirúrgica…), escolhida pelo tema, pelo perfil (João no
+Instagram, HATI no LinkedIn) e pela alternância de grupos, para não repetir o mesmo ângulo
+em sequência. Depois vêm três ganchos para escolher e uma checagem que mede o que dá para
+medir (forma da lei, tamanho do gancho, frases e blocos longos, fecho). Os fatos continuam
 sendo conferidos antes. Método: [docs/roteirizador.md](docs/roteirizador.md).
 
 ```bash
+python3 nucleo/projeto.py leis                                     # o que o ritmo pede agora
+python3 nucleo/projeto.py lei <id> 3 --perfil joao                 # grava a lei do vídeo
 python3 nucleo/textos.py checar projetos/<id>/pt/textos.json --alvo 60
 python3 nucleo/textos.py gancho projetos/<id>/pt/textos.json 2     # troca a abertura
 ```

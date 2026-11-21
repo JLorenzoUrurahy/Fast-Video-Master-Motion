@@ -58,6 +58,9 @@ a { color: var(--info) }
 .ganchos { display: flex; flex-direction: column; gap: 8px }
 .gancho { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: start; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg) }
 .gancho.uso { border-color: var(--ok) } .gancho .f { font-weight: 600; overflow-wrap: anywhere } .gancho .x { font-size: 13.5px; color: var(--muted) }
+.lei { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px }
+.lei .f { font-family: var(--display); font-weight: 600; font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap } .lei .x { font-size: 13.5px; color: var(--muted) }
+.lei .alt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 8px }
 .prints { display: flex; gap: 10px; flex-wrap: wrap }
 .print { width: 84px; display: flex; flex-direction: column; gap: 4px; align-items: stretch }
 .print img { width: 84px; height: 112px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--sunk) }
@@ -97,7 +100,7 @@ textarea { resize: vertical; min-height: 64px; line-height: 1.45 }
 .msg .q { font-size: 12px; color: var(--muted) }
 .cmd { font-family: var(--mono); font-size: 12.5px; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 9px 11px; overflow-wrap: anywhere; user-select: all }
 .vazio { text-align: center; padding: 34px 16px; color: var(--muted) }
-@media (max-width: 560px) { .gancho { grid-template-columns: minmax(0, 1fr) } .ficha { grid-template-columns: 38px minmax(0, 1fr) } .ficha .e { grid-column: 2; grid-row: auto; align-items: flex-start; flex-direction: row; flex-wrap: wrap } .trilha { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px } .cab h1 { font-size: 22px } }
+@media (max-width: 560px) { .gancho, .lei .alt { grid-template-columns: minmax(0, 1fr) } .ficha { grid-template-columns: 38px minmax(0, 1fr) } .ficha .e { grid-column: 2; grid-row: auto; align-items: flex-start; flex-direction: row; flex-wrap: wrap } .trilha { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px } .cab h1 { font-size: 22px } }
 @media (prefers-reduced-motion: no-preference) { .ficha, .btn, .chip { transition: border-color .12s } }
 </style>
 
@@ -117,14 +120,19 @@ const TIPOS = {
 };
 const MODOS = [['', 'A produção sugere'], ['cenas geradas', 'Cenas geradas (usa crédito)'], ['prints', 'Prints e tutorial'], ['checagem', 'Checagem de fatos'], ['arte pronta', 'Arte pronta (você manda as imagens)']];
 const TONS = [['provocador', 'Provocador, de Instagram'], ['didatico', 'Didático, explica com calma'], ['sobrio', 'Sóbrio, sem brincadeira']];
-const LEIS = ['Gancho em 3 segundos', 'Gancho duplo', 'Uma ideia por vídeo', 'Promessa logo depois do gancho', 'Laço aberto', 'Concreto ganha de abstrato', 'Frase de fala', 'Re-gancho a cada 8 a 10 segundos', 'Contraste', 'Entrega o que prometeu', 'Fecho que pede resposta'];
+const LEIS = [   // as 11 leis do Joao: uma por video, escolhida antes do texto (nucleo/leis.json)
+  ['Explicar o complexo de forma genial', 'técnica'], ['Resposta que vira print', 'reforço'], ['Quebrar crença com classe', 'tensão'], ['Diagnóstico em poucas linhas', 'conversão'],
+  ['Chave de mentalidade', 'tensão'], ['Responder como mentor', 'conversão'], ['Três níveis de profundidade', 'técnica'], ['Estratégia disfarçada de leve', 'conversão'],
+  ['“Isso me descreve”', 'vínculo'], ['Clareza cirúrgica', 'técnica'], ['Reativação emocional', 'vínculo']];
+const PERFIS = [['joao', 'João · Instagram'], ['hati', 'HATI · LinkedIn']];
+const nomeLei = n => LEIS[n - 1] ? `Lei ${n} · ${LEIS[n - 1][0]}` : '';
 const TRILHA = ['Pedido', 'Fonte e fatos', 'Textos', 'Aprovação', 'Narração', 'Cenas e render', 'Entrega'];
 const ESTADOS = {   // [rotulo, etapas concluidas]
   pedido: ['Na fila', 1], roteiro: ['Escrevendo os textos', 2], 'aguardando-aprovacao': ['Aguardando sua aprovação', 3],
   'textos-aprovados': ['Textos aprovados', 4], narrado: ['Narrado', 5], renderizado: ['Renderizado', 6], entregue: ['Entregue', 7],
 };
 const RITMO = { pt: 2.4, en: 2.5, es: 2.5 };
-const FORM0 = () => ({ tipo: '', modo: '', assunto: '', titulo: '', pt: true, en: false, briefing: '', site: '', duracao: '', obs: '', roteiro: 'roteirizar', link: '', tom: 'provocador', prints: [] });
+const FORM0 = () => ({ tipo: '', modo: '', assunto: '', titulo: '', pt: true, en: false, briefing: '', site: '', duracao: '', obs: '', roteiro: 'roteirizar', link: '', tom: 'provocador', prints: [], perfil: 'joao', lei: '' });
 const S = { db: null, mcp: null, baixar: null, assets: null, subindo: false, porque: false, cfg: {}, projetos: null, erro: '', lento: false, sel: null, det: null, aba: null,
   filtro: { assunto: '', tipo: '' }, rasc: {}, sujo: false, aviso: null, ocupado: false,
   form: FORM0() };
@@ -184,14 +192,17 @@ function vNovo() {
     </div>
     ${cri ? `<div class="campo"><label for="f-site">Site da empresa</label><input type="url" id="f-site" data-f="site" value="${esc(f.site)}" placeholder="https://"></div>`
       : `<div class="campo"><span class="rot">Roteiro</span><div class="tipos">
-        <button type="button" class="tipo" data-a="roteiro" data-v="roteirizar" aria-pressed="${rot}"><b>Roteirizar para mim</b><span>Mande link, prints ou texto. A produção escreve o roteiro com gancho e as 11 leis, e você aprova.</span></button>
+        <button type="button" class="tipo" data-a="roteiro" data-v="roteirizar" aria-pressed="${rot}"><b>Roteirizar para mim</b><span>Mande link, prints ou texto. A produção escolhe a lei, escreve o roteiro com três ganchos, e você aprova.</span></button>
         <button type="button" class="tipo" data-a="roteiro" data-v="pronto" aria-pressed="${!rot}"><b>Já tenho o roteiro</b><span>A produção só divide em fala e texto de tela, sem reescrever.</span></button></div></div>`}
     ${rot ? `<div class="campo"><label for="f-link">Link da fonte (opcional)</label><input type="url" id="f-link" data-f="link" value="${esc(f.link)}" placeholder="https://"></div>
       <div class="campo"><span class="rot">Prints da fonte (opcional)</span>${S.assets ? `${f.prints.length ? `<div class="prints">${f.prints.map((x, k) => `<div class="print"><img src="/_blob/${esc(x.id)}" alt="Print ${k + 1}"><button type="button" class="btn min" data-a="tira-print" data-i="${k}">Remover</button></div>`).join('')}</div>` : ''}
         <div class="row"><button type="button" class="btn min" data-a="pega-prints" ${S.subindo ? 'disabled' : ''}>${S.subindo ? 'Enviando…' : 'Escolher imagens'}</button><span class="muted" style="font-size:13.5px">ou cole um print com Ctrl+V</span></div>
         <input type="file" id="f-prints" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>` : '<div class="muted">Esta tela não envia imagens. Mande os prints na conversa da sessão de produção.</div>'}</div>` : ''}
     <div class="campo"><label for="f-briefing">${cri ? 'O que o anúncio deve dizer (opcional)' : rot ? 'Texto, tema ou anotações' : 'O roteiro pronto'}</label><textarea id="f-briefing" data-f="briefing" rows="6">${esc(f.briefing)}</textarea></div>
-    ${rot ? `<div class="campo"><label for="f-tom">Tom</label><select id="f-tom" data-f="tom">${TONS.map(m => `<option value="${m[0]}" ${f.tom === m[0] ? 'selected' : ''}>${m[1]}</option>`).join('')}</select></div>` : ''}
+    ${rot ? `<div class="campos">
+      <div class="campo"><label for="f-perfil">Perfil</label><select id="f-perfil" data-f="perfil">${PERFIS.map(m => `<option value="${m[0]}" ${f.perfil === m[0] ? 'selected' : ''}>${m[1]}</option>`).join('')}</select></div>
+      <div class="campo"><label for="f-lei">Lei</label><select id="f-lei" data-f="lei"><option value="">A produção escolhe e explica</option>${LEIS.map((l, i) => `<option value="${i + 1}" ${String(f.lei) === String(i + 1) ? 'selected' : ''}>${i + 1} · ${esc(l[0])} (${l[1]})</option>`).join('')}</select></div>
+      <div class="campo"><label for="f-tom">Tom</label><select id="f-tom" data-f="tom">${TONS.map(m => `<option value="${m[0]}" ${f.tom === m[0] ? 'selected' : ''}>${m[1]}</option>`).join('')}</select></div></div>` : ''}
     <div class="campos">
       <div class="campo"><span class="rot">Idiomas</span><div class="row"><label style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)"><input type="checkbox" id="f-pt" data-f="pt" ${f.pt ? 'checked' : ''}> Português</label><label style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)"><input type="checkbox" id="f-en" data-f="en" ${f.en ? 'checked' : ''}> Inglês</label></div></div>
       <div class="campo"><label for="f-duracao">Duração desejada (opcional)</label><input type="text" id="f-duracao" data-f="duracao" value="${esc(f.duracao)}" placeholder="sem limite"></div>
@@ -216,7 +227,7 @@ function vProjeto() {
     </div>`;
   const pd = p.pedido || {}, pr = pd.prints || [];
   if (pd.briefing || pd.site || pd.link || pr.length) h += `<div class="painel"><h2>Pedido</h2>${pd.site ? `<div><span class="rot">Site</span><div class="mono">${esc(pd.site)}</div></div>` : ''}
-    ${pd.roteiro ? `<div><span class="rot">Roteiro</span><div>${pd.roteiro === 'roteirizar' ? 'A produção roteiriza com gancho e as 11 leis' + (pd.tom ? '. Tom: ' + esc((TONS.find(m => m[0] === pd.tom) || ['', pd.tom])[1]) : '') : 'Roteiro seu, sem reescrever'}</div></div>` : ''}
+    ${pd.roteiro ? `<div><span class="rot">Roteiro</span><div>${pd.roteiro === 'roteirizar' ? 'A produção roteiriza' + (pd.perfil ? ' para ' + esc((PERFIS.find(m => m[0] === pd.perfil) || ['', pd.perfil])[1]) : '') + '. ' + (pd.lei ? 'Lei pedida: ' + esc(nomeLei(+pd.lei).slice(4)) : 'A produção escolhe a lei') + (pd.tom ? '. Tom: ' + esc((TONS.find(m => m[0] === pd.tom) || ['', pd.tom])[1]) : '') : 'Roteiro seu, sem reescrever'}</div></div>` : ''}
     ${pd.link ? `<div><span class="rot">Link da fonte</span><div class="mono" style="overflow-wrap:anywhere">${esc(pd.link)}</div></div>` : ''}
     ${pr.length ? `<div><span class="rot">Prints</span><div class="prints">${pr.map((x, k) => `<div class="print"><img src="/_blob/${esc(x.id)}" alt="Print ${k + 1}" loading="lazy"></div>`).join('')}</div></div>` : ''}
     ${pd.briefing ? `<div><span class="rot">${pd.roteiro === 'pronto' ? 'Roteiro enviado' : 'Briefing'}</span><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(pd.briefing)}</div></div>` : ''}${pd.obs ? `<div><span class="rot">Observações</span><div>${esc(pd.obs)}</div></div>` : ''}</div>`;
@@ -232,13 +243,14 @@ function vTextos(p, d) {
     ${ids.length > 1 ? `<div class="abas" role="tablist">${ids.map(i => `<button role="tab" data-a="aba" data-v="${i}" aria-selected="${i === lg}">${i.toUpperCase()}${T[i].estado === 'aprovado' ? ' ✓' : ''}</button>`).join('')}</div>` : ''}
     ${t.estado === 'aprovado' ? `<div class="aviso bom">Aprovado ${t.aprovacao && t.aprovacao.modo === 'editado' ? 'com as suas edições' : 'na íntegra'}${t.aprovacao ? ' em ' + dataBR(t.aprovacao.data) : ''}.</div>` : '<div class="muted">Edite o que quiser e aprove. Nada é narrado antes disso.</div>'}`;
   const G = t.ganchos || [], R = t.roteirizador;
+  if (R && R.lei && LEIS[R.lei.n - 1]) h += `<div class="lei"><div><span class="rot">A lei deste roteiro</span><div class="f">${esc(nomeLei(R.lei.n))} <span class="pill">${LEIS[R.lei.n - 1][1]}</span></div>${R.lei.porque ? `<div class="x">${esc(R.lei.porque)}</div>` : ''}</div>
+      ${edita ? (R.alternativas || []).filter(x => LEIS[x.n - 1]).map(x => `<div class="alt"><div class="x"><b>Também serviria:</b> ${esc(nomeLei(x.n))}${x.porque ? '. ' + esc(x.porque) : ''}</div><button class="btn min" data-a="troca-lei" data-v="${+x.n}" ${S.ocupado ? 'disabled' : ''}>Refazer nesta lei</button></div>`).join('') : ''}</div>`;
   if (edita) h += `<div class="chips" id="chk" aria-label="Checagem rápida do roteiro">${vChk(B, rit)}</div>`;
   if (edita && G.length && B.length) h += `<div class="ganchos"><span class="rot">Abertura: escolha o gancho</span>${G.map((g, k) => { const uso = (B[0].fala || '').trim() === (g.fala || '').trim();
       return `<div class="gancho ${uso ? 'uso' : ''}"><div><div class="f">${esc(g.fala)}</div>${g.tela ? `<div class="x">Na tela: ${esc(g.tela)}</div>` : ''}<div class="x">${esc(g.tipo || '')}${g.porque ? ' · ' + esc(g.porque) : ''}</div></div>
         ${uso ? '<span class="pill ok">Em uso</span>' : `<button class="btn min" data-a="usa-gancho" data-i="${k}">Usar este</button>`}</div>`; }).join('')}</div>`;
   if (R) h += `<details class="porque" ${S.porque ? 'open' : ''}><summary>Por que este roteiro prende</summary>
       ${[['A ideia', R.ideia], ['A promessa', R.promessa], ['O laço aberto', R.laco], ['A virada', R.virada]].filter(x => x[1]).map(x => `<p><span class="rot">${x[0]}</span><br>${esc(x[1])}</p>`).join('')}
-      ${(R.leis || []).length ? `<ol>${R.leis.map(x => `<li value="${+x.n || 1}"><b>${esc(LEIS[x.n - 1] || '')}</b>${x.como ? ': ' + esc(x.como) : ''}</li>`).join('')}</ol>` : ''}
       ${(R.sobras || []).length ? `<p><span class="rot">Ficou de fora e rende outro vídeo</span></p><ul>${R.sobras.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</details>`;
   B.forEach((b, i) => {
     const dur = Math.max(1, Math.round(palavras(b.fala) / rit));
@@ -278,7 +290,7 @@ function rasc(id, lg, t) { const k = chave(id, lg); if (!S.rasc[k]) S.rasc[k] = 
 function mudou(id, lg, t) { const r = S.rasc[chave(id, lg)]; return !!r && JSON.stringify(r) !== JSON.stringify(t.blocos || []); }
 const SAUD = /^\W*(oi|olá|ola|fala|e aí|bom dia|boa tarde|boa noite|hoje eu|hoje vou|hoje vamos|neste vídeo|nesse vídeo|meu nome|você sabia|hi|hello|hey|in this video|today i|did you know)(?![\wÀ-ÿ])/i;
 const PEDE = /(^|[^\wÀ-ÿ])(coment\w*|salv\w+|compartilh\w+|mand[ae]\w*|envi[ae]\w*|marc[ao]\w*|segu[ei]\w*|me cont[ae]\w*|me diz\w*|responde\w*|fale|agende|acesse|chame|peça|comment|save|share|send|follow|tell me|book|contact)(?![\wÀ-ÿ])/i;
-function checa(B, rit) {   // as leis que dao para medir enquanto se edita (docs/roteirizador.md)
+function checa(B, rit) {   // a mecanica de retencao que da para medir enquanto se edita (docs/roteirizador.md)
   const F = B.filter(b => (b.fala || '').trim()); if (!F.length) return [];
   const f1 = (F[0].fala.match(/[^.!?…]+[.!?…]*/) || [''])[0], n1 = palavras(f1), tela = ((F[0].tela || [])[0] || '').trim(), nt = palavras(tela);
   const maior = Math.max(...F.map(b => palavras(b.fala) / rit)), u = F[F.length - 1].fala, pede = u.includes('?') || PEDE.test(u), gasto = SAUD.test(f1);
@@ -353,6 +365,7 @@ view.addEventListener('click', ev => {
   else if (!p) return;
   else if (a === 'mais-tela' || a === 'tira-tela') { const lg = abaAtual(), B = rasc(p.id, lg, S.det.textos[lg]), i = +b.dataset.i; B[i].tela = B[i].tela || []; a === 'mais-tela' ? B[i].tela.push('') : B[i].tela.splice(+b.dataset.k, 1); desenha(); }
   else if (a === 'desfaz') { delete S.rasc[chave(p.id, v)]; desenha(); }
+  else if (a === 'troca-lei') ocupado(() => recado(p, `Refazer o roteiro na ${nomeLei(+v)}.`));
   else if (a === 'usa-gancho') { const lg = abaAtual(), t = S.det.textos[lg], B = rasc(p.id, lg, t), g = (t.ganchos || [])[+b.dataset.i];
     if (g && B[0]) { B[0].fala = g.fala || ''; if (g.tela) { B[0].tela = B[0].tela || []; if (B[0].tela.length) B[0].tela[0] = g.tela; else B[0].tela.push(g.tela); } desenha(); } }
   else if (a === 'aprova') ocupado(() => aprova(p, v));
@@ -410,8 +423,8 @@ async function cria() {
   const id = hoje() + '_' + slug(f.assunto + ' ' + f.titulo);
   if ((S.projetos || []).some(p => p.id === id)) { S.aviso = { t: 'erro', h: 'Já existe um projeto de hoje com esse assunto e título. Mude o título.' }; return; }
   const p = { id, titulo: f.titulo.trim(), tipo: f.tipo, modo: f.tipo === 'motion' ? f.modo : '', assunto: f.assunto.trim(), idiomas, estado: 'pedido', vez: 'producao',
-    criado: hoje(), atualizado: agora(), origem: 'painel', etapa_msg: '', sessao_id: '',
-    pedido: { briefing: f.briefing.trim(), site: f.tipo === 'criativo' ? f.site.trim() : '', duracao: f.duracao.trim(), obs: f.obs.trim(), roteiro: rot, link, tom: rot === 'roteirizar' ? f.tom : '', prints } };
+    perfil: rot === 'roteirizar' ? f.perfil : '', criado: hoje(), atualizado: agora(), origem: 'painel', etapa_msg: '', sessao_id: '',
+    pedido: { briefing: f.briefing.trim(), site: f.tipo === 'criativo' ? f.site.trim() : '', duracao: f.duracao.trim(), obs: f.obs.trim(), roteiro: rot, link, tom: rot === 'roteirizar' ? f.tom : '', prints, perfil: rot === 'roteirizar' ? f.perfil : '', lei: rot === 'roteirizar' && f.lei ? +f.lei : '' } };
   await S.db.doc('projetos/' + id).set(p);
   S.form = FORM0();
   S.aviso = null; abre(id);
