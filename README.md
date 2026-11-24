@@ -109,13 +109,14 @@ cada etapa seja repetível e fique registrada.
 Fast-Video-Master-Motion/
 ├── .claude/skills/fastvideo-master/   a skill que conduz o trabalho no Claude Code
 ├── docs/                              regras, esteira, roteirizador, voz, legendas, ambiente e o guia de cada tipo
-├── nucleo/                            ferramentas comuns: projeto, textos, narração, legenda, conferência
+├── nucleo/                            ferramentas comuns: projeto, textos, narração, legenda, banco de imagens, conferência
 ├── painel/                            a página do João no claude.ai
 ├── tipos/
 │   ├── palito/                        montagem dos clipes do Higgsfield
 │   ├── motion/prints/                 renderizador de prints e gráficos
 │   ├── motion/checagem/               renderizador de checagem de fatos
 │   ├── motion/arte/                   renderizador de arte pronta (cartazes e recortes)
+│   ├── motion/explainer/              renderizador de gráficos animados (13 tipos de cena) e demonstração
 │   ├── mapa/                          template do mapa-múndi
 │   └── criativo/                      leitor de site e renderizador de anúncio
 ├── projetos/                          um projeto por vídeo, organizado por assunto
@@ -139,7 +140,7 @@ geradas, o conector do Higgsfield. Montagem do ambiente: [docs/ambiente.md](docs
 | Item | Situação |
 |---|---|
 | Bonecos Palito | em produção: 2 vídeos entregues |
-| Motion Stories | em produção: 3 vídeos entregues, um em cada modo |
+| Motion Stories | em produção: 4 vídeos entregues (cenas geradas, prints, checagem, arte pronta); modo explainer pronto, com demonstração |
 | Histórias com Mapas | template aprovado em teste; falta o primeiro vídeo próprio |
 | Criativos Comerciais | em produção: 1 anúncio entregue em 2 idiomas |
 | Aprovação de textos | ferramenta pronta; ligada ao renderizador de Criativos |

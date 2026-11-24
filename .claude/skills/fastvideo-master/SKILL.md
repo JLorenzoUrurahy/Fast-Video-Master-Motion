@@ -46,7 +46,9 @@ Siga `docs/esteira.md`. Em resumo:
    última usada; `docs/voz.md` tem as regras). Leia `docs/guia-eleven-v4.md` antes de
    marcar o tom. Outra língua usa voz nativa, fora do rodízio.
 6. **Cenas e render** — conforme o tipo, em `docs/tipos/`: `palito.md`, `motion.md`
-   (três modos), `mapa.md`, `criativo.md`. Os tempos vêm do `words.json`.
+   (cinco modos; o **explainer** traz gráficos animados, contador, lista, comparação e
+   foto de banco, sem crédito), `mapa.md`, `criativo.md`. Foto ou vídeo de banco:
+   `nucleo/banco.py`, sempre com o crédito registrado. Os tempos vêm do `words.json`.
 7. **Conferência** — extraia quadros do MP4 final e olhe em folha de contato
    (`nucleo/tira.py`). Você não ouve o áudio: liste para o João as pronúncias a conferir.
 8. **Entrega** — MP4 e legenda do post (`docs/legendas.md`), sempre juntos. Registre a
@@ -85,6 +87,8 @@ já veio escolhido no pedido.
 | abrir e listar projetos | `nucleo/projeto.py`, `projetos/README.md` |
 | voz e rodízio | `docs/voz.md`, `docs/guia-eleven-v4.md`, `nucleo/narrar.py` |
 | legenda do post e legenda queimada | `docs/legendas.md`, `nucleo/legenda.py` |
+| gráficos e efeitos animados (modo explainer) | `docs/tipos/motion.md` (modo 5), `tipos/motion/explainer/` |
+| fotos e vídeos de banco, com crédito | `docs/banco-de-imagens.md`, `nucleo/banco.py` |
 | rede, chave, fontes, Higgsfield | `docs/ambiente.md` |
 | cada tipo de vídeo | `docs/tipos/*.md` e `tipos/*/` |
 | o que já foi entregue | `registro/videos.md` |

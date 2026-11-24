@@ -1,6 +1,6 @@
 # Tipo B — Motion Stories
 
-Vídeo de motion graphics sem apresentador. Tem **quatro modos**, e a escolha depende do que
+Vídeo de motion graphics sem apresentador. Tem **cinco modos**, e a escolha depende do que
 o assunto pede:
 
 | Modo | Quando usar | Crédito do Higgsfield | Onde está |
@@ -9,8 +9,9 @@ o assunto pede:
 | **Prints** | tutorial de app, documento, norma, dado | não | `tipos/motion/prints/` |
 | **Checagem** | fato x boato, linha do tempo, selos | não | `tipos/motion/checagem/` |
 | **Arte pronta** | o João manda os cartazes e os elementos recortados | não | `tipos/motion/arte/` |
+| **Explainer** | explicar com gráficos animados: número, gráfico, lista, comparação, linha do tempo, foto de banco | não | `tipos/motion/explainer/` |
 
-Os três usam a mesma narração (`nucleo/narrar.py`) e a mesma legenda queimada
+Todos usam a mesma narração (`nucleo/narrar.py`) e a mesma legenda queimada
 (`nucleo/legenda.py`). Exemplos entregues: vídeos 1, 2 e 5 do `registro/videos.md`.
 
 # Modo 1 — Cenas geradas (Higgsfield)
@@ -173,3 +174,75 @@ tela aprovados. Custo de crédito: zero. Exemplo completo:
   `meta.js`, e `pt/` com `cenas.js` e `textos.js`.
 - Render: `node render.js PASTA_DE_TRABALHO pt worker total`; 2.868 quadros em ~10 min com
   4 processos.
+
+# Modo 5 — Explainer (criado em 24/11)
+
+Vídeo explicativo feito de **cenas tipadas**, todas animadas por código: nada de crédito do
+Higgsfield. O renderizador é `tipos/motion/explainer/`; o que muda de um vídeo para outro é
+só o `cenas.js`. A ideia de cada efeito veio de pacotes abertos de motion graphics
+(receitas em texto); o código é nosso e segue o mesmo jeito dos outros renderizadores:
+`window.render(t)` desenha qualquer quadro a partir do tempo.
+
+Demonstração com uma cena de cada tipo: `tipos/motion/explainer/demo/`.
+
+## O `cenas.js`
+
+```js
+window.DUR = 62.4;                       // duração da narração
+window.TEMA = { cor: '#FFC94A' };        // opcional: fundo, sup, tx, mudo, cor, cor2, ok, papel, tinta
+window.CENAS = [
+  { t: 0,   tipo: 'frase', linhas: ['gancho.1', 'gancho.2'], destaque: 2 },
+  { t: 3.1, tipo: 'contador', ate: 300, rotulo: 'promessa.1', q: [3.4] },
+  ...
+];
+```
+
+- Cada cena vai do seu `t` até o `t` da seguinte. Os tempos saem do `words.json`.
+- `q` são os tempos (absolutos, do `words.json`) em que cada elemento entra: a linha da
+  frase, o item da lista, a segunda metade do antes e depois. Sem `q`, entram escalonados.
+- Texto no formato `bloco.N` busca a N-ésima linha de tela daquele bloco no `textos.js`
+  exportado do `textos.json` aprovado. **Todo texto de tela vem de lá**, inclusive rótulos
+  e valores de gráfico: eles entram como linhas de tela do bloco, para o João aprovar.
+- Toda cena aceita `chip` (etiqueta no alto), `titulo`, `fonte` (linha pequena de fonte),
+  `fundo` (imagem escurecida atrás) e `selo` (carimbo: `{txt, cor, q, x, y, rot}`).
+
+## Catálogo de cenas
+
+| `tipo` | O que mostra | Campos | Combina com |
+|---|---|---|---|
+| `frase` | até quatro linhas grandes que sobem uma a uma | `linhas[]`, `destaque` (linha com tarja de cor) | gancho, virada, fecho |
+| `contador` | número que cresce | `de`, `ate`, `decimais`, `prefixo`, `sufixo`, `rotulo`, `sub`, `dur` | lei 6 da mecânica (concreto) |
+| `cartoes` | 2 a 6 cartões em grade simétrica | `itens[{n, t, s, rot, img}]` | Lei 7 (três níveis), panorama |
+| `antes_depois` | dois cartões; o segundo entra e o primeiro recua | `antes{rot, n, t, s}`, `depois{...}` | mudança no tempo |
+| `versus` | dois lados com VS no meio | `a{rot, t, s}`, `b{...}`, `risca` | Lei 3 (mito e fato) |
+| `destaque` | imagem emoldurada com círculo desenhado e etiqueta | `img`, `alvo[x, y, r]` (frações da moldura), `rotulo` | print, foto, documento |
+| `foto` | imagem ou trecho de vídeo em tela cheia, com movimento lento | `img` ou `seq` + `quadros` + `fps`, `mov[z0, z1, fx, fy]`, `revela: 'ripas'`, `legenda`, `credito` | banco de imagens |
+| `grade` | ladrilhos iguais e um que quebra o padrão | `n`, `rotulo`, `fora`, `rotulo_fora` | "todos iguais, menos um" |
+| `grafico` | barras, linha, ou barras que viram linha | `forma`, `dados[{r, v}]`, `unidade`, `destaque`, `ilustrativo` | dado da fonte |
+| `lista` | até seis itens | `itens[{t, ic}]` (`ic`: `n`, `ok`, `x`, `ponto`) | passo a passo, Lei 4 (diagnóstico) |
+| `linha_tempo` | até cinco datas numa linha que desce | `pontos[{d, t}]` | cronologia |
+| `fluxo` | origem, dois ou três meios e destino, com pulsos de luz | `origem`, `meios[]`, `destino` | como uma coisa leva à outra |
+| `citacao` | cartão de papel com a frase e um trecho grifado | `texto`, `grifo`, `autor` | Lei 2 (resposta que vira print) |
+
+## Regras do modo
+
+- **Número é da fonte.** Gráfico e contador só mostram valor conferido na etapa de fatos.
+  Dado inventado para ilustrar leva `ilustrativo: true` e a etiqueta fica na tela.
+- **Uma ideia por cena**, e cada cena é uma troca: nenhuma passa de 12 segundos.
+- O conteúdo fica entre y 230 e y 1380. Abaixo disso é a faixa da legenda da fala.
+- Grades e cartões simétricos; texto que não cabe encolhe sozinho, nunca é cortado.
+- Foto ou vídeo de banco entra pela cena `foto`, com o `credito` na tela
+  ([banco de imagens](../banco-de-imagens.md)).
+
+## Rodar
+
+```bash
+T=<pasta de trabalho, fora do git>
+cp tipos/motion/explainer/index.html $T/ && cp -r tipos/motion/checagem/fonts $T/fonts
+mkdir -p $T/img $T/pt            # imagens em img/; cenas.js e textos.js em pt/
+node tipos/motion/explainer/render.js $T pt 0 1 2.0 7.5 12.0     # prévia: quadros em pt/prev
+for k in 0 1 2 3; do node tipos/motion/explainer/render.js $T pt $k 4 & done; wait   # render: pt/frames
+```
+
+Depois, ffmpeg com a narração e a legenda da fala, como nos outros modos. A demonstração
+(43 s, 1.290 quadros) renderiza em cerca de 3 minutos com 4 processos.
