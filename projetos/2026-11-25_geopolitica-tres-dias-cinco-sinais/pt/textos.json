@@ -1,8 +1,11 @@
 {
  "titulo": "Geopolítica — Três dias, cinco sinais (22 a 24/11/2026)",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-25"
+ },
  "trocas": [
   {
    "escrito": "Benghazi",
