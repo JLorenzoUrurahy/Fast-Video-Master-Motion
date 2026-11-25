@@ -16,10 +16,10 @@
   {
    "id": "promessa",
    "tom": "leaning in, intrigued",
-   "fala": "Se você leva seu filho ao jiu-jitsu e espera no banco, esse recado é seu. Ele precisa de outra coisa. E só você pode dar.",
+   "fala": "Ele precisa de outra coisa, e só você pode dar. Se é você quem espera no banco, fica até o fim.",
    "tela": [
-    "PARA QUEM ESPERA NO BANCO",
-    "Do que ele precisa?"
+    "Do que ele precisa?",
+    "PARA QUEM ESPERA NO BANCO"
    ]
   },
   {
@@ -190,6 +190,27 @@
    "campo": "tela+",
    "de": "",
    "para": "ELE OLHOU PARA O BANCO"
+  },
+  {
+   "data": "2026-11-25",
+   "bloco": "promessa",
+   "campo": "fala",
+   "de": "Se você leva seu filho ao jiu-jitsu e espera no banco, esse recado é seu. Ele precisa de outra coisa. E só você pode dar.",
+   "para": "Ele precisa de outra coisa, e só você pode dar. Se é você quem espera no banco, fica até o fim."
+  },
+  {
+   "data": "2026-11-25",
+   "bloco": "promessa",
+   "campo": "tela.1",
+   "de": "PARA QUEM ESPERA NO BANCO",
+   "para": "Do que ele precisa?"
+  },
+  {
+   "data": "2026-11-25",
+   "bloco": "promessa",
+   "campo": "tela.2",
+   "de": "Do que ele precisa?",
+   "para": "PARA QUEM ESPERA NO BANCO"
   }
  ]
 }
