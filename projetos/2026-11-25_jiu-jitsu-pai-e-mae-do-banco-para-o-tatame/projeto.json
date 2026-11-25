@@ -7,7 +7,7 @@
  "idiomas": [
   "pt"
  ],
- "estado": "narrado",
+ "estado": "renderizado",
  "criado": "2026-11-25",
  "formato": "9:16",
  "perfil": "joao",
@@ -21,7 +21,16 @@
   "n": 2,
   "nome": "Beto"
  },
- "entregas": [],
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": 54.6,
+   "voz": "2 · Beto",
+   "arquivo": "midia/pt/do-banco-para-o-tatame.mp4",
+   "data": "2026-11-25",
+   "versao": "tipográfica, sem fotos"
+  }
+ ],
  "capa": "O SEU FILHO NÃO PRECISA DE PLATEIA NO TATAME",
  "notas": [
   "Capa do Reels definida pelo João em 25/11.",
