@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Motion explainer: cenas tipadas (frase, contador, cartoes, grafico, lista, fluxo, linha do tempo, foto...) animadas por codigo.
-     Abrir com ?d=<idioma>: carrega <idioma>/cenas.js e <idioma>/textos.js (gerado do textos.json aprovado). Imagens em img/.
+     Abrir com ?d=<idioma>: carrega <idioma>/textos.js e depois <idioma>/cenas.js (gerado do textos.json aprovado). Imagens em img/.
      Cada cena vai do seu `t` ate o `t` da seguinte; `q` traz os tempos (do words.json) em que cada elemento entra.
      Todo quadro e calculado so pelo tempo: window.render(t). A legenda da fala e queimada depois (nucleo/legenda.py, --margem 380),
      por isso o conteudo fica entre y 230 e y 1380. Catalogo e exemplos: docs/tipos/motion.md (modo explainer) e demo/. -->
@@ -53,6 +53,7 @@ svg{position:absolute;overflow:visible}
 .ft{position:absolute;inset:0;overflow:hidden;background:#000}.ft .gr{position:absolute;inset:0;background:linear-gradient(rgba(5,7,12,.75) 0,rgba(5,7,12,0) 22%,rgba(5,7,12,0) 48%,rgba(5,7,12,.88) 74%,rgba(5,7,12,.96) 100%)}
 .ripa{position:absolute;top:0;bottom:0;background:#05070c;box-shadow:inset 2px 0 0 rgba(255,255,255,.07)}
 .leg{left:60px;width:960px;font-weight:900;line-height:1.06;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.9)}
+.iab{right:60px;font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(6,10,20,.72);border:2px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 13px 4px}
 .cred{right:60px;font-weight:600;font-size:22px;color:rgba(255,255,255,.72);text-shadow:0 2px 8px #000}
 /* grade */
 .tile{border-radius:18px;background:var(--sup);box-shadow:0 0 0 2px var(--borda);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);text-align:center;padding:8px;line-height:1.1}
@@ -116,6 +117,7 @@ function cab(c, s) {
     if (f) { e.style.fontSize = f + 'px'; e.style.whiteSpace = 'nowrap'; } else encolhe(e, () => e.offsetHeight <= parseFloat(e.style.fontSize) * 1.04 * 2 + 6, [70, 64, 58, 52, 46, 40]);
     U.push(lt => E(e, (lt - .12) / .34)); y += e.offsetHeight + 46;
   }
+  if (s.ia) { const e = add(c, 'a iab', `top:${TOP - 66}px`, s.ia === true ? (D === 'en' ? 'Illustration · AI' : 'Ilustração · IA') : esc(s.ia)); U.push(lt => { e.style.opacity = cl((lt - .1) / .3); }); }
   let y1 = BOT;
   if (s.fonte) { const e = add(c, 'a fonte', `top:${BOT - 30}px`, esc(tx(s.fonte))); U.push(lt => { e.style.opacity = .9 * cl((lt - .5) / .4); }); y1 = BOT - 62; }
   return { y0: y, y1, U };
@@ -163,7 +165,7 @@ const TIPOS = {
     const q0 = Q(s, 0), dur = s.dur || 1.5;
     return lt => { const p = cl((lt - q0) / dur), b = Math.sin(Math.PI * cl((lt - q0 - dur) / .34));
       n.textContent = f(lerp(s.de || 0, s.ate, eo(p))); n.style.opacity = cl((lt - q0 + .2) / .18); n.style.transform = `scale(${lerp(.7, 1, eo((lt - q0 + .2) / .3)) * (1 + .06 * b)})`;
-      ln.style.transform = `scaleX(${eo((lt - q0 - dur + .15) / .4)})`; if (r) E(r, (lt - q0 - .15) / .34); if (sb) E(sb, (lt - q0 - dur - .1) / .34); };
+      ln.style.transform = `scaleX(${eo((lt - q0 - dur + .15) / .4)})`; if (r) E(r, (lt - q0 - .15) / .34); if (sb) E(sb, (lt - (s.q && s.q[1] != null ? s.q[1] - s.t : q0 + dur + .1)) / .34); };
   },
   // cartoes: 2 a 6 cartoes em grade simetrica; cada item {t, s, n, rot, img}
   cartoes(c, s, y0, y1) {
@@ -317,7 +319,7 @@ window.render = function (t) {
   return P.length ? Promise.all(P).then(() => 0) : 0;
 };
 const nomesImg = () => { const N = new Set(); (window.CENAS || []).forEach(s => { [s.img, s.fundo, s.seq && s.seq + '/f00001.jpg', ...(s.itens || []).map(i => i && i.img), s.antes && s.antes.img, s.depois && s.depois.img, s.a && s.a.img, s.b && s.b.img].forEach(n => n && N.add(n)); }); return [...N]; };
-window.ready = Promise.all([carrega(D + '/cenas.js'), carrega(D + '/textos.js').catch(() => 0)])
+window.ready = carrega(D + '/textos.js').catch(() => 0).then(() => carrega(D + '/cenas.js'))     // textos antes: o cenas.js pode usar tx() ja na carga
   .then(() => document.fonts.ready).then(() => Promise.all(['900', '800', '600'].map(w => document.fonts.load(w + ' 40px M'))))
   .then(() => Promise.all(nomesImg().map(n => new Promise((ok, err) => { const i = new Image(); i.onload = () => { IMG[n] = { w: i.naturalWidth, h: i.naturalHeight }; ok(); }; i.onerror = () => err(new Error('faltou img/' + n)); i.src = 'img/' + n; }))))
   .then(monta).then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
