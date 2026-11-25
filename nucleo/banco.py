@@ -21,10 +21,23 @@ CC BY-SA so com --com-sa (obriga a licenciar o video do mesmo jeito: perguntar a
 A chave do Pixabay fica so no ambiente (variavel PIXABAY_API_KEY). Nunca em arquivo, nunca no chat.
 Regras de uso e hosts que precisam estar liberados: docs/banco-de-imagens.md.
 """
-import argparse, datetime, html, io, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, datetime, hashlib, html, io, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = 'FastVideoMaster/1.0 (video production tool)'
 LIC = {'cc0': 'CC0', 'pdm': 'Domínio público', 'by': 'CC BY', 'by-sa': 'CC BY-SA'}
+
+
+CACHE = os.path.join(os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache'), 'fastvideo-banco')
+
+
+def consulta(url):
+    """Pedido de busca com cache de 24 horas (exigencia do Pixabay; nos outros, poupa o limite diario).
+    A chave nunca entra no nome nem no conteudo do arquivo de cache."""
+    sem_chave = re.sub(r'([?&])key=[^&]*&?', r'\1', url); arq = os.path.join(CACHE, hashlib.sha1(sem_chave.encode()).hexdigest() + '.json')
+    if os.path.exists(arq) and time.time() - os.path.getmtime(arq) < 24 * 3600:
+        return json.load(open(arq, encoding='utf-8'))
+    d = pede(url); os.makedirs(CACHE, exist_ok=True); json.dump(d, open(arq, 'w', encoding='utf-8'), ensure_ascii=False)
+    return d
 
 
 def pede(url, bruto=False, tentativas=3):
@@ -67,7 +80,7 @@ def f_openverse(a):
     while len(R) < a.n and pag < a.pagina + 4:
         q = {'q': a.termo, 'license': lic, 'source': 'flickr,wikimedia', 'page_size': 20, 'page': pag, 'mature': 'false'}
         if a.orientacao != 'qualquer': q['aspect_ratio'] = 'tall' if a.orientacao == 'retrato' else 'wide'
-        d = pede('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode(q))
+        d = consulta('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode(q))
         for x in d.get('results', []):
             R.append({'fonte': 'Openverse', 'origem': {'flickr': 'Flickr', 'wikimedia': 'Wikimedia Commons'}.get(x.get('source'), x.get('source')), 'tipo': 'foto',
                       'id': x['id'], 'titulo': x.get('title') or '', 'autor': x.get('creator') or 'autor não informado', 'autor_url': x.get('creator_url') or '',
@@ -90,7 +103,7 @@ def f_commons(a):
     q = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f"filetype:{'video' if video else 'bitmap'} {a.termo}", 'gsrnamespace': 6,
          'gsrlimit': min(50, a.n * 3), 'gsroffset': (a.pagina - 1) * a.n * 3, 'prop': prop, p + 'prop': 'url|size|mime|extmetadata' + ('|derivatives' if video else ''),
          p + 'urlwidth': 330, p + 'extmetadatafilter': 'LicenseShortName|Artist|LicenseUrl|ObjectName'}
-    d = pede('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(q)); R = []
+    d = consulta('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(q)); R = []
     for pg in sorted(d.get('query', {}).get('pages', {}).values(), key=lambda x: x.get('index', 0)):
         v = (pg.get(prop) or [{}])[0]; m = v.get('extmetadata', {}); lic = limpo(m.get('LicenseShortName', {}).get('value'))
         if not v.get('url') or not aceita_commons(lic, a.com_sa): continue
@@ -110,22 +123,27 @@ def f_commons(a):
 def f_pixabay(a):
     k = os.environ.get('PIXABAY_API_KEY')
     if not k: sys.exit('falta a chave do Pixabay: variavel PIXABAY_API_KEY no ambiente (docs/banco-de-imagens.md)')
-    q = {'key': k, 'q': a.termo[:100], 'lang': a.idioma[:2], 'per_page': max(3, min(a.n, 200)), 'page': a.pagina, 'safesearch': 'true'}
-    if a.tipo == 'foto':
+    # documentacao: https://pixabay.com/api/docs/ (chave na chamada; cache de 24 h; nada de download em massa; baixar antes de usar)
+    video = a.tipo == 'video'; querem = a.orientacao != 'qualquer'
+    # video nao tem filtro de orientacao na API: pede mais resultados de uma vez e separa aqui
+    q = {'key': k, 'q': a.termo[:100], 'lang': a.idioma[:2], 'per_page': max(3, min(a.n * 4 if video and querem else a.n, 200)), 'page': a.pagina, 'safesearch': 'true'}
+    if not video:
         q['image_type'] = 'photo'
-        if a.orientacao != 'qualquer': q['orientation'] = 'vertical' if a.orientacao == 'retrato' else 'horizontal'
-    d = pede(('https://pixabay.com/api/?' if a.tipo == 'foto' else 'https://pixabay.com/api/videos/?') + urllib.parse.urlencode(q)); R = []
+        if querem: q['orientation'] = 'vertical' if a.orientacao == 'retrato' else 'horizontal'
+    d = consulta(('https://pixabay.com/api/videos/?' if video else 'https://pixabay.com/api/?') + urllib.parse.urlencode(q)); R = []
     for x in d.get('hits', []):
         base = {'fonte': 'Pixabay', 'origem': 'Pixabay', 'tipo': a.tipo, 'id': x['id'], 'titulo': x.get('tags', ''), 'autor': x.get('user', ''), 'autor_url': f"https://pixabay.com/users/{x.get('user', '')}-{x.get('user_id', '')}/",
                 'pagina': x.get('pageURL', ''), 'licenca': 'Pixabay Content License', 'licenca_url': 'https://pixabay.com/service/license-summary/'}
         if a.tipo == 'foto':
             R.append({**base, 'w': x.get('imageWidth'), 'h': x.get('imageHeight'), 'mini': x.get('webformatURL'), 'arquivo': x.get('fullHDURL') or x.get('largeImageURL')})
         else:
-            V = [v for v in x.get('videos', {}).values() if v.get('url') and v.get('height')]
+            V = [v for v in x.get('videos', {}).values() if v.get('url') and v.get('height')]      # `large` pode vir vazio
             if not V: continue
-            v = min(V, key=lambda v: (v['height'] > 2160, abs(max(v['height'], v['width']) - 1920)))
-            if a.orientacao == 'retrato' and v['height'] < v['width'] and a.so_retrato: continue
+            v = min(V, key=lambda v: abs(max(v['height'], v['width']) - 1920))                     # o lado maior mais perto de 1920
             R.append({**base, 'w': v['width'], 'h': v['height'], 'seg': x.get('duration'), 'mini': v.get('thumbnail'), 'arquivo': v['url']})
+    if video and querem:      # os que tem a orientacao pedida vem primeiro; com --so-retrato, so eles
+        certo = lambda r: (r['h'] > r['w']) == (a.orientacao == 'retrato')
+        R = [r for r in R if certo(r)] + ([] if a.so_retrato else [r for r in R if not certo(r)])
     return R[:a.n], d.get('totalHits')
 
 
@@ -163,6 +181,8 @@ def cmd_baixar(a):
     if not B: sys.exit(f'faca antes o `buscar --tipo {a.tipo}` nessa mesma pasta')
     r = next((x for x in B['resultados'] if x['n'] == a.n), None)
     if not r: sys.exit(f"a ultima busca de {a.tipo} tem {len(B['resultados'])} itens")
+    if r['fonte'] == 'Pixabay' and time.time() - os.path.getmtime(f'{a.out}/busca-{a.tipo}.json') > 23 * 3600:
+        sys.exit('os enderecos do Pixabay valem 24 horas: refaca o `buscar` e baixe em seguida')
     dados = pede(r['arquivo'], bruto=True)
     if a.tipo == 'foto':
         from PIL import Image, ImageOps

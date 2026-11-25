@@ -13,8 +13,9 @@ voltar. Por isso a ferramenta usa três outras fontes:
 | **Pixabay** | fotos e vídeos "de banco", com cara de produção | chave gratuita, na variável `PIXABAY_API_KEY` | imagem genérica e bonita: pessoas, escritório, tecnologia, natureza | 100 pedidos por minuto; foto com 1.280 px pela chave comum |
 
 Testado em 25/11: Openverse (busca, folha, download, crédito) e Wikimedia (vídeo, do
-download aos quadros). O Pixabay está escrito conforme a documentação, mas **ainda não
-foi testado**, porque falta a chave.
+download aos quadros). O Pixabay está escrito conforme a documentação oficial
+(pixabay.com/api/docs) e a chave já está no ambiente desde 25/11, mas ela só chega às
+sessões abertas depois disso: **o primeiro teste real fica para a próxima sessão**.
 
 O que esperar de cada um: o Openverse é enorme, mas é acervo de gente comum e de
 instituições, não banco de estoque. A busca traz muita coisa fora do assunto e foto
@@ -28,6 +29,22 @@ que é o papel do Pixabay.
 - Para o Pixabay, a chave gratuita (aparece em pixabay.com/api/docs para quem está
   logado) na variável `PIXABAY_API_KEY` do ambiente, cadastrada pelo João. Ela vai na
   própria chamada, então não serve como segredo de rede. Nunca no chat, nunca em arquivo.
+
+## Modo de usar do Pixabay (da documentação oficial)
+
+- **Guardar as buscas por 24 horas.** A ferramenta faz isso sozinha: a mesma busca, no
+  mesmo dia, não vai de novo ao Pixabay. A chave nunca entra no arquivo guardado.
+- **Pedidos de gente, não de robô.** Uma busca por necessidade, com termo pensado; nada
+  de laço de buscas nem de baixar em massa. Baixa-se só o que foi escolhido na folha.
+- **Baixar antes de usar.** O vídeo final leva o arquivo baixado, nunca o endereço do
+  Pixabay. Os endereços de imagem valem 24 horas: buscar e baixar no mesmo dia.
+- **Dizer de onde veio.** A folha de resultados e os créditos trazem "Pixabay".
+- **Resolução.** Foto: até 1.280 px pela chave comum (1.920 px e o original só com
+  "acesso completo", que o João pode pedir ao Pixabay se fizer falta). Vídeo: a versão
+  média costuma ter 1920x1080; a ferramenta escolhe a mais próxima disso.
+- **Vídeo em pé.** A API não filtra vídeo por orientação: a ferramenta pede mais
+  resultados de uma vez e põe os verticais na frente (`--so-retrato` deixa só eles).
+- Limite: 100 pedidos por minuto, 500 resultados por busca.
 
 ## Como usar
 
