@@ -28,8 +28,9 @@ crédito do Higgsfield e o saldo não cobre, dizer isso na própria pergunta.
   a não ser que o João diga que pode citar.
 - Sem logotipo de empresa alheia: nome escrito, elemento genérico.
 - Site e material só do João ou de cliente que autorizou.
-- Foto e vídeo de banco só de fonte com licença (Pexels), com o crédito registrado e na
-  legenda do post ([banco de imagens](banco-de-imagens.md)).
+- Foto e vídeo de acervo só com licença que permite uso comercial e modificação
+  (Openverse, Wikimedia, Pixabay), com o crédito registrado, na tela e na legenda do post
+  ([banco de imagens](banco-de-imagens.md)).
 - Cena que encena um boato ou uma hipótese leva a etiqueta "ilustração".
 
 ## Conteúdo

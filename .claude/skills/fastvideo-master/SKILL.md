@@ -88,7 +88,7 @@ já veio escolhido no pedido.
 | voz e rodízio | `docs/voz.md`, `docs/guia-eleven-v4.md`, `nucleo/narrar.py` |
 | legenda do post e legenda queimada | `docs/legendas.md`, `nucleo/legenda.py` |
 | gráficos e efeitos animados (modo explainer) | `docs/tipos/motion.md` (modo 5), `tipos/motion/explainer/` |
-| fotos e vídeos de banco, com crédito | `docs/banco-de-imagens.md`, `nucleo/banco.py` |
+| fotos e vídeos de acervo aberto (Openverse, Wikimedia, Pixabay), com crédito | `docs/banco-de-imagens.md`, `nucleo/banco.py` |
 | rede, chave, fontes, Higgsfield | `docs/ambiente.md` |
 | cada tipo de vídeo | `docs/tipos/*.md` e `tipos/*/` |
 | o que já foi entregue | `registro/videos.md` |
