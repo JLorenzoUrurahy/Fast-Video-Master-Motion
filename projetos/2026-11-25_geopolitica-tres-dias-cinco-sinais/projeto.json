@@ -1,0 +1,86 @@
+{
+ "id": "2026-11-25_geopolitica-tres-dias-cinco-sinais",
+ "titulo": "Três dias, cinco sinais",
+ "tipo": "mapa",
+ "modo": "mapa com clipes do Higgsfield",
+ "assunto": "Geopolítica",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-25",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": {
+  "n": 10,
+  "nome": "Clareza cirúrgica",
+  "grupo": "técnica"
+ },
+ "fontes": [
+  {
+   "fato": "Ataque ucraniano a navios russos na Líbia (22/11)",
+   "urls": [
+    "https://www.cbc.ca/news/world/ukraine-attack-russian-warship-libya-merkury-9.7432215",
+    "https://www.cbsnews.com/news/ukraine-zelenskyy-2-russian-ships-libya/",
+    "https://www.kyivpost.com/post/90913"
+   ]
+  },
+  {
+   "fato": "Ataques russos na região de Kiev, ao menos 15 mortos (23/11)",
+   "urls": [
+    "https://www.euronews.com/2026/11/23/russian-air-strikes-kill-at-least-15-people-across-kyiv-region-ukraine-says",
+    "https://www.aljazeera.com/news/2026/11/23/death-toll-rises-after-deadly-russian-attacks-on-ukraine"
+   ]
+  },
+  {
+   "fato": "Irã diz que três petroleiros bateram em minas em Ormuz (23/11); tráfego e preço do petróleo",
+   "urls": [
+    "https://www.cnbc.com/2026/11/24/iran-trump-hormuz-crude-.html",
+    "https://www.jpost.com/middle-east/iran-news/article-915899",
+    "https://www.aljazeera.com/news/2026/11/24/hormuz-oil-traffic-is-down-40-percent-are-irans-tanker-attacks-working",
+    "https://www.arabnews.com/energy/oil-prices-near-three-month-lows-as-rising-supply-offsets-hormuz-threat-3013802"
+   ]
+  },
+  {
+   "fato": "Ataque a torre em Riad fere 11 (24/11); houthis ameaçam portos sauditas",
+   "urls": [
+    "https://bloomberg.com/news/articles/2026-11-24/riyadh-s-finance-hub-attacked-saudi-anti-houthi-coalition-says",
+    "https://www.aljazeera.com/news/2026/11/20/saudi-coalition-and-houthis-exchange-threats-to-bomb-key-ports",
+    "https://www.jpost.com/middle-east/article-916028"
+   ]
+  },
+  {
+   "fato": "Katz acusa o Irã de desenvolver armas químicas (24/11)",
+   "urls": [
+    "https://www.cbsnews.com/live-updates/iran-war-us-trump-blockade-strait-of-hormuz-ship-attacks/",
+    "https://www.jpost.com/israel-news/defense-news/article-915994",
+    "https://www.foxnews.com/world/israel-raises-prospect-preemptive-strike-emerging-iranian-chemical-weapons-threat"
+   ]
+  },
+  {
+   "fato": "Eleições locais em Taiwan em 28/11 e casos de dinheiro chinês",
+   "urls": [
+    "https://www.taipeitimes.com/News/taiwan/archives/2026/11/24/2003868283",
+    "https://www.taipeitimes.com/News/taiwan/archives/2026/11/21/2003868135",
+    "https://focustaiwan.tw/politics/202611230016"
+   ]
+  }
+ ],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "97,0 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-11-25"
+  }
+ ],
+ "janela": "22 a 24/11/2026, com pesquisa feita em 25/11/2026",
+ "higgsfield": {
+  "creditos": 45,
+  "pecas": "4 imagens de base (seedream_v5_pro) e 4 clipes de 5 s (minimax_h3), todos com a etiqueta Ilustração · IA"
+ }
+}
