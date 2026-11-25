@@ -1,8 +1,8 @@
 {
  "id": "2026-11-25_jiu-jitsu-pai-e-mae-do-banco-para-o-tatame",
  "titulo": "Pai e mãe: do banco para o tatame",
- "tipo": "motion",
- "modo": "explainer",
+ "tipo": "palito",
+ "modo": "",
  "assunto": "Jiu-jitsu",
  "idiomas": [
   "pt"
@@ -26,15 +26,15 @@
    "idioma": "pt",
    "duracao": 54.6,
    "voz": "2 · Beto",
-   "arquivo": "midia/pt/do-banco-para-o-tatame.mp4",
-   "data": "2026-11-25",
-   "versao": "tipográfica, sem fotos"
+   "arquivo": "midia/pt/do-banco-para-o-tatame-palito.mp4",
+   "data": "2026-11-25"
   }
  ],
  "capa": "O SEU FILHO NÃO PRECISA DE PLATEIA NO TATAME",
  "notas": [
   "Capa do Reels definida pelo João em 25/11.",
   "Legenda do post abre com o gancho da cena: \"Seu filho acabou de acertar a posição. E olhou para o banco.\"",
-  "Cenas com fotos da família do João no tatame (ele envia)."
+  "Cenas com fotos da família do João no tatame (ele envia).",
+  "Começou em Motion (versão tipográfica, midia/pt/do-banco-para-o-tatame.mp4) e virou Palito a pedido do João em 25/11: 9 clipes, 52 s gerados, elenco pai, mãe, filho e cenário."
  ]
 }
