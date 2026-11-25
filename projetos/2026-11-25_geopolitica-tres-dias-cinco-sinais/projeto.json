@@ -2,12 +2,12 @@
  "id": "2026-11-25_geopolitica-tres-dias-cinco-sinais",
  "titulo": "Três dias, cinco sinais",
  "tipo": "mapa",
- "modo": "",
+ "modo": "mapa com clipes do Higgsfield",
  "assunto": "Geopolítica",
  "idiomas": [
   "pt"
  ],
- "estado": "textos-aprovados",
+ "estado": "entregue",
  "criado": "2026-11-25",
  "formato": "9:16",
  "perfil": "joao",
@@ -66,7 +66,21 @@
    ]
   }
  ],
- "voz": {},
- "entregas": [],
- "janela": "22 a 24/11/2026, com pesquisa feita em 25/11/2026"
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "97,0 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-11-25"
+  }
+ ],
+ "janela": "22 a 24/11/2026, com pesquisa feita em 25/11/2026",
+ "higgsfield": {
+  "creditos": 45,
+  "pecas": "4 imagens de base (seedream_v5_pro) e 4 clipes de 5 s (minimax_h3), todos com a etiqueta Ilustração · IA"
+ }
 }
