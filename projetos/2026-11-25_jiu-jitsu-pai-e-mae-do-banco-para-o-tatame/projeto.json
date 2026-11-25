@@ -18,15 +18,14 @@
  },
  "fontes": [],
  "voz": {
-  "n": 2,
-  "nome": "Beto"
+  "pt": "2 · Beto"
  },
  "entregas": [
   {
    "idioma": "pt",
-   "duracao": 54.6,
+   "duracao": "54,6 s",
    "voz": "2 · Beto",
-   "arquivo": "midia/pt/do-banco-para-o-tatame-palito.mp4",
+   "rodizio": true,
    "data": "2026-11-25"
   }
  ],
