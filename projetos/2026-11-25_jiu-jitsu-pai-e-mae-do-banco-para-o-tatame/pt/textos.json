@@ -1,63 +1,160 @@
 {
  "titulo": "Jiu-jitsu — Pai e mãe: do banco para o tatame",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-25"
+ },
  "trocas": [],
  "blocos": [
-  {"id": "gancho", "tom": "direct, warm, a little provocative",
+  {
+   "id": "gancho",
+   "tom": "direct, warm, a little provocative",
    "fala": "Seu filho não precisa de plateia no tatame.",
-   "tela": ["ELE NÃO PRECISA DE PLATEIA"]},
-  {"id": "promessa", "tom": "leaning in, intrigued",
+   "tela": [
+    "ELE NÃO PRECISA DE PLATEIA"
+   ]
+  },
+  {
+   "id": "promessa",
+   "tom": "leaning in, intrigued",
    "fala": "Ele precisa de outra coisa. E só você pode dar.",
-   "tela": ["Do que ele precisa?"]},
-  {"id": "rotina", "tom": "matter-of-fact, quick",
+   "tela": [
+    "Do que ele precisa?"
+   ]
+  },
+  {
+   "id": "rotina",
+   "tom": "matter-of-fact, quick",
    "fala": "Você conhece a rotina. Leva, espera no banco, olha o celular, busca. Duas vezes por semana.",
-   "tela": ["Levar.", "Esperar.", "Buscar."]},
-  {"id": "dois-metros", "tom": "softer, observing",
+   "tela": [
+    "Levar.",
+    "Esperar.",
+    "Buscar."
+   ]
+  },
+  {
+   "id": "dois-metros",
+   "tom": "softer, observing",
    "fala": "Enquanto isso, a dois metros de você, ele aprende a cair, a levantar e a tentar de novo.",
-   "tela": ["A dois metros de você"]},
-  {"id": "virada", "tom": "slower, thoughtful",
+   "tela": [
+    "A dois metros de você"
+   ]
+  },
+  {
+   "id": "virada",
+   "tom": "slower, thoughtful",
    "fala": "Mas do banco você só assiste. E o que a gente só assiste, a gente não divide.",
-   "tela": ["Assistir não é dividir"]},
-  {"id": "parceiro", "tom": "brighter, smiling",
+   "tela": [
+    "Assistir não é dividir"
+   ]
+  },
+  {
+   "id": "parceiro",
+   "tom": "brighter, smiling",
    "fala": "Agora troca a cena. Você de faixa branca, do lado dele. Errando a mesma posição, rindo do mesmo tombo. Ele precisa de parceiro.",
-   "tela": ["Faixa branca, do lado dele", "PARCEIRO, NÃO PLATEIA"]},
-  {"id": "do-zero", "tom": "warm, sincere",
+   "tela": [
+    "Faixa branca, do lado dele",
+    "PARCEIRO, NÃO PLATEIA"
+   ]
+  },
+  {
+   "id": "do-zero",
+   "tom": "warm, sincere",
    "fala": "Ali ele te vê começar do zero. E descobre que adulto também tem medo, e vai mesmo assim.",
-   "tela": ["Ele te vê começar do zero"]},
-  {"id": "casa", "tom": "light, affectionate",
+   "tela": [
+    "Ele te vê começar do zero"
+   ]
+  },
+  {
+   "id": "casa",
+   "tom": "light, affectionate",
    "fala": "E o treino não fica na escola. Vira assunto no carro, no jantar, antes de dormir.",
-   "tela": ["No carro.", "No jantar.", "Antes de dormir."]},
-  {"id": "desculpas", "tom": "playful, reassuring",
+   "tela": [
+    "No carro.",
+    "No jantar.",
+    "Antes de dormir."
+   ]
+  },
+  {
+   "id": "desculpas",
+   "tom": "playful, reassuring",
    "fala": "Não precisa chegar pronto, nem em forma, nem com jeito. Faixa branca existe para isso.",
-   "tela": ["Ninguém chega pronto"]},
-  {"id": "convite", "tom": "direct, inviting",
+   "tela": [
+    "Ninguém chega pronto"
+   ]
+  },
+  {
+   "id": "convite",
+   "tom": "direct, inviting",
    "fala": "Pai, mãe: o convite é esse. Pergunta na escola do seu filho se tem aula para você. E vai.",
-   "tela": ["Pai, mãe:", "tem aula para você?"]},
-  {"id": "fecho", "tom": "calm, curious",
+   "tela": [
+    "Pai, mãe:",
+    "tem aula para você?"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, curious",
    "fala": "O que ainda te segura no banco?",
-   "tela": ["O que te segura no banco?", "@joaoururahy"]}
+   "tela": [
+    "O que te segura no banco?",
+    "@joaoururahy"
+   ]
+  }
  ],
  "ganchos": [
-  {"tipo": "contra a corrente", "fala": "Seu filho não precisa de plateia no tatame.", "tela": "ELE NÃO PRECISA DE PLATEIA", "porque": "contraria o pai que acha que estar presente no banco já basta, e abre a pergunta: precisa de quê?"},
-  {"tipo": "cena", "fala": "Seu filho acabou de acertar a posição. E olhou para o banco.", "tela": "ELE OLHOU PARA O BANCO", "porque": "põe o pai dentro do momento exato em que estava no celular"},
-  {"tipo": "espelho", "fala": "Se você leva seu filho ao jiu-jitsu e espera no banco, fica até o fim.", "tela": "PARA QUEM ESPERA NO BANCO", "porque": "chama pelo nome quem é o público do convite"}
+  {
+   "tipo": "contra a corrente",
+   "fala": "Seu filho não precisa de plateia no tatame.",
+   "tela": "ELE NÃO PRECISA DE PLATEIA",
+   "porque": "contraria o pai que acha que estar presente no banco já basta, e abre a pergunta: precisa de quê?"
+  },
+  {
+   "tipo": "cena",
+   "fala": "Seu filho acabou de acertar a posição. E olhou para o banco.",
+   "tela": "ELE OLHOU PARA O BANCO",
+   "porque": "põe o pai dentro do momento exato em que estava no celular"
+  },
+  {
+   "tipo": "espelho",
+   "fala": "Se você leva seu filho ao jiu-jitsu e espera no banco, fica até o fim.",
+   "tela": "PARA QUEM ESPERA NO BANCO",
+   "porque": "chama pelo nome quem é o público do convite"
+  }
  ],
  "roteirizador": {
-  "fonte": [{"tipo": "print", "ref": "carrossel de outro criador (9 slides) sobre a mãe no banco: usado só como assunto"}],
+  "fonte": [
+   {
+    "tipo": "print",
+    "ref": "carrossel de outro criador (9 slides) sobre a mãe no banco: usado só como assunto"
+   }
+  ],
   "perfil": "joao",
-  "lei": {"n": 5, "porque": "o convite é uma virada de perspectiva (de plateia para parceiro), não uma explicação; e não depende de história vivida"},
+  "lei": {
+   "n": 5,
+   "porque": "o convite é uma virada de perspectiva (de plateia para parceiro), não uma explicação; e não depende de história vivida"
+  },
   "alternativas": [
-   {"n": 9, "porque": "cinco frases-espelho do pai que espera no banco; rende compartilhamento, mas convida menos"},
-   {"n": 3, "porque": "quebrar o mito 'estou velho ou fora de forma para começar'; pede dado, que a fonte não traz"}
+   {
+    "n": 9,
+    "porque": "cinco frases-espelho do pai que espera no banco; rende compartilhamento, mas convida menos"
+   },
+   {
+    "n": 3,
+    "porque": "quebrar o mito 'estou velho ou fora de forma para começar'; pede dado, que a fonte não traz"
+   }
   ],
   "ideia": "Seu filho não precisa de plateia no tatame: precisa de você como parceiro de treino.",
   "promessa": "descobrir o que o filho precisa e que só o pai ou a mãe pode dar",
   "laco": "'Do que ele precisa?' abre no bloco 2 e fecha no bloco 6 (parceiro)",
   "virada": "do banco você só assiste, e o que só se assiste não se divide",
   "tom": "provocador",
-  "sobras": ["versão para donos de escola: como montar turma de pais no horário do kids", "o mito de que adulto fora de forma não pode começar (Lei 3, com dado)"]
+  "sobras": [
+   "versão para donos de escola: como montar turma de pais no horário do kids",
+   "o mito de que adulto fora de forma não pode começar (Lei 3, com dado)"
+  ]
  },
  "historico": []
 }

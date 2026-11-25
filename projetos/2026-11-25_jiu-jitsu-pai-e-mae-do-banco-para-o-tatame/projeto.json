@@ -2,12 +2,12 @@
  "id": "2026-11-25_jiu-jitsu-pai-e-mae-do-banco-para-o-tatame",
  "titulo": "Pai e mãe: do banco para o tatame",
  "tipo": "motion",
- "modo": "",
+ "modo": "explainer",
  "assunto": "Jiu-jitsu",
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "narrado",
  "criado": "2026-11-25",
  "formato": "9:16",
  "perfil": "joao",
@@ -17,6 +17,15 @@
   "grupo": "tensão"
  },
  "fontes": [],
- "voz": {},
- "entregas": []
+ "voz": {
+  "n": 2,
+  "nome": "Beto"
+ },
+ "entregas": [],
+ "capa": "O SEU FILHO NÃO PRECISA DE PLATEIA NO TATAME",
+ "notas": [
+  "Capa do Reels definida pelo João em 25/11.",
+  "Legenda do post abre com o gancho da cena: \"Seu filho acabou de acertar a posição. E olhou para o banco.\"",
+  "Cenas com fotos da família do João no tatame (ele envia)."
+ ]
 }
