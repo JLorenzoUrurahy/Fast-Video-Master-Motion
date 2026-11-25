@@ -204,7 +204,14 @@ window.CENAS = [
   exportado do `textos.json` aprovado. **Todo texto de tela vem de lá**, inclusive rótulos
   e valores de gráfico: eles entram como linhas de tela do bloco, para o João aprovar.
 - Toda cena aceita `chip` (etiqueta no alto), `titulo`, `fonte` (linha pequena de fonte),
-  `fundo` (imagem escurecida atrás) e `selo` (carimbo: `{txt, cor, q, x, y, rot}`).
+  `fundo` (imagem escurecida atrás), `selo` (carimbo: `{txt, cor, q, x, y, rot}`) e
+  `ia: true`, que põe a etiqueta "Ilustração · IA" no alto à direita. Cena com imagem ou
+  clipe gerado por IA leva sempre essa etiqueta.
+- O `textos.js` carrega antes do `cenas.js`, então `tx('bloco.N')` já funciona na carga do
+  arquivo. Serve para partir uma linha aprovada em duas (`linhas` de uma `frase`) sem
+  reescrever o texto.
+- Clipe gerado (24 fps) vira sequência de quadros a 30 fps já no tempo da cena: `setpts` para
+  esticar e `minterpolate` para a câmera lenta ficar suave, em vez de baixar o `fps` da cena.
 
 ## Catálogo de cenas
 

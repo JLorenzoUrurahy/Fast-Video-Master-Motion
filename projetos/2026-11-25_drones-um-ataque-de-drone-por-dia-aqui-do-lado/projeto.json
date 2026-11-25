@@ -7,7 +7,7 @@
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "entregue",
  "criado": "2026-11-25",
  "formato": "9:16",
  "perfil": "joao",
@@ -56,7 +56,22 @@
    ]
   }
  ],
- "voz": {},
- "entregas": [],
- "janela": "21 a 24/11/2026, com pesquisa feita em 25/11/2026 por extratos de busca (as páginas não puderam ser abertas uma a uma)"
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "86,4 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-11-25"
+  }
+ ],
+ "janela": "21 a 24/11/2026, com pesquisa feita em 25/11/2026 por extratos de busca (as páginas não puderam ser abertas uma a uma)",
+ "higgsfield": {
+  "creditos": 45,
+  "pecas": "4 imagens de base (seedream_v5_pro) e 4 clipes de 5 s (minimax_h3), todos com a etiqueta Ilustração · IA"
+ },
+ "ordem": 2
 }
