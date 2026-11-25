@@ -12,6 +12,7 @@ João, feita pelo próprio Claude com `update_environment`):
 | `api.elevenlabs.io`, `elevenlabs.io` | narração e documentação |
 | `d8j0ntlcm91z4.cloudfront.net`, `cdn.higgsfield.ai` | baixar o que o Higgsfield gera |
 | site de cada cliente (ex.: `hatidefense.com`) | ler o site em Criativos |
+| `api.openverse.org`, `live.staticflickr.com`, `upload.wikimedia.org`, `commons.wikimedia.org`, `pixabay.com`, `cdn.pixabay.com` | banco de imagens ([guia](banco-de-imagens.md)) |
 
 O Chromium não lê `HTTPS_PROXY` sozinho: passar o proxy na mão
 (`chromium.launch({proxy: {server: process.env.HTTPS_PROXY}})`). YouTube não é alcançável.
@@ -19,6 +20,9 @@ O Chromium não lê `HTTPS_PROXY` sozinho: passar o proxy na mão
 ## Variáveis
 
 `ELEVENLABS_API_KEY` nas variáveis do ambiente. Nunca no chat, nunca em arquivo.
+
+A chave do Pixabay (banco de imagens) entra do mesmo jeito, na variável `PIXABAY_API_KEY`.
+Openverse e Wikimedia não pedem chave.
 
 ## Ferramentas
 
