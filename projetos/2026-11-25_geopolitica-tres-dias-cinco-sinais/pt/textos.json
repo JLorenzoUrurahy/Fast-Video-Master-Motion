@@ -1,0 +1,215 @@
+{
+ "titulo": "Geopolítica — Três dias, cinco sinais (22 a 24/11/2026)",
+ "idioma": "pt",
+ "estado": "rascunho",
+ "aprovacao": null,
+ "trocas": [
+  {
+   "escrito": "Benghazi",
+   "falado": "Bengázi"
+  },
+  {
+   "escrito": "houthis",
+   "falado": "rútis"
+  },
+  {
+   "escrito": "2 mil",
+   "falado": "dois mil"
+  },
+  {
+   "escrito": "40%",
+   "falado": "quarenta por cento"
+  },
+  {
+   "escrito": "15",
+   "falado": "quinze"
+  },
+  {
+   "escrito": "11",
+   "falado": "onze"
+  },
+  {
+   "escrito": "5",
+   "falado": "cinco"
+  },
+  {
+   "escrito": "3",
+   "falado": "três"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "serious, low",
+   "fala": "A guerra da Ucrânia chegou à África.",
+   "tela": [
+    "A GUERRA CHEGOU À ÁFRICA"
+   ]
+  },
+  {
+   "id": "promessa",
+   "tom": "",
+   "fala": "Foi no domingo. E é só o primeiro de 5 sinais em 3 dias.",
+   "tela": [
+    "3 DIAS · 5 SINAIS",
+    "22 A 24 DE NOVEMBRO"
+   ]
+  },
+  {
+   "id": "libia",
+   "tom": "",
+   "fala": "Um. Drones navais ucranianos atingiram uma corveta russa no porto de Benghazi, na Líbia. Kiev diz que afundou. Fontes líbias falam em dano grave.",
+   "tela": [
+    "1 · BENGHAZI, LÍBIA · 22/11",
+    "CORVETA RUSSA ATINGIDA",
+    "KIEV: AFUNDADA · LÍBIA: DANO GRAVE"
+   ]
+  },
+  {
+   "id": "distancia",
+   "tom": "",
+   "fala": "É o primeiro ataque na Líbia que Kiev assume. A quase 2 mil quilômetros da Ucrânia.",
+   "tela": [
+    "1º ATAQUE NA LÍBIA ASSUMIDO POR KIEV",
+    "A QUASE 2.000 KM DA UCRÂNIA"
+   ]
+  },
+  {
+   "id": "kiev",
+   "tom": "somber",
+   "fala": "Dois. Na segunda, ataques russos mataram pelo menos 15 pessoas na região de Kiev. 11 delas num prédio só. Dias antes, Putin tinha prometido uma resposta dolorosa.",
+   "tela": [
+    "2 · REGIÃO DE KIEV · 23/11",
+    "PELO MENOS 15 MORTOS",
+    "11 NUM PRÉDIO, EM DYMER"
+   ]
+  },
+  {
+   "id": "ormuz",
+   "tom": "",
+   "fala": "Três. O Irã diz que 3 petroleiros bateram em minas no Estreito de Ormuz, mesmo escoltados pelos Estados Unidos. Ninguém de fora confirmou.",
+   "tela": [
+    "3 · ESTREITO DE ORMUZ · 23/11",
+    "IRÃ: 3 PETROLEIROS EM MINAS",
+    "SEM CONFIRMAÇÃO INDEPENDENTE"
+   ]
+  },
+  {
+   "id": "trafego",
+   "tom": "",
+   "fala": "Mas o tráfego por ali caiu mais de 40% em três semanas. E o detalhe estranho: o barril de petróleo está perto do menor preço em três meses.",
+   "tela": [
+    "TRÁFEGO EM ORMUZ: −40%",
+    "BARRIL PERTO DE US$ 90"
+   ]
+  },
+  {
+   "id": "riad",
+   "tom": "",
+   "fala": "Quatro. Um ataque atribuído aos houthis atingiu uma torre no centro financeiro de Riad e feriu 11 pessoas. E eles ameaçam os portos sauditas do Mar Vermelho.",
+   "tela": [
+    "4 · RIAD, ARÁBIA SAUDITA · 24/11",
+    "11 FERIDOS",
+    "HOUTHIS AMEAÇAM JEDDAH"
+   ]
+  },
+  {
+   "id": "israel",
+   "tom": "",
+   "fala": "Cinco. O ministro da Defesa de Israel disse que o Irã desenvolve armas químicas, e falou em atacar primeiro.",
+   "tela": [
+    "5 · ISRAEL · 24/11",
+    "ALEGAÇÃO: ARMAS QUÍMICAS NO IRÃ"
+   ]
+  },
+  {
+   "id": "contesta",
+   "tom": "",
+   "fala": "O Irã nega. E, segundo a imprensa israelense, nem o exército endossou a urgência.",
+   "tela": [
+    "IRÃ NEGA",
+    "EXÉRCITO NÃO ENDOSSOU A URGÊNCIA"
+   ]
+  },
+  {
+   "id": "taiwan",
+   "tom": "",
+   "fala": "E o que vem agora: no sábado, Taiwan vai às urnas. Com candidatos presos e indiciados, acusados de receber dinheiro da China. Pequim nega.",
+   "tela": [
+    "SÁBADO, 28/11 · TAIWAN VOTA",
+    "CANDIDATOS ACUSADOS DE RECEBER DINHEIRO CHINÊS",
+    "PEQUIM NEGA"
+   ]
+  },
+  {
+   "id": "padrao",
+   "tom": "thoughtful",
+   "fala": "Agora repara no padrão: nenhuma dessas guerras ficou onde começou. A da Ucrânia foi parar na Líbia. A do Irã, no mar. A do Iêmen, em Riad.",
+   "tela": [
+    "NENHUMA GUERRA FICOU NO LUGAR"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "",
+   "fala": "Qual desses cinco te preocupa mais? Me conta nos comentários.",
+   "tela": [
+    "QUAL TE PREOCUPA MAIS?"
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "contra a corrente",
+   "fala": "A guerra da Ucrânia chegou à África.",
+   "tela": "A GUERRA CHEGOU À ÁFRICA",
+   "porque": "é verdade, quase ninguém viu, e contraria a ideia de que essa guerra fica na Europa"
+  },
+  {
+   "tipo": "pergunta",
+   "fala": "O que um navio de guerra russo fazia na Líbia?",
+   "tela": "NAVIO RUSSO NA LÍBIA?",
+   "porque": "abre uma pergunta que o primeiro sinal responde"
+  },
+  {
+   "tipo": "número",
+   "fala": "Três dias. Cinco sinais. E um padrão.",
+   "tela": "3 DIAS · 5 SINAIS",
+   "porque": "promete uma lista curta e uma conclusão"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "joao",
+  "lei": {
+   "n": 10,
+   "porque": "muita notícia solta em três dias: o vídeo organiza em cinco pontos e fecha com uma conclusão simples; e o ritmo de alternância começa pelo grupo de técnica"
+  },
+  "alternativas": [
+   {
+    "n": 5,
+    "porque": "contar só a ideia central (as guerras saíram do lugar) com um único exemplo forte, o da Líbia"
+   },
+   {
+    "n": 3,
+    "porque": "tratar \"a guerra da Ucrânia é uma guerra europeia\" como mito e derrubar com o ataque na Líbia"
+   }
+  ],
+  "fonte": [
+   {
+    "tipo": "pesquisa",
+    "ref": "imprensa de 20 a 25/11/2026; lista completa em projeto.json"
+   }
+  ],
+  "ideia": "Em três dias, cinco sinais mostraram que as guerras de 2026 não ficam mais no lugar onde começaram.",
+  "promessa": "Cinco sinais dos últimos três dias que vale acompanhar.",
+  "laco": "Qual é o padrão entre os cinco? Fecha no bloco 12.",
+  "virada": "O barril de petróleo perto do menor preço em três meses, mesmo com Ormuz minado.",
+  "tom": "provocador",
+  "sobras": [
+   "Colômbia: carro-bomba em Villavicencio e drones em Cúcuta no dia 22/11 (rende um vídeo sobre a guerra de drones aqui ao lado)",
+   "O cargueiro russo atingido por drones no Golfo da Finlândia em 21/11",
+   "A proposta de garantias \"tipo Otan\" para a Ucrânia e a troca de prisioneiros de Abu Dhabi"
+  ]
+ }
+}
