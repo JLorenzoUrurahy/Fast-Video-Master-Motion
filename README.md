@@ -116,7 +116,7 @@ Fast-Video-Master-Motion/
 │   ├── motion/prints/                 renderizador de prints e gráficos
 │   ├── motion/checagem/               renderizador de checagem de fatos
 │   ├── motion/arte/                   renderizador de arte pronta (cartazes e recortes)
-│   ├── motion/explainer/              renderizador de gráficos animados (13 tipos de cena) e demonstração
+│   ├── motion/explainer/              renderizador de gráficos animados e prints (18 tipos de cena) e demonstração
 │   ├── mapa/                          template do mapa-múndi
 │   └── criativo/                      leitor de site e renderizador de anúncio
 ├── projetos/                          um projeto por vídeo, organizado por assunto
@@ -140,7 +140,7 @@ geradas, o conector do Higgsfield. Montagem do ambiente: [docs/ambiente.md](docs
 | Item | Situação |
 |---|---|
 | Bonecos Palito | em produção: 2 vídeos entregues |
-| Motion Stories | em produção: 4 vídeos entregues (cenas geradas, prints, checagem, arte pronta); modo explainer pronto, com demonstração |
+| Motion Stories | em produção: 6 vídeos entregues (cenas geradas, prints, checagem, arte pronta, explainer com cenas geradas, explainer com prints) |
 | Histórias com Mapas | template aprovado em teste; falta o primeiro vídeo próprio |
 | Criativos Comerciais | em produção: 1 anúncio entregue em 2 idiomas |
 | Aprovação de textos | ferramenta pronta; ligada ao renderizador de Criativos |

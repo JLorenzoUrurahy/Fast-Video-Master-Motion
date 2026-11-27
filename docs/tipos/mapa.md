@@ -4,23 +4,58 @@ Mapa-múndi escuro (Mercator) com países acendendo em neon e bandeira, emojis c
 cards e selos, tintas de fundo por bloco e legenda karaokê grande. Renderizado aqui, **sem
 crédito do Higgsfield**. Serve para geopolítica, rotas, "onde isso acontece".
 
-Estado: o template foi aprovado pelo João num teste ("FICOU INCRÍVEL") feito com o áudio de
-outro criador, que por isso **nunca foi publicado**. Ainda não há vídeo próprio entregue
-neste tipo.
+Estado: primeiro vídeo próprio produzido em 25/11/2026
+(`projetos/2026-11-25_geopolitica-tres-dias-cinco-sinais/`). O teste original, com o
+áudio de outro criador, nunca foi publicado; as cenas dele ficaram em
+`tipos/mapa/exemplo-apagao/cenas.js` só como exemplo de formato.
+
+## Como funciona desde 25/11: tudo o que muda está no `cenas.js`
+
+O `index.html` não é mais editado por vídeo. Ele carrega `data.js` (mapa e legendas,
+gerado pelo `prep.js`), `textos.js` (textos aprovados) e o `cenas.js` do projeto:
+
+| No `cenas.js` | O que é |
+|---|---|
+| `DUR` | duração da narração |
+| `CAM` | câmera: `[tempo, longitude, latitude, zoom]`; zoom 1 mostra 200 graus de largura |
+| `HL` | países acesos: `[grupo, início, fim, cor]` (`c` ciano, `r` vermelho, `y` amarelo, `g` verde) |
+| `LINHAS` | linha curva entre dois pontos: `[início, fim, lon1, lat1, lon2, lat2, cor, curva]` |
+| `CLIPES` | cartão com clipe (quadros em `clips/<pasta>/`): `[início, fim, pasta, quadros, y, largura, altura, velocidade, etiqueta]`; a etiqueta padrão é "Ilustração · IA" |
+| `ITENS` | etiquetas e ícones, montados com `T` (etiqueta), `Ti` (título), `Em` (emoji), `Pin` (ponto no mapa com nome), `Num` (número em bolinha) e `row` |
+| `TINT` | tinta de fundo por trecho |
+
+- Texto de tela entra com `tx('bloco.N')`, que busca a linha aprovada no `textos.js`.
+  Nome de lugar no `Pin` é anotação do mapa.
+- Palco de 720x1280; o `render.js` grava em 1080x1920. A legenda da fala é a do próprio
+  template (karaokê, a partir de y 920): etiquetas ficam entre y 150 e y 870.
+- Por vídeo, na pasta acima do `build/`: `words.json`, `grupos.json` (países dos
+  destaques, por código ISO numérico), `palavras.json` (palavras amarelas e vermelhas da
+  legenda) e `trocas.json` (forma falada para a escrita, na legenda).
+- Clipe do Higgsfield vira quadros com
+  `ffmpeg -i clipe.mp4 -vf "fps=30,scale=900:675:force_original_aspect_ratio=increase,crop=900:675" clips/<pasta>/f%05d.jpg`.
+  Cena gerada por IA leva sempre a etiqueta na tela e o aviso na legenda do post, e não
+  encena morte nem pessoa real.
+- Roteiro de cada parada: a câmera voa até o lugar, o `Pin` aparece, e só então o
+  cartão do clipe entra por cima, com as etiquetas embaixo.
+
+```bash
+B=projetos/<id>/midia/work/build                 # fora do git
+cp tipos/mapa/{index.html,prep.js,render.js} projetos/<id>/pt/{cenas.js,textos.js} $B/
+cd $B && node prep.js && node render.js previa 5 20 40        # quadros em ../prev
+for k in 0 1 2 3; do node render.js $k 4 & done; wait         # quadros em ../frames
+```
 
 ## Arquivos do template (`tipos/mapa/`)
 
 ✅ **09/11: os arquivos chegaram** e estão versionados aqui, primeiro exatamente como o
 João enviou e depois com dois ajustes cirúrgicos (descritos abaixo).
 
-- `index.html` — template + roteiro de cenas do teste (câmera `CAM`, destaques `HL`,
-  elementos `IT`, tintas `TINT`). Para um vídeo novo, reescrever só esses 4 blocos.
+- `index.html` — o template. Não se edita por vídeo: as cenas vêm do `cenas.js` do projeto.
 - `prep.js` — projeta o mapa (world-atlas 50m) e monta legendas a partir de `words.json`
   (palavra + início/fim). Tem correções de transcrição e listas de palavras amarelas/
   vermelhas — ajustar por vídeo.
 - `render.js` — Playwright renderiza frame a frame (2 workers:
   `node render.js 0 2 & node render.js 1 2`). Ajustar duração em `N`.
-- `preview.js` — `node preview.js 5 20 40` gera prints de tempos específicos para conferir.
 - `tr.py` — transcrição com faster-whisper (word timestamps). **Desnecessário** quando a
   voz vem do ElevenLabs com timestamps (confirmado funcionando em 09/11). Mantido só como
   plano B.
