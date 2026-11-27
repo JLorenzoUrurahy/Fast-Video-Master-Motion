@@ -12,5 +12,9 @@ Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.
 | 6 | 2026-11-15 | HATI | Criativo institucional | Criativos Comerciais | — | pt | 50,2 s | 3 · Vagner |
 | 7 | 2026-11-15 | HATI | Criativo institucional | Criativos Comerciais | — | en | 51,1 s | Brian (americana, fora do rodízio) |
 | 8 | 2026-11-20 | Geopolítica | Trump, Xi e Putin em Shenzhen: a nova Yalta? | Motion Stories · arte pronta | — | pt | 93,9 s | 1 · Lendário |
+| 9 | 2026-11-25 | Geopolítica | Três dias, cinco sinais | Histórias com Mapas · mapa com clipes do Higgsfield | 10 | pt | 97,0 s | 2 · Beto |
+| 10 | 2026-11-25 | Drones | Um ataque de drone por dia, aqui do lado | Motion Stories · explainer com cenas geradas | 3 | pt | 86,4 s | 3 · Vagner |
+| 11 | 2026-11-27 | Games | GTA 6 virou feminista? | Motion Stories · explainer com prints | 8 | pt | 77,7 s | 1 · Lendário |
+| 12 | 2026-11-27 | Frixzer | 5 motivos para usar o Frixzer | Criativos Comerciais · app (lista de motivos) | — | pt | 41,0 s | 2 · Beto |
 
-Vídeos no rodízio de vozes: 7. Última voz do rodízio: **1 · Lendário**.
+Vídeos no rodízio de vozes: 11. Última voz do rodízio: **2 · Beto**.

@@ -204,7 +204,16 @@ window.CENAS = [
   exportado do `textos.json` aprovado. **Todo texto de tela vem de lá**, inclusive rótulos
   e valores de gráfico: eles entram como linhas de tela do bloco, para o João aprovar.
 - Toda cena aceita `chip` (etiqueta no alto), `titulo`, `fonte` (linha pequena de fonte),
-  `fundo` (imagem escurecida atrás) e `selo` (carimbo: `{txt, cor, q, x, y, rot}`).
+  `fundo` (imagem escurecida atrás), `selo` (carimbo: `{txt, cor, q, x, y, rot}`) e
+  `ia: true`, que põe a etiqueta "Ilustração · IA" no alto à direita. Com `fundo`, `borra`
+  (px) desfoca a imagem e `escuro` (0 a 1) regula o quanto ela some: use os dois quando o
+  fundo é um print com texto, para não brigar com a frase. Cena com imagem ou
+  clipe gerado por IA leva sempre essa etiqueta.
+- O `textos.js` carrega antes do `cenas.js`, então `tx('bloco.N')` já funciona na carga do
+  arquivo. Serve para partir uma linha aprovada em duas (`linhas` de uma `frase`) sem
+  reescrever o texto.
+- Clipe gerado (24 fps) vira sequência de quadros a 30 fps já no tempo da cena: `setpts` para
+  esticar e `minterpolate` para a câmera lenta ficar suave, em vez de baixar o `fps` da cena.
 
 ## Catálogo de cenas
 
@@ -223,8 +232,17 @@ window.CENAS = [
 | `linha_tempo` | até cinco datas numa linha que desce | `pontos[{d, t}]` | cronologia |
 | `fluxo` | origem, dois ou três meios e destino, com pulsos de luz | `origem`, `meios[]`, `destino` | como uma coisa leva à outra |
 | `citacao` | cartão de papel com a frase e um trecho grifado | `texto`, `grifo`, `autor` | Lei 2 (resposta que vira print) |
+| `print` | um ou mais prints inteiros, sem corte, numa moldura; trocam em corte a cada `q[i]` | `img` ou `imgs[]`, `etiqueta` (no canto), `legenda` (tarja) e `ql` (quando ela entra), `rot` | meme, post, tuíte que o vídeo comenta |
+| `feed` | prints empilhados que rolam como feed de rede social e param no último em `q[0]` | `imgs[]`, `legenda`, `ql`, `larg` | "aí você abre o Instagram e..." |
+| `mural` | pilha de prints que caem um a um, inclinados | `imgs[]`, `pos[[fx, fy, rot]]`, `max`, `legenda`, `ql` | "todo mundo postando a mesma coisa" |
+| `chamada` | telefone tocando, com balão de fala; em `q[2]` o aparelho é arremessado para fora | `nome`, `fala` | piada de ligação, notificação insistente |
+| `estrelas` | texto grande e estrelas que acendem uma a uma em `q[1]` | `texto`, `estrelas` (a quantidade vem do tamanho do texto), `passo` | nota, nível, fecho |
 
 ## Regras do modo
+
+- **Print de terceiro é assunto, não cenário.** Meme, post e tuíte entram pelas cenas `print`,
+  `feed` e `mural`, inteiros e dentro de moldura, com `etiqueta` dizendo o que são ("meme",
+  "montagem"). Quais prints entram é decisão do João, perguntada antes ([regras](../regras.md)).
 
 - **Número é da fonte.** Gráfico e contador só mostram valor conferido na etapa de fatos.
   Dado inventado para ilustrar leva `ilustrativo: true` e a etiqueta fica na tela.
