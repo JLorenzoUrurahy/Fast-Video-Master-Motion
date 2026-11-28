@@ -1,66 +1,71 @@
-# Textos para aprovação — Tecnologia — O que o Musk disse de verdade (checagem da linha do tempo 2026–2036) (pt)
+# Textos para aprovação — Tecnologia — A previsão de Elon Musk para os próximos 10 anos (post do João) (pt)
 
-Lei: **10 · Clareza cirúrgica** (técnica) — linha do tempo viral bagunçada: o vídeo organiza em três caixas (disse, esticado, sem fonte) e fecha com o placar de prazos. Grupo técnica, que o ritmo pede depois da Lei 8
-Estado: **rascunho**
-Duração estimada da fala: **~84 s** (201 palavras)
+Lei: **10 · Clareza cirúrgica** (técnica) — linha do tempo ano a ano
+Estado: **aprovado** (integra, 2026-11-28)
+Duração estimada da fala: **~59 s** (142 palavras)
 
-**1 · gancho** (~7 s)
-- Fala: A linha do tempo do Musk tá em todo lugar. Só que nem tudo ali ele disse.
-- Tela 1: A LINHA DO TEMPO DO MUSK
-- Tela 2: NEM TUDO ELE DISSE
+**1 · capa** (~4 s)
+- Fala: A previsão de Elon Musk para os próximos 10 anos.
+- Tela 1: A PREVISÃO DE ELON MUSK
+- Tela 2: PARA OS PRÓXIMOS 10 ANOS
 
-**2 · promessa** (~6 s)
-- Fala: Separei o que ele disse, o que foi esticado e o que ninguém acha.
-- Tela 1: DISSE
-- Tela 2: ESTICADO
-- Tela 3: NINGUÉM ACHA
+**2 · a2026** (~3 s)
+- Fala: 2026: IA mais inteligente que os humanos.
+- Tela 1: 2026
+- Tela 2: IA MAIS INTELIGENTE QUE OS HUMANOS
 
-**3 · disse** (~15 s)
-- Fala: Ele disse mesmo: IA mais esperta que qualquer pessoa até o fim de 2026. Fazendo qualquer trabalho digital até o fim de 2027. E o robô Optimus melhor que os melhores cirurgiões em três anos.
-- Tela 1: ELE DISSE
-- Tela 2: IA MAIS ESPERTA QUE QUALQUER PESSOA
-- Tela 3: QUALQUER TRABALHO DIGITAL
-- Tela 4: ROBÔ MELHOR QUE O MELHOR CIRURGIÃO
+**3 · a2027** (~3 s)
+- Fala: 2027: A IA assume todo o trabalho digital.
+- Tela 1: 2027
+- Tela 2: A IA ASSUME TODO O TRABALHO DIGITAL
 
-**4 · disse2** (~11 s)
-- Fala: Também disse: IA mais inteligente que a humanidade inteira junta em 2030 ou 2031. E mais de um bilhão de robôs humanoides daqui a dez anos.
-- Tela 1: MAIS QUE A HUMANIDADE JUNTA
-- Tela 2: +1 BILHÃO DE ROBÔS
+**4 · a2028** (~5 s)
+- Fala: 2028: Nenhum humano será capaz de superar a IA no desenvolvimento de software.
+- Tela 1: 2028
+- Tela 2: NENHUM HUMANO SERÁ CAPAZ DE SUPERAR A IA NO DESENVOLVIMENTO DE SOFTWARE
 
-**5 · esticado** (~11 s)
-- Fala: Agora, aqui o ano foi encaixado. Aposentadoria irrelevante, renda universal e trabalho opcional: ele falou em dez a vinte anos. Não em 2033, 2034 e 2035.
-- Tela 1: ANO ENCAIXADO
-- Tela 2: APOSENTADORIA IRRELEVANTE
-- Tela 3: RENDA UNIVERSAL
-- Tela 4: TRABALHO OPCIONAL
-- Tela 5: ELE DISSE: EM 10 A 20 ANOS
+**5 · a2029** (~4 s)
+- Fala: 2029: O Optimus vai superar os melhores cirurgiões do mundo.
+- Tela 1: 2029
+- Tela 2: O OPTIMUS VAI SUPERAR OS MELHORES CIRURGIÕES DO MUNDO
 
-**6 · inventado** (~9 s)
-- Fala: E dois eu não achei em fonte nenhuma. Ninguém supera a IA em software em 2028. E a economia dobrando em 2032.
-- Tela 1: SEM FONTE
-- Tela 2: SOFTWARE EM 2028
-- Tela 3: ECONOMIA DOBRA EM 2032
+**6 · a2030** (~5 s)
+- Fala: 2030: A IA vai superar a inteligência combinada de toda a humanidade.
+- Tela 1: 2030
+- Tela 2: A IA VAI SUPERAR A INTELIGÊNCIA COMBINADA DE TODA A HUMANIDADE
 
-**7 · virada** (~6 s)
-- Fala: Aí vem o detalhe que o carrossel não mostra: o histórico de prazos dele.
-- Tela 1: O QUE O CARROSSEL NÃO MOSTRA
+**7 · a2031** (~5 s)
+- Fala: 2031: Robôs humanoides vão ultrapassar 100 milhões de unidades em circulação.
+- Tela 1: 2031
+- Tela 2: ROBÔS HUMANOIDES VÃO ULTRAPASSAR 100 MILHÕES DE UNIDADES EM CIRCULAÇÃO
 
-**8 · historico** (~10 s)
-- Fala: Um milhão de robôs-táxi em 2020. Gente em Marte em 2024. Quem contou as previsões com data achou umas 16 a 20% cumpridas no prazo.
-- Tela 1: 1 MILHÃO DE ROBÔS-TÁXI EM 2020
-- Tela 2: GENTE EM MARTE EM 2024
-- Tela 3: 16 A 20% NO PRAZO
-- Tela 4: Fonte: levantamentos da Clearer Thinking e de outros auditores
+**8 · a2032** (~3 s)
+- Fala: 2032: A economia global dobra de tamanho.
+- Tela 1: 2032
+- Tela 2: A ECONOMIA GLOBAL DOBRA DE TAMANHO
 
-**9 · fecho** (~9 s)
-- Fala: Então salva a linha do tempo, mas não para de poupar pra aposentadoria. Qual dessas você acha que chega na data? Comenta.
-- Tela 1: NÃO PARE DE POUPAR
-- Tela 2: QUAL CHEGA NA DATA?
+**9 · a2033** (~3 s)
+- Fala: 2033: Economizar para a aposentadoria torna-se irrelevante.
+- Tela 1: 2033
+- Tela 2: ECONOMIZAR PARA A APOSENTADORIA TORNA-SE IRRELEVANTE
+
+**10 · a2034** (~6 s)
+- Fala: 2034: O fluxo de caixa será garantido sem a necessidade de trabalhar. Renda universal elevada.
+- Tela 1: 2034
+- Tela 2: O FLUXO DE CAIXA SERÁ GARANTIDO SEM A NECESSIDADE DE TRABALHAR. RENDA UNIVERSAL ELEVADA
+
+**11 · a2035** (~5 s)
+- Fala: 2035: Trabalhar se torna uma escolha e apenas quem quiser vai trabalhar.
+- Tela 1: 2035
+- Tela 2: TRABALHAR SE TORNA UMA ESCOLHA E APENAS QUEM QUISER VAI TRABALHAR
+
+**12 · a2036** (~12 s)
+- Fala: 2036: 1 bilhão de robôs humanoides, cuja produção de trabalho sozinha ultrapassa toda a força de trabalho humana, marcando o que Elon Musk chama de uma era de abundância extraordinária.
+- Tela 1: 2036
+- Tela 2: 1 BILHÃO DE ROBÔS HUMANOIDES, CUJA PRODUÇÃO DE TRABALHO SOZINHA ULTRAPASSA TODA A FORÇA DE TRABALHO HUMANA, MARCANDO O QUE ELON MUSK CHAMA DE UMA ERA DE ABUNDÂNCIA EXTRAORDINÁRIA
 
 **Ganchos (aberturas para escolher)**
-- 1 · contra a corrente · em uso: A linha do tempo do Musk tá em todo lugar. Só que nem tudo ali ele disse. | Tela: NEM TUDO ELE DISSE (o público já viu o carrossel; o vídeo promete separar o real do inventado)
-- 2 · número: Onze previsões do Musk até 2036. Só cinco ele disse com o ano certo. | Tela: SÓ 5 DE 11 COM O ANO CERTO (número concreto e verificável abre o laço)
-- 3 · bolso: O Musk disse para você parar de poupar para a aposentadoria. Calma. | Tela: PARAR DE POUPAR? CALMA (mexe com o dinheiro de quem assiste)
+- 1 · do post · em uso: A previsão de Elon Musk para os próximos 10 anos. | Tela: A PREVISÃO DE ELON MUSK (texto do post do João, sem mudança)
 
-Pronúncia (escrito → falado): 2026 → dois mil e vinte e seis; 2027 → dois mil e vinte e sete; 2028 → dois mil e vinte e oito; 2030 → dois mil e trinta; 2031 → dois mil e trinta e um; 2032 → dois mil e trinta e dois; 2033 → dois mil e trinta e três; 2034 → dois mil e trinta e quatro; 2035 → dois mil e trinta e cinco; 2020 → dois mil e vinte; 2024 → dois mil e vinte e quatro; 16 a 20% → dezesseis a vinte por cento; IA → I.A.; Optimus → Óptimus
+Pronúncia (escrito → falado): 2026 → Dois mil e vinte e seis; 2027 → Dois mil e vinte e sete; 2028 → Dois mil e vinte e oito; 2029 → Dois mil e vinte e nove; 2030 → Dois mil e trinta; 2031 → Dois mil e trinta e um; 2032 → Dois mil e trinta e dois; 2033 → Dois mil e trinta e três; 2034 → Dois mil e trinta e quatro; 2035 → Dois mil e trinta e cinco; 2036 → Dois mil e trinta e seis; 10 anos → dez anos; 100 milhões → cem milhões; 1 bilhão → Um bilhão; IA → I.A.; Optimus → Óptimus
 

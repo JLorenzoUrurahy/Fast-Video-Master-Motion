@@ -20,6 +20,11 @@ crédito do Higgsfield e o saldo não cobre, dizer isso na própria pergunta.
   ou cliente que não está lá não se inventa: pergunta-se.
 - Sem promessa de resultado ("risco zero", "o melhor do país").
 
+- **Post do próprio João vira vídeo como está.** Quando ele manda um post dele (carrossel,
+  texto) para virar vídeo, o texto não é reescrito nem checado: vira fala e tela do jeito que
+  está, e o texto conta como aprovado. Decidido por ele em 28/11/2026 ("eu não quero que mude
+  meu post... só faz").
+
 ## Material de terceiros
 
 - **Nunca usar voz, roteiro ou vídeo de outro criador** em vídeo para publicar. Só como

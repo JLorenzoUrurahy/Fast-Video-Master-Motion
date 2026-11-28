@@ -231,6 +231,7 @@ window.CENAS = [
 | `lista` | até seis itens | `itens[{t, ic}]` (`ic`: `n`, `ok`, `x`, `ponto`) | passo a passo, Lei 4 (diagnóstico) |
 | `linha_tempo` | até cinco datas numa linha que desce | `pontos[{d, t}]` | cronologia |
 | `fluxo` | origem, dois ou três meios e destino, com pulsos de luz | `origem`, `meios[]`, `destino` | como uma coisa leva à outra |
+| `ano` | linha do tempo ano a ano: o ano grande (conta a partir de `de`), os marcos (`pos` de `total`), o texto e a imagem emoldurada | `ano`, `texto`, `img`, `foco`, `alt` (altura máxima do texto) | previsões, cronologia longa |
 | `citacao` | cartão de papel com a frase e um trecho grifado | `texto`, `grifo`, `autor` | Lei 2 (resposta que vira print) |
 | `print` | um ou mais prints inteiros, sem corte, numa moldura; trocam em corte a cada `q[i]` | `img` ou `imgs[]`, `etiqueta` (no canto), `legenda` (tarja) e `ql` (quando ela entra), `rot` | meme, post, tuíte que o vídeo comenta |
 | `feed` | prints empilhados que rolam como feed de rede social e param no último em `q[0]` | `imgs[]`, `legenda`, `ql`, `larg` | "aí você abre o Instagram e..." |

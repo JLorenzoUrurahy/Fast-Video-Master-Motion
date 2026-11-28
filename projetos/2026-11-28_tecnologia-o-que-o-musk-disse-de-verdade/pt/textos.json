@@ -1,56 +1,67 @@
 {
- "titulo": "Tecnologia — O que o Musk disse de verdade (checagem da linha do tempo 2026–2036)",
+ "titulo": "Tecnologia — A previsão de Elon Musk para os próximos 10 anos (post do João)",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-28"
+ },
  "trocas": [
   {
    "escrito": "2026",
-   "falado": "dois mil e vinte e seis"
+   "falado": "Dois mil e vinte e seis"
   },
   {
    "escrito": "2027",
-   "falado": "dois mil e vinte e sete"
+   "falado": "Dois mil e vinte e sete"
   },
   {
    "escrito": "2028",
-   "falado": "dois mil e vinte e oito"
+   "falado": "Dois mil e vinte e oito"
+  },
+  {
+   "escrito": "2029",
+   "falado": "Dois mil e vinte e nove"
   },
   {
    "escrito": "2030",
-   "falado": "dois mil e trinta"
+   "falado": "Dois mil e trinta"
   },
   {
    "escrito": "2031",
-   "falado": "dois mil e trinta e um"
+   "falado": "Dois mil e trinta e um"
   },
   {
    "escrito": "2032",
-   "falado": "dois mil e trinta e dois"
+   "falado": "Dois mil e trinta e dois"
   },
   {
    "escrito": "2033",
-   "falado": "dois mil e trinta e três"
+   "falado": "Dois mil e trinta e três"
   },
   {
    "escrito": "2034",
-   "falado": "dois mil e trinta e quatro"
+   "falado": "Dois mil e trinta e quatro"
   },
   {
    "escrito": "2035",
-   "falado": "dois mil e trinta e cinco"
+   "falado": "Dois mil e trinta e cinco"
   },
   {
-   "escrito": "2020",
-   "falado": "dois mil e vinte"
+   "escrito": "2036",
+   "falado": "Dois mil e trinta e seis"
   },
   {
-   "escrito": "2024",
-   "falado": "dois mil e vinte e quatro"
+   "escrito": "10 anos",
+   "falado": "dez anos"
   },
   {
-   "escrito": "16 a 20%",
-   "falado": "dezesseis a vinte por cento"
+   "escrito": "100 milhões",
+   "falado": "cem milhões"
+  },
+  {
+   "escrito": "1 bilhão",
+   "falado": "Um bilhão"
   },
   {
    "escrito": "IA",
@@ -63,151 +74,136 @@
  ],
  "blocos": [
   {
-   "id": "gancho",
-   "tom": "playful, intrigued, leaning in",
-   "fala": "A linha do tempo do Musk tá em todo lugar. Só que nem tudo ali ele disse.",
+   "id": "capa",
+   "tom": "intrigued, leaning in",
+   "fala": "A previsão de Elon Musk para os próximos 10 anos.",
    "tela": [
-    "A LINHA DO TEMPO DO MUSK",
-    "NEM TUDO ELE DISSE"
+    "A PREVISÃO DE ELON MUSK",
+    "PARA OS PRÓXIMOS 10 ANOS"
    ]
   },
   {
-   "id": "promessa",
+   "id": "a2026",
    "tom": "",
-   "fala": "Separei o que ele disse, o que foi esticado e o que ninguém acha.",
+   "fala": "2026: IA mais inteligente que os humanos.",
    "tela": [
-    "DISSE",
-    "ESTICADO",
-    "NINGUÉM ACHA"
+    "2026",
+    "IA MAIS INTELIGENTE QUE OS HUMANOS"
    ]
   },
   {
-   "id": "disse",
-   "tom": "quick, matter-of-fact",
-   "fala": "Ele disse mesmo: IA mais esperta que qualquer pessoa até o fim de 2026. Fazendo qualquer trabalho digital até o fim de 2027. E o robô Optimus melhor que os melhores cirurgiões em três anos.",
-   "tela": [
-    "ELE DISSE",
-    "IA MAIS ESPERTA QUE QUALQUER PESSOA",
-    "QUALQUER TRABALHO DIGITAL",
-    "ROBÔ MELHOR QUE O MELHOR CIRURGIÃO"
-   ]
-  },
-  {
-   "id": "disse2",
-   "tom": "quick, matter-of-fact",
-   "fala": "Também disse: IA mais inteligente que a humanidade inteira junta em 2030 ou 2031. E mais de um bilhão de robôs humanoides daqui a dez anos.",
-   "tela": [
-    "MAIS QUE A HUMANIDADE JUNTA",
-    "+1 BILHÃO DE ROBÔS"
-   ]
-  },
-  {
-   "id": "esticado",
-   "tom": "wry",
-   "fala": "Agora, aqui o ano foi encaixado. Aposentadoria irrelevante, renda universal e trabalho opcional: ele falou em dez a vinte anos. Não em 2033, 2034 e 2035.",
-   "tela": [
-    "ANO ENCAIXADO",
-    "APOSENTADORIA IRRELEVANTE",
-    "RENDA UNIVERSAL",
-    "TRABALHO OPCIONAL",
-    "ELE DISSE: EM 10 A 20 ANOS"
-   ]
-  },
-  {
-   "id": "inventado",
+   "id": "a2027",
    "tom": "",
-   "fala": "E dois eu não achei em fonte nenhuma. Ninguém supera a IA em software em 2028. E a economia dobrando em 2032.",
+   "fala": "2027: A IA assume todo o trabalho digital.",
    "tela": [
-    "SEM FONTE",
-    "SOFTWARE EM 2028",
-    "ECONOMIA DOBRA EM 2032"
+    "2027",
+    "A IA ASSUME TODO O TRABALHO DIGITAL"
    ]
   },
   {
-   "id": "virada",
-   "tom": "leaning in, a bit dramatic",
-   "fala": "Aí vem o detalhe que o carrossel não mostra: o histórico de prazos dele.",
+   "id": "a2028",
+   "tom": "",
+   "fala": "2028: Nenhum humano será capaz de superar a IA no desenvolvimento de software.",
    "tela": [
-    "O QUE O CARROSSEL NÃO MOSTRA"
+    "2028",
+    "NENHUM HUMANO SERÁ CAPAZ DE SUPERAR A IA NO DESENVOLVIMENTO DE SOFTWARE"
    ]
   },
   {
-   "id": "historico",
-   "tom": "deadpan",
-   "fala": "Um milhão de robôs-táxi em 2020. Gente em Marte em 2024. Quem contou as previsões com data achou umas 16 a 20% cumpridas no prazo.",
+   "id": "a2029",
+   "tom": "",
+   "fala": "2029: O Optimus vai superar os melhores cirurgiões do mundo.",
    "tela": [
-    "1 MILHÃO DE ROBÔS-TÁXI EM 2020",
-    "GENTE EM MARTE EM 2024",
-    "16 A 20% NO PRAZO",
-    "Fonte: levantamentos da Clearer Thinking e de outros auditores"
+    "2029",
+    "O OPTIMUS VAI SUPERAR OS MELHORES CIRURGIÕES DO MUNDO"
    ]
   },
   {
-   "id": "fecho",
-   "tom": "warm, inviting, a little sly",
-   "fala": "Então salva a linha do tempo, mas não para de poupar pra aposentadoria. Qual dessas você acha que chega na data? Comenta.",
+   "id": "a2030",
+   "tom": "",
+   "fala": "2030: A IA vai superar a inteligência combinada de toda a humanidade.",
    "tela": [
-    "NÃO PARE DE POUPAR",
-    "QUAL CHEGA NA DATA?"
+    "2030",
+    "A IA VAI SUPERAR A INTELIGÊNCIA COMBINADA DE TODA A HUMANIDADE"
+   ]
+  },
+  {
+   "id": "a2031",
+   "tom": "",
+   "fala": "2031: Robôs humanoides vão ultrapassar 100 milhões de unidades em circulação.",
+   "tela": [
+    "2031",
+    "ROBÔS HUMANOIDES VÃO ULTRAPASSAR 100 MILHÕES DE UNIDADES EM CIRCULAÇÃO"
+   ]
+  },
+  {
+   "id": "a2032",
+   "tom": "",
+   "fala": "2032: A economia global dobra de tamanho.",
+   "tela": [
+    "2032",
+    "A ECONOMIA GLOBAL DOBRA DE TAMANHO"
+   ]
+  },
+  {
+   "id": "a2033",
+   "tom": "",
+   "fala": "2033: Economizar para a aposentadoria torna-se irrelevante.",
+   "tela": [
+    "2033",
+    "ECONOMIZAR PARA A APOSENTADORIA TORNA-SE IRRELEVANTE"
+   ]
+  },
+  {
+   "id": "a2034",
+   "tom": "",
+   "fala": "2034: O fluxo de caixa será garantido sem a necessidade de trabalhar. Renda universal elevada.",
+   "tela": [
+    "2034",
+    "O FLUXO DE CAIXA SERÁ GARANTIDO SEM A NECESSIDADE DE TRABALHAR. RENDA UNIVERSAL ELEVADA"
+   ]
+  },
+  {
+   "id": "a2035",
+   "tom": "",
+   "fala": "2035: Trabalhar se torna uma escolha e apenas quem quiser vai trabalhar.",
+   "tela": [
+    "2035",
+    "TRABALHAR SE TORNA UMA ESCOLHA E APENAS QUEM QUISER VAI TRABALHAR"
+   ]
+  },
+  {
+   "id": "a2036",
+   "tom": "awed, then calm",
+   "fala": "2036: 1 bilhão de robôs humanoides, cuja produção de trabalho sozinha ultrapassa toda a força de trabalho humana, marcando o que Elon Musk chama de uma era de abundância extraordinária.",
+   "tela": [
+    "2036",
+    "1 BILHÃO DE ROBÔS HUMANOIDES, CUJA PRODUÇÃO DE TRABALHO SOZINHA ULTRAPASSA TODA A FORÇA DE TRABALHO HUMANA, MARCANDO O QUE ELON MUSK CHAMA DE UMA ERA DE ABUNDÂNCIA EXTRAORDINÁRIA"
    ]
   }
  ],
  "historico": [],
  "ganchos": [
   {
-   "tipo": "contra a corrente",
-   "fala": "A linha do tempo do Musk tá em todo lugar. Só que nem tudo ali ele disse.",
-   "tela": "NEM TUDO ELE DISSE",
-   "porque": "o público já viu o carrossel; o vídeo promete separar o real do inventado"
-  },
-  {
-   "tipo": "número",
-   "fala": "Onze previsões do Musk até 2036. Só cinco ele disse com o ano certo.",
-   "tela": "SÓ 5 DE 11 COM O ANO CERTO",
-   "porque": "número concreto e verificável abre o laço"
-  },
-  {
-   "tipo": "bolso",
-   "fala": "O Musk disse para você parar de poupar para a aposentadoria. Calma.",
-   "tela": "PARAR DE POUPAR? CALMA",
-   "porque": "mexe com o dinheiro de quem assiste"
+   "tipo": "do post",
+   "fala": "A previsão de Elon Musk para os próximos 10 anos.",
+   "tela": "A PREVISÃO DE ELON MUSK",
+   "porque": "texto do post do João, sem mudança"
   }
  ],
  "roteirizador": {
   "perfil": "joao",
   "lei": {
    "n": 10,
-   "porque": "linha do tempo viral bagunçada: o vídeo organiza em três caixas (disse, esticado, sem fonte) e fecha com o placar de prazos. Grupo técnica, que o ritmo pede depois da Lei 8"
+   "porque": "linha do tempo ano a ano"
   },
-  "alternativas": [
-   {
-    "n": 3,
-    "porque": "\"a previsão mais certa do Musk é o atraso\", abrindo pelo histórico de prazos"
-   },
-   {
-    "n": 5,
-    "porque": "focar só no conselho de parar de poupar para a aposentadoria"
-   }
-  ],
   "fonte": [
    {
-    "tipo": "carrossel enviado pelo João (5 prints)",
-    "ref": "só como pauta; nenhum texto ou imagem dele entra no vídeo"
-   },
-   {
-    "tipo": "pesquisa",
-    "ref": "imprensa de jan a nov/2026; lista em projeto.json"
+    "tipo": "post do João (5 slides)",
+    "ref": "texto usado sem mudança, a pedido dele (28/11)"
    }
   ],
-  "ideia": "A linha do tempo viral mistura frase real do Musk com ano encaixado e frase sem fonte; e mesmo a parte real precisa ser lida com o histórico de prazos dele.",
-  "promessa": "Separar o que ele disse, o que foi esticado e o que ninguém acha.",
-  "laco": "\"Nem tudo saiu da boca dele\" fecha nos blocos esticado e inventado.",
-  "virada": "O histórico de prazos: uns 16 a 20% cumpridos na data.",
-  "tom": "leve, de conversa",
-  "sobras": [
-   "Optimus em produção: cerca de mil unidades estimadas em 2026, sem número oficial",
-   "Rodney Brooks: nenhum humanoide chega a 1% da produtividade humana",
-   "Gary Marcus ofereceu aposta de um milhão contra a previsão dos cirurgiões"
-  ]
+  "ideia": "As previsões de Musk de 2026 a 2036, como no post.",
+  "tom": "o do post"
  }
 }

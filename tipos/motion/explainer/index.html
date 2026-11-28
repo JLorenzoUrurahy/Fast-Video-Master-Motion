@@ -67,6 +67,10 @@ svg{position:absolute;overflow:visible}
 .tel .nm{position:absolute;left:0;right:0;top:54%;text-align:center;font-weight:900;text-transform:uppercase;white-space:nowrap}
 .tel .bt{position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:space-around;padding:0 80px}.tel .bt span{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center}.tel .bt svg{position:static;width:56%;height:56%}
 .bal{white-space:nowrap;font-weight:900;text-transform:uppercase;background:var(--tx);color:var(--tinta);padding:22px 32px 17px;border-radius:28px 28px 28px 6px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+/* ano (linha do tempo ano a ano) */
+.ano .an{left:60px;font-weight:900;font-size:250px;line-height:.86;letter-spacing:-.04em;color:var(--cor);font-variant-numeric:tabular-nums}
+.ano .tl{left:60px;width:960px;height:10px}.ano .tl i{position:absolute;top:0;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}.ano .tl i.on{background:var(--cor)}.ano .tl b{position:absolute;top:4px;height:2px;background:rgba(255,255,255,.12)}
+.ano .at{left:60px;width:960px;font-weight:900;text-transform:uppercase;line-height:1.08}
 /* grade */
 .tile{border-radius:18px;background:var(--sup);box-shadow:0 0 0 2px var(--borda);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);text-align:center;padding:8px;line-height:1.1}
 /* grafico */
@@ -291,6 +295,22 @@ const TIPOS = {
       `<svg viewBox="0 0 24 24" width="${lado}" height="${lado}"><path d="${st}" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width=".8"/><path class="on" d="${st}" fill="var(--cor)"/></svg>`));
     const q1 = s.q && s.q[1] != null ? s.q[1] - s.t : Q(s, 0) + .8;
     return lt => { E(e, (lt - Q(s, 0)) / .36); R.forEach((r, i) => { const u = (lt - q1 - i * (s.passo || .17)) / .22; r.querySelector('.on').style.opacity = cl(u * 3); r.style.transform = `scale(${u > 0 ? 1 + .35 * Math.max(0, 1 - u) : 1})`; }); };
+  },
+  // ano: o ano grande (conta a partir de `de`), a linha do tempo com `pos` de `total` marcos, o texto e a imagem `img` numa moldura. q = [ano, texto, imagem]
+  ano(c, s, y0, y1) {
+    c.classList.add('ano'); const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .1 + i * .6) - s.t, U = [];
+    const an = add(c, 'a an', `top:${y0 - 10}px`, esc(tx(s.ano))), alvo = +tx(s.ano), de = s.de != null ? s.de : alvo;
+    const tot = s.total || 11, tl = add(c, 'a tl', `top:${y0 + 240}px;opacity:1`), D2 = [];
+    add(tl, '', '', '').outerHTML = `<b style="left:5px;width:950px"></b>`; for (let i = 0; i < tot; i++) { const d = document.createElement('i'); d.style.left = Math.round(i * 950 / (tot - 1)) + 'px'; if (i < (s.pos || 1) - 1) d.className = 'on'; tl.appendChild(d); D2.push(d); }
+    const cur = D2[(s.pos || 1) - 1], at = add(c, 'a at', `top:${y0 + 290}px`, esc(tx(s.texto)));
+    encolhe(at, () => at.offsetHeight <= (s.alt || (s.img ? 330 : 700)), [92, 84, 76, 70, 64, 58, 52, 47, 42, 38]);   // alt: altura maxima do texto
+    U.push(lt => { const p = (lt - q(0)) / .4; an.style.opacity = cl(p * 2.5); an.style.transform = `translateX(${(1 - eo(p)) * -60}px)`; if (de !== alvo) an.textContent = Math.round(lerp(de, alvo, eo((lt - q(0)) / .45)));
+      const k = eo((lt - q(0) - .15) / .35); cur.className = k > .5 ? 'on' : ''; cur.style.transform = `scale(${1 + 1.4 * Math.sin(Math.PI * cl((lt - q(0) - .15) / .5))})`; E(at, (lt - q(1)) / .4, 40); });
+    if (s.img) { const yy = y0 + 290 + at.offsetHeight + 40, h = Math.max(260, y1 - yy), m = IMG[s.img], k = cobre(m.w, m.h, W, h), fx = s.foco ? s.foco[0] : .5, fy = s.foco ? s.foco[1] : .5;
+      const qd = add(c, 'a qd', `left:${X0}px;top:${yy}px;width:${W}px;height:${h}px`), im = img(qd, s.img); im.style.width = m.w + 'px';
+      const ox = Math.min(0, Math.max(W - m.w * k, W / 2 - fx * m.w * k)), oy = Math.min(0, Math.max(h - m.h * k, h / 2 - fy * m.h * k)), dur = s.fim - s.t;
+      U.push(lt => { E(qd, (lt - q(2)) / .45, 60); const z = 1 + .06 * cl(lt / dur); im.style.transform = `translate(${ox - (W / 2 - ox) * (z - 1)}px,${oy - (h / 2 - oy) * (z - 1)}px) scale(${k * z})`; }); }
+    return lt => U.forEach(f => f(lt));
   },
   // grade: `n` ladrilhos iguais; em q[1] o de numero `fora` quebra o padrao
   grade(c, s, y0, y1) {

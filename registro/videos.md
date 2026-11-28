@@ -16,5 +16,6 @@ Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.
 | 10 | 2026-11-25 | Drones | Um ataque de drone por dia, aqui do lado | Motion Stories · explainer com cenas geradas | 3 | pt | 86,4 s | 3 · Vagner |
 | 11 | 2026-11-27 | Games | GTA 6 virou feminista? | Motion Stories · explainer com prints | 8 | pt | 77,7 s | 1 · Lendário |
 | 12 | 2026-11-27 | Frixzer | 5 motivos para usar o Frixzer | Criativos Comerciais · app (lista de motivos) | — | pt | 41,0 s | 2 · Beto |
+| 13 | 2026-11-28 | Tecnologia | A previsão de Elon Musk para os próximos 10 anos | Motion Stories · explainer | 10 | pt | 72,6 s | 3 · Vagner |
 
-Vídeos no rodízio de vozes: 11. Última voz do rodízio: **2 · Beto**.
+Vídeos no rodízio de vozes: 12. Última voz do rodízio: **3 · Vagner**.

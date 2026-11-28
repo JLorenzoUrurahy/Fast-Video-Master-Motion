@@ -1,13 +1,13 @@
 {
  "id": "2026-11-28_tecnologia-o-que-o-musk-disse-de-verdade",
- "titulo": "O que o Musk disse de verdade",
+ "titulo": "A previsão de Elon Musk para os próximos 10 anos",
  "tipo": "motion",
  "modo": "explainer",
  "assunto": "Tecnologia",
  "idiomas": [
   "pt"
  ],
- "estado": "textos",
+ "estado": "entregue",
  "criado": "2026-11-28",
  "formato": "9:16",
  "perfil": "joao",
@@ -16,60 +16,18 @@
   "nome": "Clareza cirúrgica",
   "grupo": "técnica"
  },
- "fontes": [
+ "fontes": [],
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
   {
-   "fato": "IA mais inteligente que qualquer humano até o fim de 2026, no máximo 2027; mais que a humanidade junta em 2030 ou 2031 (Davos, jan/2026)",
-   "urls": [
-    "https://euronews.com/2026/01/22/elon-musk-predicts-robot-majority-future-in-first-davos-appearance",
-    "https://aimagazine.com/news/elon-musk-on-ai-robotics-wef-davos-2026",
-    "https://www.wionews.com/photos/-ai-may-exceed-the-combined-intelligence-of-all-humans-by-2031-elon-musk-s-predictions-at-davos-2026-1769108048363"
-   ]
-  },
-  {
-   "fato": "IA fará qualquer trabalho digital em nível sobre-humano até o fim de 2027 (resposta no X)",
-   "urls": [
-    "https://www.digit.in/news/general/elon-musk-says-ai-can-become-superhuman-at-digital-tasks-by-next-year.html",
-    "https://kingy.ai/blog/elon-musk-ai-anything-digital-superhuman-2027/"
-   ]
-  },
-  {
-   "fato": "Optimus melhor que os melhores cirurgiões em três anos (podcast Moonshots, jan/2026)",
-   "urls": [
-    "https://www.fortune.com/2026/01/13/elon-musk-future-of-work-predictions-retirement-lifespan-robot-surgeons",
-    "https://garymarcus.substack.com/p/elon-musks-preposterous-and-possibly"
-   ]
-  },
-  {
-   "fato": "Aposentadoria irrelevante e trabalho opcional em 10 a 20 anos; renda universal elevada sem data",
-   "urls": [
-    "https://www.fastcompany.com/91473172/elon-musk-thinks-you-shouldnt-save-for-retirement",
-    "https://www.thestreet.com/retirement/elon-musk-retirement-advice-experts"
-   ]
-  },
-  {
-   "fato": "Mais de um bilhão de robôs humanoides em dez anos (G20, set/2026)",
-   "urls": [
-    "https://www.improvethenews.org/story/2026/musk-predicts-billion-humanoid-robots-within-a-decade",
-    "https://tech.yahoo.com/ai/articles/elon-musk-says-robots-could-214204534.html"
-   ]
-  },
-  {
-   "fato": "Sem fonte confiável: ninguém supera a IA em software em 2028; economia global dobra em 2032",
-   "urls": [
-    "https://futureofbusiness.substack.com/p/elon-predicts-the-next-10-years-is"
-   ]
-  },
-  {
-   "fato": "Histórico: 1 milhão de robôs-táxi em 2020, humanos em Marte em 2024; 16 a 20% das previsões com data cumpridas no prazo",
-   "urls": [
-    "https://tech.yahoo.com/science/articles/ai-just-scored-elon-musk-163214400.html",
-    "https://www.fool.com/investing/2026/07/31/elon-musk-has-missed-his-own-robotaxi-timelines-fo/",
-    "https://www.geekextreme.com/elon-musk-self-driving-car-predictions/"
-   ]
+   "idioma": "pt",
+   "duracao": "72,6 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-11-28"
   }
  ],
- "voz": {},
- "entregas": [],
- "janela": "declarações de jan a nov/2026; pesquisa por extratos de busca em 28/11/2026",
- "pauta": "carrossel de terceiro enviado pelo João (5 prints); usado só como pauta, nada dele entra no vídeo"
+ "pauta": "post do próprio João (5 slides); texto e imagens usados como estão, sem checagem, a pedido dele em 28/11"
 }
