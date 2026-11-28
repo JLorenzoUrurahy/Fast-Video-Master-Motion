@@ -1,0 +1,209 @@
+{
+ "titulo": "Tecnologia — A previsão de Elon Musk para os próximos 10 anos (post do João)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-28"
+ },
+ "trocas": [
+  {
+   "escrito": "2026",
+   "falado": "Dois mil e vinte e seis"
+  },
+  {
+   "escrito": "2027",
+   "falado": "Dois mil e vinte e sete"
+  },
+  {
+   "escrito": "2028",
+   "falado": "Dois mil e vinte e oito"
+  },
+  {
+   "escrito": "2029",
+   "falado": "Dois mil e vinte e nove"
+  },
+  {
+   "escrito": "2030",
+   "falado": "Dois mil e trinta"
+  },
+  {
+   "escrito": "2031",
+   "falado": "Dois mil e trinta e um"
+  },
+  {
+   "escrito": "2032",
+   "falado": "Dois mil e trinta e dois"
+  },
+  {
+   "escrito": "2033",
+   "falado": "Dois mil e trinta e três"
+  },
+  {
+   "escrito": "2034",
+   "falado": "Dois mil e trinta e quatro"
+  },
+  {
+   "escrito": "2035",
+   "falado": "Dois mil e trinta e cinco"
+  },
+  {
+   "escrito": "2036",
+   "falado": "Dois mil e trinta e seis"
+  },
+  {
+   "escrito": "10 anos",
+   "falado": "dez anos"
+  },
+  {
+   "escrito": "100 milhões",
+   "falado": "cem milhões"
+  },
+  {
+   "escrito": "1 bilhão",
+   "falado": "Um bilhão"
+  },
+  {
+   "escrito": "IA",
+   "falado": "I.A."
+  },
+  {
+   "escrito": "Optimus",
+   "falado": "Óptimus"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "capa",
+   "tom": "intrigued, leaning in",
+   "fala": "A previsão de Elon Musk para os próximos 10 anos.",
+   "tela": [
+    "A PREVISÃO DE ELON MUSK",
+    "PARA OS PRÓXIMOS 10 ANOS"
+   ]
+  },
+  {
+   "id": "a2026",
+   "tom": "",
+   "fala": "2026: IA mais inteligente que os humanos.",
+   "tela": [
+    "2026",
+    "IA MAIS INTELIGENTE QUE OS HUMANOS"
+   ]
+  },
+  {
+   "id": "a2027",
+   "tom": "",
+   "fala": "2027: A IA assume todo o trabalho digital.",
+   "tela": [
+    "2027",
+    "A IA ASSUME TODO O TRABALHO DIGITAL"
+   ]
+  },
+  {
+   "id": "a2028",
+   "tom": "",
+   "fala": "2028: Nenhum humano será capaz de superar a IA no desenvolvimento de software.",
+   "tela": [
+    "2028",
+    "NENHUM HUMANO SERÁ CAPAZ DE SUPERAR A IA NO DESENVOLVIMENTO DE SOFTWARE"
+   ]
+  },
+  {
+   "id": "a2029",
+   "tom": "",
+   "fala": "2029: O Optimus vai superar os melhores cirurgiões do mundo.",
+   "tela": [
+    "2029",
+    "O OPTIMUS VAI SUPERAR OS MELHORES CIRURGIÕES DO MUNDO"
+   ]
+  },
+  {
+   "id": "a2030",
+   "tom": "",
+   "fala": "2030: A IA vai superar a inteligência combinada de toda a humanidade.",
+   "tela": [
+    "2030",
+    "A IA VAI SUPERAR A INTELIGÊNCIA COMBINADA DE TODA A HUMANIDADE"
+   ]
+  },
+  {
+   "id": "a2031",
+   "tom": "",
+   "fala": "2031: Robôs humanoides vão ultrapassar 100 milhões de unidades em circulação.",
+   "tela": [
+    "2031",
+    "ROBÔS HUMANOIDES VÃO ULTRAPASSAR 100 MILHÕES DE UNIDADES EM CIRCULAÇÃO"
+   ]
+  },
+  {
+   "id": "a2032",
+   "tom": "",
+   "fala": "2032: A economia global dobra de tamanho.",
+   "tela": [
+    "2032",
+    "A ECONOMIA GLOBAL DOBRA DE TAMANHO"
+   ]
+  },
+  {
+   "id": "a2033",
+   "tom": "",
+   "fala": "2033: Economizar para a aposentadoria torna-se irrelevante.",
+   "tela": [
+    "2033",
+    "ECONOMIZAR PARA A APOSENTADORIA TORNA-SE IRRELEVANTE"
+   ]
+  },
+  {
+   "id": "a2034",
+   "tom": "",
+   "fala": "2034: O fluxo de caixa será garantido sem a necessidade de trabalhar. Renda universal elevada.",
+   "tela": [
+    "2034",
+    "O FLUXO DE CAIXA SERÁ GARANTIDO SEM A NECESSIDADE DE TRABALHAR. RENDA UNIVERSAL ELEVADA"
+   ]
+  },
+  {
+   "id": "a2035",
+   "tom": "",
+   "fala": "2035: Trabalhar se torna uma escolha e apenas quem quiser vai trabalhar.",
+   "tela": [
+    "2035",
+    "TRABALHAR SE TORNA UMA ESCOLHA E APENAS QUEM QUISER VAI TRABALHAR"
+   ]
+  },
+  {
+   "id": "a2036",
+   "tom": "awed, then calm",
+   "fala": "2036: 1 bilhão de robôs humanoides, cuja produção de trabalho sozinha ultrapassa toda a força de trabalho humana, marcando o que Elon Musk chama de uma era de abundância extraordinária.",
+   "tela": [
+    "2036",
+    "1 BILHÃO DE ROBÔS HUMANOIDES, CUJA PRODUÇÃO DE TRABALHO SOZINHA ULTRAPASSA TODA A FORÇA DE TRABALHO HUMANA, MARCANDO O QUE ELON MUSK CHAMA DE UMA ERA DE ABUNDÂNCIA EXTRAORDINÁRIA"
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "do post",
+   "fala": "A previsão de Elon Musk para os próximos 10 anos.",
+   "tela": "A PREVISÃO DE ELON MUSK",
+   "porque": "texto do post do João, sem mudança"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "joao",
+  "lei": {
+   "n": 10,
+   "porque": "linha do tempo ano a ano"
+  },
+  "fonte": [
+   {
+    "tipo": "post do João (5 slides)",
+    "ref": "texto usado sem mudança, a pedido dele (28/11)"
+   }
+  ],
+  "ideia": "As previsões de Musk de 2026 a 2036, como no post.",
+  "tom": "o do post"
+ }
+}
