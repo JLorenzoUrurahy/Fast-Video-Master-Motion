@@ -1,0 +1,102 @@
+{
+ "titulo": "Frixzer — Cartões em dia (criativo 3 de 5, 30/11/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-30"
+ },
+ "trocas": [
+  {
+   "escrito": "14 dias",
+   "falado": "catorze dias"
+  },
+  {
+   "escrito": "frixzer.com.br",
+   "falado": "Fríkzer ponto com ponto bê erre"
+  },
+  {
+   "escrito": "Frixzer",
+   "falado": "Fríkzer"
+  },
+  {
+   "escrito": "230",
+   "falado": "duzentos e trinta"
+  },
+  {
+   "escrito": "3 vezes",
+   "falado": "três vezes"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "curious",
+   "fala": "Qual cartão usar hoje? O Frixzer responde.",
+   "tela": [
+    "Qual cartão usar hoje?",
+    "O Frixzer responde"
+   ]
+  },
+  {
+   "id": "passo1",
+   "tom": "calm, confident",
+   "fala": "Ele mostra o melhor cartão para comprar hoje, e o limite, a fatura e o vencimento de cada um.",
+   "tela": [
+    "Melhor cartão para hoje",
+    "Limite, fatura e vencimento"
+   ]
+  },
+  {
+   "id": "passo2",
+   "tom": "",
+   "fala": "E importe o PDF da fatura: o app confere se o total bate com o do banco.",
+   "tela": [
+    "A fatura que confere",
+    "Mostra a compra repetida"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "warm, inviting",
+   "fala": "Teste 14 dias grátis, sem cartão. Em frixzer.com.br.",
+   "tela": [
+    "14 dias grátis, sem cartão",
+    "Experimentar grátis",
+    "frixzer.com.br"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, confident, low",
+   "fala": "Frixzer. Finanças sem fricção.",
+   "tela": [
+    "Finanças sem fricção."
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "dor",
+   "fala": "Qual cartão usar hoje? O Frixzer responde.",
+   "tela": "Qual cartão usar hoje?",
+   "porque": "pergunta do dia a dia que a funcionalidade resolve"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "cliente",
+  "fonte": [
+   {
+    "tipo": "material oficial da TAIMATECH (zip de 27/11/2026)",
+    "ref": "textos-oficiais.md e telas reais do app"
+   },
+   {
+    "tipo": "site",
+    "ref": "https://frixzer.com.br/"
+   }
+  ],
+  "ideia": "Cartões em dia",
+  "tom": "o da marca: direto, do dia a dia, sem jargão de banco"
+ }
+}

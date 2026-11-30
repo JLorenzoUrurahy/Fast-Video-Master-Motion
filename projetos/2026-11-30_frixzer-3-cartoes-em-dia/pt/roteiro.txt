@@ -1,0 +1,9 @@
+[curious] Qual cartão usar hoje? O Fríkzer responde.
+
+[calm, confident] Ele mostra o melhor cartão para comprar hoje, e o limite, a fatura e o vencimento de cada um.
+
+E importe o PDF da fatura: o app confere se o total bate com o do banco.
+
+[warm, inviting] Teste catorze dias grátis, sem cartão. Em Fríkzer ponto com ponto bê erre.
+
+[calm, confident, low] Fríkzer. Finanças sem fricção.

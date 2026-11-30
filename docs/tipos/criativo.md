@@ -62,6 +62,9 @@ entregue: "5 motivos para usar o Frixzer" (27/11/2026). Arquivos em `tipos/criat
   `prepara.py palavras`, que agora troca expressões inteiras ("catorze dias" vira "14 dias").
 - Site que diz que o app de loja "está em testes" não leva "baixe na loja": a ação é a do
   botão do site.
+- Série por funcionalidade (30/11/2026, 5 vídeos de ~22 s): cena `titulo` (gancho em duas linhas,
+  a segunda em verde, com o ícone por cima) e `motivo` sem `num` (passo sem selo). Telas do
+  material oficial do cliente (`03-telas/celular-claro`), recortadas sem alterar números nem textos.
 - Áudio mais curto que o vídeo (fecho com respiro): `-af apad=whole_dur=<DUR> -t <DUR>`.
 
 O que o teste da HATI ensinou:

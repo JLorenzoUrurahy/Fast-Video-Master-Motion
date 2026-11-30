@@ -60,6 +60,14 @@ const cabe = (e, larg, tams) => { for (const f of tams) { e.style.fontSize = f +
 const CADEADO = '<svg viewBox="0 0 120 120" width="230" height="230"><rect x="22" y="52" width="76" height="56" rx="14" fill="var(--accent)"/><path d="M38 52V38a22 22 0 0144 0v14" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/><circle cx="60" cy="76" r="8" fill="#fff"/><path d="M60 80v12" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>';
 
 const TIPOS = {
+  // titulo: gancho em duas linhas grandes (l1 em tinta, l2 em verde), com o icone do app por cima. q = [l1, l2]
+  titulo(c, s) {
+    const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .15 + i * .6) - s.t, M = window.MARCA;
+    const ic = add(c, 'a', 'left:64px;top:420px;width:150px;height:150px', `<img src="${M.logo}" style="width:100%;height:100%;display:block">`);
+    const a = add(c, 'a T', 'left:64px;top:620px;width:952px;font-size:120px', esc(tx(s.l1))), b = add(c, 'a T', 'left:64px;width:952px;font-size:120px;color:var(--accent)', esc(tx(s.l2)));
+    [a, b].forEach(e => { for (const f of [132, 120, 108, 96, 86, 76]) { e.style.fontSize = f + 'px'; if (e.offsetHeight <= f * 2.1) break; } }); b.style.top = (620 + a.offsetHeight + 24) + 'px';
+    return lt => { const p = (lt - .05) / .4; ic.style.opacity = cl(p * 2.5); ic.style.transform = `scale(${lerp(.5, 1, back(cl(p)))}) rotate(${(1 - eo(p)) * -12}deg)`; E(a, (lt - q(0)) / .4, 60); E(b, (lt - q(1)) / .4, 60); };
+  },
   // capa: numero gigante e as duas linhas do titulo (gancho.1 = "5 motivos", gancho.2 = "para usar o X")
   capa(c, s) {
     const [n, ...r] = tx(s.l1).split(' '), a = add(c, 'a T n', '', esc(n)), b = add(c, 'a T l1', '', esc(r.join(' '))), d = add(c, 'a T l2', '', esc(tx(s.l2)));
@@ -71,7 +79,7 @@ const TIPOS = {
   // `campo` (frase digitada entre `dig[0]` e `dig[1]`) ou `icone:'cadeado'` no lugar da tela. q = [titulo, tela, apoio]
   motivo(c, s) {
     const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .2 + i * .9) - s.t, U = [];
-    const nb = add(c, 'a nb', '', esc(tx(s.num))), tt = add(c, 'a tt', '', `<span class="T">${esc(tx(s.titulo))}</span>`), sp = tt.firstChild; cabe(sp, 800, [96, 88, 80, 72, 64]);
+    const nb = add(c, 'a nb', s.num ? '' : 'display:none', esc(tx(s.num || ''))), tt = add(c, 'a tt', s.num ? '' : 'left:64px;width:952px', `<span class="T">${esc(tx(s.titulo))}</span>`), sp = tt.firstChild; cabe(sp, s.num ? 800 : 952, [96, 88, 80, 72, 64]);   // sem `num`: passo sem selo
     U.push(lt => { const p = (lt - .08) / .36; nb.style.opacity = cl(p * 2.5); nb.style.transform = `scale(${lerp(.4, 1, back(cl(p)))}) rotate(${(1 - eo(p)) * -14}deg)`; E(tt, (lt - q(0)) / .4, 0, `translateX(${(1 - eo((lt - q(0)) / .4)) * 50}px)`); });
     let y = 262 + Math.max(132, tt.offsetHeight) + 40;
     if (s.sub) { const sb = add(c, 'a sb', `top:${y}px`, esc(tx(s.sub))); U.push(lt => E(sb, (lt - q(2)) / .36, 26)); y += sb.offsetHeight + 44; } else y += 20;
@@ -134,7 +142,7 @@ window.render = function (t) {
     if (a > 0) { s.c.style.transform = sai > 0 ? `translateY(${-40 * ss(sai)}px)` : ''; s.upd(t - s.t); }
   });
   document.getElementById('noite').style.opacity = noite; st.classList.toggle('n', noite > .5);
-  const P = document.querySelectorAll('#passos i'), M = C.filter(s => s.tipo === 'motivo'), capa = C[0].tipo === 'capa' ? C[0] : null;
+  const P = document.querySelectorAll('#passos i'), M = C.filter(s => s.tipo === 'motivo'), capa = (C[0].tipo === 'capa' || C[0].tipo === 'titulo') ? C[0] : null;
   document.getElementById('passos').style.opacity = (capa ? cl((t - capa.fim + .1) / .3) : 1) * (1 - noite);
   document.getElementById('topo').style.opacity = 1 - (C.some(s => s.tipo === 'fecho' && t >= s.t - .2) ? cl((t - C[C.length - 1].t + .2) / .2) : 0);
   P.forEach((p, i) => { p.firstChild.style.transform = `scaleX(${i < mot ? 1 : i === mot ? cl((t - M[i].t) / (M[i].fim - M[i].t)) : 0})`; });
