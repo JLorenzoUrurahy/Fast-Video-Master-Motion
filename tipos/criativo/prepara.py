@@ -29,9 +29,20 @@ def imagens(src, dst):
 def palavras(wj, dst, trocas=None):
     w = json.load(open(wj, encoding='utf-8'))
     tr = json.load(open(trocas, encoding='utf-8')) if trocas else []
-    for x in w:
-        for t in tr:
-            x['w'] = re.sub(r'\b' + re.escape(t['de']) + r'\b', t['para'], x['w'])
+    # troca de varias palavras ("catorze dias" -> "14 dias"): acha a sequencia falada e poe a escrita no lugar,
+    # dividindo o tempo do trecho entre as palavras novas; a pontuacao do fim e mantida
+    nu = lambda p: re.sub(r'[^\w]', '', p, flags=re.U).lower()
+    for t in sorted(tr, key=lambda t: -len(t['de'])):
+        de, para = [nu(p) for p in t['de'].split()], t['para'].split()
+        i = 0
+        while i + len(de) <= len(w):
+            if [nu(x['w']) for x in w[i:i + len(de)]] == de:
+                ini, fim, cauda = w[i]['s'], w[i + len(de) - 1]['e'], re.search(r'[^\w]*$', w[i + len(de) - 1]['w'], flags=re.U).group(0)
+                pre = re.match(r'[^\w]*', w[i]['w'], flags=re.U).group(0)
+                novo = [{'w': p, 's': round(ini + (fim - ini) * k / len(para), 3), 'e': round(ini + (fim - ini) * (k + 1) / len(para), 3)} for k, p in enumerate(para)]
+                novo[0]['w'] = pre + novo[0]['w']; novo[-1]['w'] += cauda
+                w[i:i + len(de)] = novo; i += len(novo)
+            else: i += 1
     os.makedirs(dst, exist_ok=True)
     open(dst + '/words.js', 'w', encoding='utf-8').write('window.WORDS = ' + json.dumps(w, ensure_ascii=False) + ';\n')
     print(len(w), 'palavras ->', dst + '/words.js')

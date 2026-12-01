@@ -46,6 +46,8 @@ def todos():
         p = os.path.join(PROJ, n, 'projeto.json')
         if os.path.exists(p):
             d = le(p); d['_pasta'] = n; out.append(d)
+    # dois projetos no mesmo dia: o campo opcional "ordem" (1, 2...) diz qual foi entregue primeiro
+    out.sort(key=lambda d: (d.get('criado', ''), d.get('ordem', 0), d['_pasta']))
     return out
 
 

@@ -1,0 +1,102 @@
+{
+ "titulo": "Frixzer — Diga do seu jeito (criativo 2 de 5, 30/11/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-30"
+ },
+ "trocas": [
+  {
+   "escrito": "14 dias",
+   "falado": "catorze dias"
+  },
+  {
+   "escrito": "frixzer.com.br",
+   "falado": "Fríkzer ponto com ponto bê erre"
+  },
+  {
+   "escrito": "Frixzer",
+   "falado": "Fríkzer"
+  },
+  {
+   "escrito": "230",
+   "falado": "duzentos e trinta"
+  },
+  {
+   "escrito": "3 vezes",
+   "falado": "três vezes"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "friendly, a little wry",
+   "fala": "Lançar gasto não precisa de formulário.",
+   "tela": [
+    "Esquece o formulário",
+    "Diga do seu jeito"
+   ]
+  },
+  {
+   "id": "passo1",
+   "tom": "light, playful",
+   "fala": "Escreva como você fala: mercado 230 em 3 vezes no cartão principal.",
+   "tela": [
+    "Escreva como fala",
+    "mercado 230 em 3x no cartão principal"
+   ]
+  },
+  {
+   "id": "passo2",
+   "tom": "calm, confident",
+   "fala": "O Frixzer preenche valor, descrição, cartão e categoria. Você revisa e salva.",
+   "tela": [
+    "Preenchido pela frase",
+    "Você revisa e salva"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "warm, inviting",
+   "fala": "Teste 14 dias grátis, sem cartão. Em frixzer.com.br.",
+   "tela": [
+    "14 dias grátis, sem cartão",
+    "Experimentar grátis",
+    "frixzer.com.br"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, confident, low",
+   "fala": "Frixzer. Finanças sem fricção.",
+   "tela": [
+    "Finanças sem fricção."
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "dor",
+   "fala": "Lançar gasto não precisa de formulário.",
+   "tela": "Esquece o formulário",
+   "porque": "pergunta do dia a dia que a funcionalidade resolve"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "cliente",
+  "fonte": [
+   {
+    "tipo": "material oficial da TAIMATECH (zip de 27/11/2026)",
+    "ref": "textos-oficiais.md e telas reais do app"
+   },
+   {
+    "tipo": "site",
+    "ref": "https://frixzer.com.br/"
+   }
+  ],
+  "ideia": "Diga do seu jeito",
+  "tom": "o da marca: direto, do dia a dia, sem jargão de banco"
+ }
+}

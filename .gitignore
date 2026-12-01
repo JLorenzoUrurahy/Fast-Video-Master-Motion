@@ -14,3 +14,4 @@ __pycache__/
 # nunca versionar credenciais
 .env
 .env.*
+entregas/

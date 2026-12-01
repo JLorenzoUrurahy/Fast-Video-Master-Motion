@@ -1,0 +1,77 @@
+{
+ "id": "2026-11-25_drones-um-ataque-de-drone-por-dia-aqui-do-lado",
+ "titulo": "Um ataque de drone por dia, aqui do lado",
+ "tipo": "motion",
+ "modo": "explainer com cenas geradas",
+ "assunto": "Drones",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-25",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": {
+  "n": 3,
+  "nome": "Quebrar crença com classe",
+  "grupo": "tensão"
+ },
+ "fontes": [
+  {
+   "fato": "Drones no comando da polícia de Cúcuta (23/11): 3 civis feridos, incluindo bebê de 18 meses; cerca de 60 casas",
+   "urls": [
+    "https://www.washingtonpost.com/world/2026/11/23/colombia-violence-cucuta-drone-attacks/b4b0cf32-e763-11f1-8db0-6f1e3c389e7c_story.html",
+    "https://www.swissinfo.ch/spa/tres-civiles-heridos-y-60-viviendas-da%C3%B1adas-en-un-ataque-contra-la-polic%C3%ADa-en-colombia/92424456",
+    "https://www.lasillavacia.com/en-vivo/cucuta-ataque-con-drones-al-comando-de-policia-deja-tres-heridos/"
+   ]
+  },
+  {
+   "fato": "358 ataques com drones explosivos de janeiro a novembro de 2026; ELN 157, dissidências 102",
+   "urls": [
+    "https://www.france24.com/es/minuto-a-minuto/20261124-colombia-registra-una-media-de-un-ataque-con-drones-explosivos-al-d%C3%ADa-en-2026",
+    "https://www.infobae.com/colombia/2026/11/24/drones-explosivos-elevan-la-amenaza-de-los-grupos-armados-en-colombia-van-358-ataques-en-2026-segun-el-ministerio-de-defensa/",
+    "https://www.portafolio.co/economia/gobierno/colombia-registro-358-ataques-con-drones-explosivos-entre-enero-y-noviembre-de-506996"
+   ]
+  },
+  {
+   "fato": "Carro-bomba na sede do governo do Meta, Villavicencio (23/11): ao menos 23 feridos, nenhum morto; governo culpa dissidentes; sem autoria assumida nem presos",
+   "urls": [
+    "https://www.aljazeera.com/news/2026/11/24/colombian-president-blames-ex-farc-rebels-for-car-bomb-blast",
+    "https://www.upi.com/Top_News/World-News/2026/11/24/latam-colombia-car-bomb/4611795532807/",
+    "https://www.eltiempo.com/amp/justicia/conflicto-y-narcotrafico/atentado-terrorista-contra-la-gobernacion-del-meta-deja-23-heridos-varios-con-fracturas-y-traumas-severos-3603644",
+    "https://www.noticiasrcn.com/colombia/que-se-sabe-del-atentado-de-carro-bomba-en-villavicencio-1084941"
+   ]
+  },
+  {
+   "fato": "Cinco ataques entre 21 e 23/11",
+   "urls": [
+    "https://www.eltiempo.com/colombia/otras-ciudades/drones-explosivos-y-un-carro-bomba-cinco-ataques-violentos-se-registraron-en-colombia-entre-el-21-y-el-23-de-noviembre-3603953"
+   ]
+  },
+  {
+   "fato": "Rio de Janeiro, 28/10/2025: polícia relata drones lançando bombas na operação na Penha e no Alemão",
+   "urls": [
+    "https://www.cnnbrasil.com.br/blogs/cleber-rodrigues/nacional/sudeste/rj/criminosos-adaptam-tecnicas-da-guerra-da-ucrania-ao-uso-de-drones-no-rio/",
+    "https://www.gazetadopovo.com.br/republica/criminosos-usam-drones-rudimentares-do-inicio-da-guerra-na-ucrania-para-explodir-rivais-no-rio/"
+   ]
+  }
+ ],
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "86,4 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-11-25"
+  }
+ ],
+ "janela": "21 a 24/11/2026, com pesquisa feita em 25/11/2026 por extratos de busca (as páginas não puderam ser abertas uma a uma)",
+ "higgsfield": {
+  "creditos": 45,
+  "pecas": "4 imagens de base (seedream_v5_pro) e 4 clipes de 5 s (minimax_h3), todos com a etiqueta Ilustração · IA"
+ },
+ "ordem": 2
+}

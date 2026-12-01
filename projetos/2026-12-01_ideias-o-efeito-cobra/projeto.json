@@ -1,0 +1,37 @@
+{
+ "id": "2026-12-01_ideias-o-efeito-cobra",
+ "titulo": "O efeito cobra",
+ "tipo": "motion",
+ "modo": "explainer com cenas geradas",
+ "assunto": "Ideias",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-12-01",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": {
+  "n": 1,
+  "nome": "Explicar o complexo de forma genial",
+  "grupo": "técnica"
+ },
+ "fontes": [],
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "82,3 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-12-01"
+  }
+ ],
+ "higgsfield": {
+  "creditos": 55,
+  "pecas": "8 ilustrações (seedream_v5_pro) e 4 clipes de 5 s (minimax_h3), todas com a etiqueta Ilustração · IA"
+ },
+ "pauta": "vídeo de referência em inglês enviado pelo João (anúncio de aplicativo); só o texto serviu de base, reescrito como história e aprovado por ele; imagens, voz e anúncio do original ficaram de fora"
+}

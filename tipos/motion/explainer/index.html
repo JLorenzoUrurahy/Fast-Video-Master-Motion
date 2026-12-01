@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Motion explainer: cenas tipadas (frase, contador, cartoes, grafico, lista, fluxo, linha do tempo, foto...) animadas por codigo.
-     Abrir com ?d=<idioma>: carrega <idioma>/cenas.js e <idioma>/textos.js (gerado do textos.json aprovado). Imagens em img/.
+<!-- Motion explainer: cenas tipadas (frase, contador, cartoes, grafico, lista, fluxo, linha do tempo, foto, print, feed, mural...) animadas por codigo.
+     Abrir com ?d=<idioma>: carrega <idioma>/textos.js e depois <idioma>/cenas.js (gerado do textos.json aprovado). Imagens em img/.
      Cada cena vai do seu `t` ate o `t` da seguinte; `q` traz os tempos (do words.json) em que cada elemento entra.
      Todo quadro e calculado so pelo tempo: window.render(t). A legenda da fala e queimada depois (nucleo/legenda.py, --margem 380),
      por isso o conteudo fica entre y 230 e y 1380. Catalogo e exemplos: docs/tipos/motion.md (modo explainer) e demo/. -->
@@ -20,11 +20,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #med{position:absolute;left:0;top:-5000px;visibility:hidden;white-space:nowrap}
 .cena{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
 .cena>.fdo{position:absolute;inset:0;background-size:cover;background-position:50% 50%}
-.cena>.fdo::after{content:"";position:absolute;inset:0;background:rgba(5,7,12,.78)}
+.cena>.fdo::after{content:"";position:absolute;inset:0;background:rgba(5,7,12,var(--esc,.78))}
 .a{position:absolute;opacity:0;will-change:transform,opacity}
 svg{position:absolute;overflow:visible}
 .chip{left:60px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:32px;letter-spacing:.15em;color:var(--cor);text-transform:uppercase;white-space:nowrap}
 .chip i{width:8px;height:38px;background:var(--cor2);display:block}
+.ft~.chip{background:rgba(6,8,13,.74);padding:9px 20px 7px 12px;margin-left:-12px;border-radius:8px}   /* chip sobre foto clara */
 .tit{left:60px;width:960px;font-weight:900;line-height:1.04;text-transform:uppercase}
 .fonte{left:60px;width:960px;font-weight:600;font-size:24px;color:var(--mudo)}
 .selo{white-space:nowrap;padding:16px 28px 13px;border:7px solid currentColor;border-radius:18px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;text-align:center;line-height:1.08;
@@ -53,7 +54,24 @@ svg{position:absolute;overflow:visible}
 .ft{position:absolute;inset:0;overflow:hidden;background:#000}.ft .gr{position:absolute;inset:0;background:linear-gradient(rgba(5,7,12,.75) 0,rgba(5,7,12,0) 22%,rgba(5,7,12,0) 48%,rgba(5,7,12,.88) 74%,rgba(5,7,12,.96) 100%)}
 .ripa{position:absolute;top:0;bottom:0;background:#05070c;box-shadow:inset 2px 0 0 rgba(255,255,255,.07)}
 .leg{left:60px;width:960px;font-weight:900;line-height:1.06;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.9)}
+.iab{right:60px;font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(6,10,20,.72);border:2px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 13px 4px}
 .cred{right:60px;font-weight:600;font-size:22px;color:rgba(255,255,255,.72);text-shadow:0 2px 8px #000}
+/* print, feed, mural */
+.pr{border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 4px rgba(255,255,255,.24),0 30px 70px rgba(0,0,0,.75)}.pr img{width:100%;height:100%;display:block}
+.fdw{overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 7%,#000 93%,transparent 100%)}
+.mleg{left:60px;width:960px;text-align:center}.mleg span{display:inline-block;background:var(--cor);color:var(--tinta);padding:16px 28px 11px;border-radius:14px;font-weight:900;text-transform:uppercase;line-height:1.08;box-shadow:0 16px 40px rgba(0,0,0,.65)}
+/* chamada e estrelas */
+.tel{border-radius:64px;background:linear-gradient(#1c2435,#0d121c);box-shadow:0 0 0 4px rgba(255,255,255,.2),0 40px 90px rgba(0,0,0,.7)}
+.tel .ent{position:absolute;left:50%;top:28px;width:150px;height:14px;margin-left:-75px;border-radius:7px;background:rgba(255,255,255,.16)}
+.tel .av,.tel .an{position:absolute;left:50%;top:33%;width:230px;height:230px;border-radius:50%}
+.tel .av{margin:-115px 0 0 -115px;background:var(--cor);color:var(--tinta);font-weight:900;font-size:130px;display:flex;align-items:center;justify-content:center}.tel .an{border:6px solid var(--cor)}
+.tel .nm{position:absolute;left:0;right:0;top:54%;text-align:center;font-weight:900;text-transform:uppercase;white-space:nowrap}
+.tel .bt{position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:space-around;padding:0 80px}.tel .bt span{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center}.tel .bt svg{position:static;width:56%;height:56%}
+.bal{white-space:nowrap;font-weight:900;text-transform:uppercase;background:var(--tx);color:var(--tinta);padding:22px 32px 17px;border-radius:28px 28px 28px 6px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+/* ano (linha do tempo ano a ano) */
+.ano .an{left:60px;font-weight:900;font-size:250px;line-height:.86;letter-spacing:-.04em;color:var(--cor);font-variant-numeric:tabular-nums}
+.ano .tl{left:60px;width:960px;height:10px}.ano .tl i{position:absolute;top:0;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}.ano .tl i.on{background:var(--cor)}.ano .tl b{position:absolute;top:4px;height:2px;background:rgba(255,255,255,.12)}
+.ano .at{left:60px;width:960px;font-weight:900;text-transform:uppercase;line-height:1.08}
 /* grade */
 .tile{border-radius:18px;background:var(--sup);box-shadow:0 0 0 2px var(--borda);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);text-align:center;padding:8px;line-height:1.1}
 /* grafico */
@@ -116,6 +134,7 @@ function cab(c, s) {
     if (f) { e.style.fontSize = f + 'px'; e.style.whiteSpace = 'nowrap'; } else encolhe(e, () => e.offsetHeight <= parseFloat(e.style.fontSize) * 1.04 * 2 + 6, [70, 64, 58, 52, 46, 40]);
     U.push(lt => E(e, (lt - .12) / .34)); y += e.offsetHeight + 46;
   }
+  if (s.ia) { const e = add(c, 'a iab', `top:${TOP - 66}px`, s.ia === true ? (D === 'en' ? 'Illustration · AI' : 'Ilustração · IA') : esc(s.ia)); U.push(lt => { e.style.opacity = cl((lt - .1) / .3); }); }
   let y1 = BOT;
   if (s.fonte) { const e = add(c, 'a fonte', `top:${BOT - 30}px`, esc(tx(s.fonte))); U.push(lt => { e.style.opacity = .9 * cl((lt - .5) / .4); }); y1 = BOT - 62; }
   return { y0: y, y1, U };
@@ -127,6 +146,11 @@ function seloDe(c, s) {   // carimbo por cima de qualquer cena: selo:{txt, cor, 
   const q = o.q != null ? o.q - s.t : 1.2;
   return lt => { const u = lt - q, k = cl(u / .2), tr = u > .2 ? .07 * Math.exp(-(u - .2) * 9) * Math.sin((u - .2) * 36) : 0;
     d.style.opacity = cl(u / .07); d.style.transform = `rotate(${(o.rot == null ? -6 : o.rot) + tr * 30}deg) scale(${lerp(2.4, 1, k * k) * (1 + tr)})`; };
+}
+function legTarja(c, s, y1, U) {   // legenda em tarja debaixo de prints (entra em `ql`); devolve o novo limite de baixo
+  if (!s.legenda) return y1;
+  const e = add(c, 'a mleg', '', `<span>${esc(tx(s.legenda))}</span>`), sp = e.firstChild; encolhe(sp, () => e.offsetHeight <= 210, [78, 70, 62, 56, 50, 44, 40]);
+  e.style.top = (y1 - e.offsetHeight - 6) + 'px'; const ql = s.ql != null ? s.ql - s.t : .6; U.push(lt => E(e, (lt - ql) / .3, 'pop', 0, 'rotate(-1.5deg)')); return y1 - e.offsetHeight - 44;
 }
 const img = (pai, nome, cls) => { const i = el('img', cls); i.src = 'img/' + nome; pai.appendChild(i); return i; };
 function cartao(c, it, x, y, w, h, o = {}) {   // cartao generico: imagem opcional, etiqueta, numero, titulo e subtitulo
@@ -163,7 +187,7 @@ const TIPOS = {
     const q0 = Q(s, 0), dur = s.dur || 1.5;
     return lt => { const p = cl((lt - q0) / dur), b = Math.sin(Math.PI * cl((lt - q0 - dur) / .34));
       n.textContent = f(lerp(s.de || 0, s.ate, eo(p))); n.style.opacity = cl((lt - q0 + .2) / .18); n.style.transform = `scale(${lerp(.7, 1, eo((lt - q0 + .2) / .3)) * (1 + .06 * b)})`;
-      ln.style.transform = `scaleX(${eo((lt - q0 - dur + .15) / .4)})`; if (r) E(r, (lt - q0 - .15) / .34); if (sb) E(sb, (lt - q0 - dur - .1) / .34); };
+      ln.style.transform = `scaleX(${eo((lt - q0 - dur + .15) / .4)})`; if (r) E(r, (lt - q0 - .15) / .34); if (sb) E(sb, (lt - (s.q && s.q[1] != null ? s.q[1] - s.t : q0 + dur + .1)) / .34); };
   },
   // cartoes: 2 a 6 cartoes em grade simetrica; cada item {t, s, n, rot, img}
   cartoes(c, s, y0, y1) {
@@ -218,6 +242,76 @@ const TIPOS = {
       if (!RP.length && s.revela !== 'corte') ft.style.opacity = 1;
       U.forEach(f => f(lt));
       if (s.seq) { const n = Math.max(1, Math.min(s.quadros, Math.floor(Math.max(0, lt) * (s.fps || 30)) + 1 + (s.pula || 0))); if (n !== ultimo) { ultimo = n; im.src = `img/${s.seq}/f${String(n).padStart(5, '0')}.jpg`; return im.decode().catch(() => 0); } } };
+  },
+  // print: um ou mais prints inteiros (sem corte) numa moldura; trocam em corte a cada q[i]. `etiqueta` no canto, `legenda` em tarja (entra em `ql`)
+  print(c, s, y0, y1) {
+    const N = s.imgs || [s.img], U = [], yb = legTarja(c, s, y1, U), ah = yb - y0 - 26, dur = s.fim - s.t;
+    const R = N.map((n, i) => { const m = IMG[n], k = Math.min(W / m.w, ah / m.h), w = Math.round(m.w * k), h = Math.round(m.h * k), x = Math.round(X0 + (W - w) / 2), y = Math.round(y0 + 26 + (ah - h) / 2);
+      const e = add(c, 'a pr', `left:${x}px;top:${y}px;width:${w}px;height:${h}px`); img(e, n); return { e, x, y, rot: (s.rot != null ? s.rot : -1.5) * (i % 2 ? -1 : 1) }; });
+    const et = s.etiqueta ? add(c, 'a etq', '', esc(tx(s.etiqueta))) : null;
+    return lt => { let at = 0; R.forEach((_, i) => { if (i && lt >= Q(s, i)) at = i; });
+      R.forEach((o, i) => { const u = lt - (i ? Q(s, i) : .04), on = i === at; o.e.style.opacity = on ? cl(u / .08) : 0; o.e.style.visibility = on ? 'visible' : 'hidden';
+        if (on) o.e.style.transform = `rotate(${o.rot}deg) scale(${lerp(.88, 1, back(cl(u / .3))) * (1 + .045 * cl(lt / dur))})`; });
+      if (et) { et.style.left = (R[at].x - 16) + 'px'; et.style.top = (R[at].y - 30) + 'px'; E(et, (lt - .3) / .28, 'pop', 0, 'rotate(-5deg)'); }
+      U.forEach(f => f(lt)); };
+  },
+  // feed: prints empilhados que rolam como um feed de rede social e param no ultimo em q[0]; `legenda` em tarja (entra em `ql`)
+  feed(c, s, y0, y1) {
+    const N = s.imgs, n = N.length, U = [], yb = legTarja(c, s, y1, U), ah = yb - y0, cw = s.larg || 860, g = 44;
+    const box = add(c, 'a fdw', `left:${X0 - 20}px;top:${y0}px;width:${W + 40}px;height:${ah}px;opacity:1`), col = add(box, '', 'position:absolute;left:0;top:0;width:100%;will-change:transform');
+    let y = 0; const C = N.map(nm => { const m = IMG[nm], k = Math.min(cw / m.w, (ah - 90) / m.h), w = Math.round(m.w * k), h = Math.round(m.h * k), e = add(col, 'pr', `position:absolute;left:${Math.round((W + 40 - w) / 2)}px;top:${y}px;width:${w}px;height:${h}px`);
+      img(e, nm); const o = { e, off: ah / 2 - (y + h / 2) }; y += h + g; return o; });
+    const qL = Q(s, 0);
+    return lt => { const p = cl((lt - .1) / Math.max(.2, qL - .1)) * (n - 1), i = Math.max(0, Math.min(n - 2, Math.floor(p))), fr = n > 1 ? ss(cl((p - i) / .6)) : 0, off = n > 1 ? lerp(C[i].off, C[i + 1].off, fr) : C[0].off;
+      col.style.transform = `translateY(${off}px)`; const k = eo((lt - qL) / .35);
+      C.forEach((o, j) => { o.e.style.opacity = j === n - 1 ? 1 : 1 - .8 * k; o.e.style.transform = j === n - 1 ? `scale(${1 + .04 * k})` : ''; }); U.forEach(f => f(lt)); };
+  },
+  // mural: pilha de prints que caem um a um (q[i]), cada um num canto e inclinado; `pos:[[fx, fy, rot]]` muda o arranjo; `legenda` em tarja
+  mural(c, s, y0, y1) {
+    const N = s.imgs, n = N.length, U = [], yb = legTarja(c, s, y1, U), ah = yb - y0, P = [[.29, .27, -6], [.71, .31, 5], [.31, .71, 4], [.70, .73, -5], [.5, .5, -2], [.5, .16, 7]], mx = s.max || (n <= 2 ? 660 : 540);
+    const R = N.map((nm, i) => { const m = IMG[nm], k = Math.min(mx / m.w, mx / m.h), w = Math.round(m.w * k), h = Math.round(m.h * k), p = (s.pos && s.pos[i]) || P[i % P.length];
+      const x = Math.round(Math.min(Math.max(X0 + W * p[0] - w / 2, X0 - 24), X0 + W - w + 24)), y = Math.round(Math.min(Math.max(y0 + ah * p[1] - h / 2, y0 + 6), yb - h - 6));
+      const e = add(c, 'a pr', `left:${x}px;top:${y}px;width:${w}px;height:${h}px`); img(e, nm); return { e, r: p[2] }; });
+    return lt => { R.forEach((o, i) => { const u = (lt - Q(s, i)) / .3; o.e.style.opacity = cl(u * 3); o.e.style.transform = `rotate(${o.r + (1 - eo(u)) * 9}deg) scale(${lerp(1.45, 1, eo(u))})`; }); U.forEach(f => f(lt)); };
+  },
+  // chamada: telefone tocando com `nome` (q[0]); a `fala` aparece num balao (q[1]) e em q[2] o aparelho e arremessado para fora da tela
+  chamada(c, s, y0, y1) {
+    const nome = tx(s.nome), fala = s.fala ? tx(s.fala) : '', w = 620, h = Math.min(820, y1 - y0 - 170), x = X0 + (W - w) / 2, y = y0 + 150 + (y1 - y0 - 150 - h) / 2;
+    const tel = add(c, 'a tel', `left:${x}px;top:${y}px;width:${w}px;height:${h}px`, `<div class="ent"></div><div class="an"></div><div class="an"></div><div class="av">${esc(nome.trim()[0] || '')}</div><div class="nm">${esc(nome)}</div><div class="bt"><span style="background:var(--cor2)">${ICO.x}</span><span style="background:var(--ok)">${ICO.ok}</span></div>`);
+    tel.querySelector('.nm').style.fontSize = (cabe(nome, w - 70, [64, 58, 52, 46, 40, 36], 'font-weight:900;text-transform:uppercase;white-space:nowrap') || 36) + 'px';
+    const AN = [...tel.querySelectorAll('.an')], bal = fala ? add(c, 'a bal', '', esc(fala)) : null;
+    if (bal) { bal.style.fontSize = (cabe(fala, W - 110, [72, 64, 58, 52, 46, 40], 'font-weight:900;text-transform:uppercase;white-space:nowrap') || 40) + 'px'; bal.style.left = Math.round(X0 + (W - bal.offsetWidth) / 2) + 'px'; bal.style.top = Math.round(y - bal.offsetHeight - 26) + 'px'; }
+    const q1 = Q(s, 1), q2 = s.q && s.q[2] != null ? s.q[2] - s.t : 1e9;
+    return lt => { const u = lt - Q(s, 0), v = lt - q2, tr = u > 0 && v < 0 && Math.sin(lt * 4.6) > -.25 ? Math.sin(lt * 52) * 1.5 : 0, j = v > 0 ? Math.pow(cl(v / .8), 1.6) : 0;
+      tel.style.opacity = cl(u / .15); tel.style.transform = `translate(${j * 1250}px,${-j * 1500 + (1 - eo(u / .4)) * 90}px) rotate(${tr + j * 420}deg) scale(${1 - .4 * j})`;
+      AN.forEach((a, i) => { const ph = (lt * .9 + i * .5) % 1; a.style.transform = `translate(-50%,-50%) scale(${1 + ph * .9})`; a.style.opacity = u > 0 ? (1 - ph) * .7 : 0; });
+      if (bal) { E(bal, (lt - q1) / .3, 'pop', 0, 'rotate(-2deg)'); if (v > 0) bal.style.opacity = 1 - cl(v / .25); } };
+  },
+  // estrelas: `texto` grande (q[0]) e uma fileira de estrelas que acendem uma a uma a partir de q[1]; a quantidade vem do tamanho de `estrelas`
+  estrelas(c, s, y0, y1) {
+    const t = tx(s.texto), n = [...tx(s.estrelas || '★★★★★')].length, e = add(c, 'a tit', 'text-align:center', esc(t)); encolhe(e, () => e.offsetHeight <= 330, [96, 86, 78, 70, 62, 56, 50]);
+    const lado = Math.min(170, Math.floor((W - 20 * (n - 1)) / n)), tot = n * lado + 20 * (n - 1), yy = y0 + Math.max(0, (y1 - y0 - e.offsetHeight - 70 - lado) / 2 - 20); e.style.top = yy + 'px';
+    const st = 'M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5 1.3-7.1-5.2-5 7.1-.9z';
+    const R = [...Array(n)].map((_, i) => add(c, 'a', `left:${X0 + (W - tot) / 2 + i * (lado + 20)}px;top:${yy + e.offsetHeight + 70}px;width:${lado}px;height:${lado}px;opacity:1`,
+      `<svg viewBox="0 0 24 24" width="${lado}" height="${lado}"><path d="${st}" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width=".8"/><path class="on" d="${st}" fill="var(--cor)"/></svg>`));
+    const q1 = s.q && s.q[1] != null ? s.q[1] - s.t : Q(s, 0) + .8;
+    return lt => { E(e, (lt - Q(s, 0)) / .36); R.forEach((r, i) => { const u = (lt - q1 - i * (s.passo || .17)) / .22; r.querySelector('.on').style.opacity = cl(u * 3); r.style.transform = `scale(${u > 0 ? 1 + .35 * Math.max(0, 1 - u) : 1})`; }); };
+  },
+  // ano: o ano grande (conta a partir de `de`), a linha do tempo com `pos` de `total` marcos, o texto e a imagem `img` numa moldura. q = [ano, texto, imagem]
+  ano(c, s, y0, y1) {
+    c.classList.add('ano'); const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .1 + i * .6) - s.t, U = [];
+    const an = add(c, 'a an', `top:${y0 - 10}px`, esc(tx(s.ano))), alvo = +tx(s.ano), de = s.de != null ? s.de : alvo;
+    const tot = s.total || 11, tl = add(c, 'a tl', `top:${y0 + 240}px;opacity:1`), D2 = [];
+    add(tl, '', '', '').outerHTML = `<b style="left:5px;width:950px"></b>`; for (let i = 0; i < tot; i++) { const d = document.createElement('i'); d.style.left = Math.round(i * 950 / (tot - 1)) + 'px'; if (i < (s.pos || 1) - 1) d.className = 'on'; tl.appendChild(d); D2.push(d); }
+    const cur = D2[(s.pos || 1) - 1], at = add(c, 'a at', `top:${y0 + 290}px`, esc(tx(s.texto)));
+    encolhe(at, () => at.offsetHeight <= (s.alt || (s.img ? 330 : 700)), [92, 84, 76, 70, 64, 58, 52, 47, 42, 38]);   // alt: altura maxima do texto
+    U.push(lt => { const p = (lt - q(0)) / .4; an.style.opacity = cl(p * 2.5); an.style.transform = `translateX(${(1 - eo(p)) * -60}px)`; if (de !== alvo) an.textContent = Math.round(lerp(de, alvo, eo((lt - q(0)) / .45)));
+      const k = eo((lt - q(0) - .15) / .35); cur.className = k > .5 ? 'on' : ''; cur.style.transform = `scale(${1 + 1.4 * Math.sin(Math.PI * cl((lt - q(0) - .15) / .5))})`; E(at, (lt - q(1)) / .4, 40); });
+    if (s.img) { const yy = y0 + 290 + at.offsetHeight + 40, h = Math.max(260, y1 - yy), m = IMG[s.img], k = cobre(m.w, m.h, W, h), fx = s.foco ? s.foco[0] : .5, fy = s.foco ? s.foco[1] : .5;
+      const qd = add(c, 'a qd', `left:${X0}px;top:${yy}px;width:${W}px;height:${h}px`), im = img(qd, s.img); im.style.width = m.w + 'px';
+      const ox = Math.min(0, Math.max(W - m.w * k, W / 2 - fx * m.w * k)), oy = Math.min(0, Math.max(h - m.h * k, h / 2 - fy * m.h * k)), dur = s.fim - s.t;
+      U.push(lt => { E(qd, (lt - q(2)) / .45, 60); const z = 1 + .06 * cl(lt / dur); im.style.transform = `translate(${ox - (W / 2 - ox) * (z - 1)}px,${oy - (h / 2 - oy) * (z - 1)}px) scale(${k * z})`; }); }
+    return lt => U.forEach(f => f(lt));
   },
   // grade: `n` ladrilhos iguais; em q[1] o de numero `fora` quebra o padrao
   grade(c, s, y0, y1) {
@@ -300,7 +394,7 @@ function monta() {
   Object.entries(T).forEach(([k, v]) => document.documentElement.style.setProperty('--' + k, v));
   C.forEach((s, i) => {
     s.fim = i + 1 < C.length ? C[i + 1].t : window.DUR + 1; if (!TIPOS[s.tipo]) throw new Error('tipo de cena desconhecido: ' + s.tipo);
-    const c = add(pai, 'cena'); s.c = c; if (s.fundo) add(c, 'fdo', `background-image:url(img/${s.fundo})`);
+    const c = add(pai, 'cena'); s.c = c; if (s.fundo) add(c, 'fdo', `background-image:url(img/${s.fundo});${s.borra ? `filter:blur(${s.borra}px);transform:scale(1.1);` : ''}${s.escuro != null ? `--esc:${s.escuro};` : ''}`);   // borra: desfoque em px; escuro: 0 a 1
     const cheia = s.tipo === 'foto', corpo = cheia ? TIPOS.foto(c, s) : null, h = cab(c, s), U = [...h.U];
     U.push(cheia ? corpo : TIPOS[s.tipo](c, s, h.y0, h.y1)); const sl = seloDe(c, s); if (sl) U.push(sl);
     s.upd = lt => { let r; U.forEach(f => { const x = f(lt); if (x && x.then) r = x; }); return r; };
@@ -316,8 +410,8 @@ window.render = function (t) {
   });
   return P.length ? Promise.all(P).then(() => 0) : 0;
 };
-const nomesImg = () => { const N = new Set(); (window.CENAS || []).forEach(s => { [s.img, s.fundo, s.seq && s.seq + '/f00001.jpg', ...(s.itens || []).map(i => i && i.img), s.antes && s.antes.img, s.depois && s.depois.img, s.a && s.a.img, s.b && s.b.img].forEach(n => n && N.add(n)); }); return [...N]; };
-window.ready = Promise.all([carrega(D + '/cenas.js'), carrega(D + '/textos.js').catch(() => 0)])
+const nomesImg = () => { const N = new Set(); (window.CENAS || []).forEach(s => { [s.img, s.fundo, s.seq && s.seq + '/f00001.jpg', ...(s.imgs || []), ...(s.itens || []).map(i => i && i.img), s.antes && s.antes.img, s.depois && s.depois.img, s.a && s.a.img, s.b && s.b.img].forEach(n => n && N.add(n)); }); return [...N]; };
+window.ready = carrega(D + '/textos.js').catch(() => 0).then(() => carrega(D + '/cenas.js'))     // textos antes: o cenas.js pode usar tx() ja na carga
   .then(() => document.fonts.ready).then(() => Promise.all(['900', '800', '600'].map(w => document.fonts.load(w + ' 40px M'))))
   .then(() => Promise.all(nomesImg().map(n => new Promise((ok, err) => { const i = new Image(); i.onload = () => { IMG[n] = { w: i.naturalWidth, h: i.naturalHeight }; ok(); }; i.onerror = () => err(new Error('faltou img/' + n)); i.src = 'img/' + n; }))))
   .then(monta).then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
