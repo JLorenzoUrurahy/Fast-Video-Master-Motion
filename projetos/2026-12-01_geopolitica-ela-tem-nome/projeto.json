@@ -7,7 +7,7 @@
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "renderizado",
  "criado": "2026-12-01",
  "formato": "9:16",
  "perfil": "joao",
@@ -34,6 +34,19 @@
    "sobre": "único país que proíbe meninas no ensino secundário e superior (UNESCO)"
   }
  ],
- "voz": {},
- "entregas": []
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "76,2 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-12-01"
+  }
+ ],
+ "notas": [
+  "Roteiro do João, aprovado na íntegra em 01/12. 12 clipes; dois de 4 s falharam no minimax_h3 e foram refeitos com 5 s. Plano do globo cortado do clipe 6 (escurecia mais de um país)."
+ ]
 }
