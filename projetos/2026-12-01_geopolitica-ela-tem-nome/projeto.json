@@ -1,0 +1,39 @@
+{
+ "id": "2026-12-01_geopolitica-ela-tem-nome",
+ "titulo": "Ela tem nome",
+ "tipo": "palito",
+ "modo": "",
+ "assunto": "Geopolítica",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "roteiro",
+ "criado": "2026-12-01",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": null,
+ "fontes": [
+  {
+   "ref": "https://www.latintimes.com/taliban-balkh-womens-names-replaced-bibi-601922",
+   "sobre": "reportagem Zan Times e Guardian sobre a ordem em Balkh"
+  },
+  {
+   "ref": "https://www.dailywaadaa.com/world/2026/12/01/bibi-goat-and-cow-separating-fact-from-claims-about-naming-afghan-women",
+   "sobre": "checagem: ordem oficial não comprovada; 'cabra' e 'vaca' não confirmados"
+  },
+  {
+   "ref": "https://knowledge.unwomen.org/en/articles/faqs/faqs-afghanistan",
+   "sobre": "7% x 84% empregados; sete em dez com saúde mental ruim ou péssima"
+  },
+  {
+   "ref": "https://www.unwomen.org/en/news-stories/press-release/2026/08/five-years-after-the-taliban-takeover-the-normalization-of-the-exclusion-of-women-and-girls-in-afghanistan",
+   "sobre": "metade sai de casa uma ou duas vezes por mês"
+  },
+  {
+   "ref": "https://www.aljazeera.com/news/2026/8/11/unesco-says-2-4-million-afghan-girls-denied-access-to-further-education",
+   "sobre": "único país que proíbe meninas no ensino secundário e superior (UNESCO)"
+  }
+ ],
+ "voz": {},
+ "entregas": []
+}
