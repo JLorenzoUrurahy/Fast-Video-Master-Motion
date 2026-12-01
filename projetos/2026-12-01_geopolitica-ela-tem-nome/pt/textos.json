@@ -1,30 +1,138 @@
 {
  "titulo": "Geopolítica — Ela tem nome",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-01"
+ },
  "trocas": [
-  {"escrito": "6ª série", "falado": "sexta série"},
-  {"escrito": "7%", "falado": "sete por cento"},
-  {"escrito": "84%", "falado": "oitenta e quatro por cento"},
-  {"escrito": "Balkh", "falado": "Bálk"},
-  {"escrito": "Zan Times", "falado": "Zan Táimes"},
-  {"escrito": "Guardian", "falado": "Gárdian"}
+  {
+   "escrito": "6ª série",
+   "falado": "sexta série"
+  },
+  {
+   "escrito": "7%",
+   "falado": "sete por cento"
+  },
+  {
+   "escrito": "84%",
+   "falado": "oitenta e quatro por cento"
+  },
+  {
+   "escrito": "Balkh",
+   "falado": "Bálk"
+  },
+  {
+   "escrito": "Zan Times",
+   "falado": "Zan Táimes"
+  },
+  {
+   "escrito": "Guardian",
+   "falado": "Gárdian"
+  }
  ],
  "blocos": [
-  {"id": "gancho", "tom": "quiet, grave, intimate", "fala": "Imagina chegar ao hospital e sua ficha não ter seu nome. Só: \"Bibi\".", "tela": ["ELA TEM NOME"]},
-  {"id": "ordem", "tom": "sober, reporting", "fala": "Balkh, norte do Afeganistão. Uma investigação do Zan Times com o Guardian aponta que, desde maio, a polícia moral do Talibã mandou hospitais e repartições trocarem o nome das mulheres por \"Bibi\", um rótulo genérico.", "tela": ["BALKH · AFEGANISTÃO", "Fonte: Zan Times e The Guardian"]},
-  {"id": "relatos", "tom": "low, restrained disbelief", "fala": "Há relatos de mulheres registradas como \"cabra\" e \"vaca\".", "tela": ["RELATOS"]},
-  {"id": "prontuario", "tom": "measured, concerned", "fala": "Sem nome, não há prontuário confiável: receita, exame e histórico viram loteria. E essa é só a camada mais nova.", "tela": []},
-  {"id": "escola", "tom": "firm, dry", "fala": "Escola só até a 6ª série. Universidade proibida. Nenhum outro país do mundo faz isso.", "tela": ["ESCOLA SÓ ATÉ A 6ª SÉRIE"]},
-  {"id": "trabalho", "tom": "firm, factual", "fala": "Só 7% das mulheres trabalham, contra 84% dos homens.", "tela": ["7% × 84%"]},
-  {"id": "casa", "tom": "slower, heavy", "fala": "Metade sai de casa uma ou duas vezes por mês.", "tela": ["METADE"]},
-  {"id": "saude", "tom": "slower, heavy", "fala": "Sete em cada dez dizem que a saúde mental está ruim ou péssima.", "tela": ["7 EM CADA 10"]},
-  {"id": "poder", "tom": "building, controlled anger", "fala": "Isso não é tradição nem fé. É projeto de poder. Primeiro tiraram a escola, depois o trabalho, depois a rua, e agora o nome.", "tela": ["PROJETO DE PODER"]},
-  {"id": "existe", "tom": "low, cutting", "fala": "Quem não tem nome não assina, não denuncia, não existe.", "tela": []},
-  {"id": "nega", "tom": "sober, pointed", "fala": "O Talibã nega a ordem. As mulheres de lá confirmam.", "tela": ["O TALIBÃ NEGA"]},
-  {"id": "covarde", "tom": "firm, indignant, never shouting", "fala": "Regime que precisa apagar metade do próprio povo para governar não é forte, é covarde.", "tela": []},
-  {"id": "fecho", "tom": "warm, resolute", "fala": "Ela tem nome. Compartilha, porque lá ela não pode.", "tela": ["ELA TEM NOME", "@joaoururahy"]}
+  {
+   "id": "gancho",
+   "tom": "quiet, grave, intimate",
+   "fala": "Imagina chegar ao hospital e sua ficha não ter seu nome. Só: \"Bibi\".",
+   "tela": [
+    "ELA TEM NOME"
+   ]
+  },
+  {
+   "id": "ordem",
+   "tom": "sober, reporting",
+   "fala": "Balkh, norte do Afeganistão. Uma investigação do Zan Times com o Guardian aponta que, desde maio, a polícia moral do Talibã mandou hospitais e repartições trocarem o nome das mulheres por \"Bibi\", um rótulo genérico.",
+   "tela": [
+    "BALKH · AFEGANISTÃO",
+    "Fonte: Zan Times e The Guardian"
+   ]
+  },
+  {
+   "id": "relatos",
+   "tom": "low, restrained disbelief",
+   "fala": "Há relatos de mulheres registradas como \"cabra\" e \"vaca\".",
+   "tela": [
+    "RELATOS"
+   ]
+  },
+  {
+   "id": "prontuario",
+   "tom": "measured, concerned",
+   "fala": "Sem nome, não há prontuário confiável: receita, exame e histórico viram loteria. E essa é só a camada mais nova.",
+   "tela": []
+  },
+  {
+   "id": "escola",
+   "tom": "firm, dry",
+   "fala": "Escola só até a 6ª série. Universidade proibida. Nenhum outro país do mundo faz isso.",
+   "tela": [
+    "ESCOLA SÓ ATÉ A 6ª SÉRIE"
+   ]
+  },
+  {
+   "id": "trabalho",
+   "tom": "firm, factual",
+   "fala": "Só 7% das mulheres trabalham, contra 84% dos homens.",
+   "tela": [
+    "7% × 84%"
+   ]
+  },
+  {
+   "id": "casa",
+   "tom": "slower, heavy",
+   "fala": "Metade sai de casa uma ou duas vezes por mês.",
+   "tela": [
+    "METADE"
+   ]
+  },
+  {
+   "id": "saude",
+   "tom": "slower, heavy",
+   "fala": "Sete em cada dez dizem que a saúde mental está ruim ou péssima.",
+   "tela": [
+    "7 EM CADA 10"
+   ]
+  },
+  {
+   "id": "poder",
+   "tom": "building, controlled anger",
+   "fala": "Isso não é tradição nem fé. É projeto de poder. Primeiro tiraram a escola, depois o trabalho, depois a rua, e agora o nome.",
+   "tela": [
+    "PROJETO DE PODER"
+   ]
+  },
+  {
+   "id": "existe",
+   "tom": "low, cutting",
+   "fala": "Quem não tem nome não assina, não denuncia, não existe.",
+   "tela": []
+  },
+  {
+   "id": "nega",
+   "tom": "sober, pointed",
+   "fala": "O Talibã nega a ordem. As mulheres de lá confirmam.",
+   "tela": [
+    "O TALIBÃ NEGA"
+   ]
+  },
+  {
+   "id": "covarde",
+   "tom": "firm, indignant, never shouting",
+   "fala": "Regime que precisa apagar metade do próprio povo para governar não é forte, é covarde.",
+   "tela": []
+  },
+  {
+   "id": "fecho",
+   "tom": "warm, resolute",
+   "fala": "Ela tem nome. Compartilha, porque lá ela não pode.",
+   "tela": [
+    "ELA TEM NOME",
+    "@joaoururahy"
+   ]
+  }
  ],
  "historico": []
 }
