@@ -212,6 +212,9 @@ window.CENAS = [
 - O `textos.js` carrega antes do `cenas.js`, então `tx('bloco.N')` já funciona na carga do
   arquivo. Serve para partir uma linha aprovada em duas (`linhas` de uma `frase`) sem
   reescrever o texto.
+- Ilustração com a ação na metade de baixo: na cena `foto`, aproxime e desça o foco
+  (`mov: [1.3, 1.36, .5, .8]`), senão a legenda e o degradê cobrem o assunto. `pula` continua
+  o mesmo clipe numa segunda cena, para trocar a legenda sem reiniciar o movimento.
 - Clipe gerado (24 fps) vira sequência de quadros a 30 fps já no tempo da cena: `setpts` para
   esticar e `minterpolate` para a câmera lenta ficar suave, em vez de baixar o `fps` da cena.
 
