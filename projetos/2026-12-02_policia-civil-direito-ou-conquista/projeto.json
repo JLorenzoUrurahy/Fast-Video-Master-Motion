@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-02_policia-civil-direito-ou-conquista",
+ "titulo": "Direito ou conquista?",
+ "tipo": "palito",
+ "modo": "",
+ "assunto": "Polícia Civil",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "roteiro",
+ "criado": "2026-12-02",
+ "formato": "9:16",
+ "perfil": "",
+ "lei": null,
+ "fontes": [
+  {
+   "ref": "https://diariodorio.com/alerj-aprova-nova-lei-organica-da-policia-civil-com-cinco-beneficios-na-carreira-dos-policiais/",
+   "sobre": "LC 204/2022 (RJ): jornada máxima de 40 horas semanais no projeto aprovado"
+  },
+  {
+   "ref": "https://www12.senado.leg.br/noticias/materias/2023/11/24/lei-organica-das-policias-civis-e-sancionada-com-vetos",
+   "sobre": "Lei 14.735/2023 (nacional): o teto de 40 horas foi vetado na sanção"
+  }
+ ],
+ "voz": {},
+ "entregas": []
+}
