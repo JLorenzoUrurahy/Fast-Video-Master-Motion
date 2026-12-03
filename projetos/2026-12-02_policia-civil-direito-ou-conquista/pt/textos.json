@@ -1,30 +1,148 @@
 {
  "titulo": "Polícia Civil — Direito ou conquista?",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-03"
+ },
  "trocas": [
-  {"escrito": "40 horas", "falado": "quarenta horas"}
+  {
+   "escrito": "40 horas",
+   "falado": "quarenta horas"
+  }
  ],
  "blocos": [
-  {"id": "gancho", "tom": "playful, mock-innocent, teasing", "fala": "Você sabia que a Lei Orgânica da Polícia Civil estabelece uma jornada de até 40 horas semanais?", "tela": ["ATÉ 40 HORAS SEMANAIS"]},
-  {"id": "expediente", "tom": "dry, ironic, unhurried", "fala": "Pois é… Entrando às nove da manhã, saindo às cinco da tarde, de segunda a sexta-feira.", "tela": ["9h às 17h · segunda a sexta"]},
-  {"id": "procurar", "tom": "curious, mischievous", "fala": "Agora, vamos procurar algumas outras coisas nessa lei?", "tela": []},
-  {"id": "folga", "tom": "deadpan, ironic", "fala": "Uma folga semanal adicional? Não encontramos.", "tela": ["FOLGA SEMANAL ADICIONAL", "NÃO ENCONTRAMOS"]},
-  {"id": "viatura", "tom": "deadpan, ironic", "fala": "Viatura individual à disposição? Também não encontramos.", "tela": ["VIATURA INDIVIDUAL", "NÃO ENCONTRAMOS"]},
-  {"id": "ue", "tom": "feigned surprise", "fala": "Ué… Mas essas coisas existem!", "tela": []},
-  {"id": "conquistas", "tom": "firm, clear, a little teacherly", "fala": "Claro que existem! São conquistas administrativas e condições de trabalho que precisamos preservar, e não benefícios automáticos e incondicionais.", "tela": ["CONQUISTAS, NÃO BENEFÍCIOS AUTOMÁTICOS"]},
-  {"id": "responsabilidade", "tom": "measured, serious", "fala": "E toda conquista precisa ser acompanhada de responsabilidade.", "tela": ["RESPONSABILIDADE"]},
-  {"id": "manutencao", "tom": "pointed, matter-of-fact", "fala": "Quem não cuida da manutenção da viatura que tem à disposição não pode reclamar se perder essa disponibilidade.", "tela": []},
-  {"id": "horario", "tom": "pointed, matter-of-fact", "fala": "Quem não respeita um horário de trabalho que já é reduzido em relação à jornada legal não pode reclamar se passar a cumprir o expediente integral.", "tela": []},
-  {"id": "logica", "tom": "explaining, calm", "fala": "E vamos lembrar da lógica da folga semanal: compensar as horas trabalhadas em operações e serviços extraordinários, inclusive aos finais de semana, evitando que o Estado tenha de remunerar essas horas.", "tela": ["A LÓGICA DA FOLGA: COMPENSAR"]},
-  {"id": "imagina", "tom": "provocative, leaning in", "fala": "Agora, imagina se resolverem formalizar tudo?", "tela": ["E SE FORMALIZAREM TUDO?"]},
-  {"id": "lista", "tom": "dry, listing, each item heavier", "fala": "Controle rigoroso de frequência, cumprimento integral da jornada, contabilização das horas extraordinárias e recolhimento diário das viaturas…", "tela": []},
-  {"id": "quer", "tom": "ironic, slow", "fala": "Será que alguém realmente quer isso?", "tela": []},
-  {"id": "problema", "tom": "reflective, serious", "fala": "O problema é que a irresponsabilidade individual pode comprometer uma conquista coletiva.", "tela": []},
-  {"id": "ruim", "tom": "frank, colloquial", "fala": "Se o sistema endurecer e passar a funcionar com toda a rigidez administrativa, vai ficar ruim pra geral.", "tela": []},
-  {"id": "respeitar", "tom": "friendly, light, smiling", "fala": "Então, vamos respeitar, né, pessoal?", "tela": []},
-  {"id": "encerramento", "tom": "", "fala": "", "tela": ["CONQUISTAS COLETIVAS.", "RESPONSABILIDADES INDIVIDUAIS.", "NÃO DEIXE QUE O ABUSO DE POUCOS PREJUDIQUE TODOS."]}
+  {
+   "id": "gancho",
+   "tom": "playful, mock-innocent, teasing",
+   "fala": "Você sabia que a Lei Orgânica da Polícia Civil estabelece uma jornada de até 40 horas semanais?",
+   "tela": [
+    "ATÉ 40 HORAS SEMANAIS"
+   ]
+  },
+  {
+   "id": "expediente",
+   "tom": "dry, ironic, unhurried",
+   "fala": "Pois é… Entrando às nove da manhã, saindo às cinco da tarde, de segunda a sexta-feira.",
+   "tela": [
+    "9h às 17h · segunda a sexta"
+   ]
+  },
+  {
+   "id": "procurar",
+   "tom": "curious, mischievous",
+   "fala": "Agora, vamos procurar algumas outras coisas nessa lei?",
+   "tela": []
+  },
+  {
+   "id": "folga",
+   "tom": "deadpan, ironic",
+   "fala": "Uma folga semanal adicional? Não encontramos.",
+   "tela": [
+    "FOLGA SEMANAL ADICIONAL",
+    "NÃO ENCONTRAMOS"
+   ]
+  },
+  {
+   "id": "viatura",
+   "tom": "deadpan, ironic",
+   "fala": "Viatura individual à disposição? Também não encontramos.",
+   "tela": [
+    "VIATURA INDIVIDUAL",
+    "NÃO ENCONTRAMOS"
+   ]
+  },
+  {
+   "id": "ue",
+   "tom": "feigned surprise",
+   "fala": "Ué… Mas essas coisas existem!",
+   "tela": []
+  },
+  {
+   "id": "conquistas",
+   "tom": "firm, clear, a little teacherly",
+   "fala": "Claro que existem! São conquistas administrativas e condições de trabalho que precisamos preservar, e não benefícios automáticos e incondicionais.",
+   "tela": [
+    "CONQUISTAS, NÃO BENEFÍCIOS AUTOMÁTICOS"
+   ]
+  },
+  {
+   "id": "responsabilidade",
+   "tom": "measured, serious",
+   "fala": "E toda conquista precisa ser acompanhada de responsabilidade.",
+   "tela": [
+    "RESPONSABILIDADE"
+   ]
+  },
+  {
+   "id": "manutencao",
+   "tom": "pointed, matter-of-fact",
+   "fala": "Quem não cuida da manutenção da viatura que tem à disposição não pode reclamar se perder essa disponibilidade.",
+   "tela": []
+  },
+  {
+   "id": "horario",
+   "tom": "pointed, matter-of-fact",
+   "fala": "Quem não respeita um horário de trabalho que já é reduzido em relação à jornada legal não pode reclamar se passar a cumprir o expediente integral.",
+   "tela": []
+  },
+  {
+   "id": "logica",
+   "tom": "explaining, calm",
+   "fala": "E vamos lembrar da lógica da folga semanal: compensar as horas trabalhadas em operações e serviços extraordinários, inclusive aos finais de semana, evitando que o Estado tenha de remunerar essas horas.",
+   "tela": [
+    "A LÓGICA DA FOLGA: COMPENSAR"
+   ]
+  },
+  {
+   "id": "imagina",
+   "tom": "provocative, leaning in",
+   "fala": "Agora, imagina se resolverem formalizar tudo?",
+   "tela": [
+    "E SE FORMALIZAREM TUDO?"
+   ]
+  },
+  {
+   "id": "lista",
+   "tom": "dry, listing, each item heavier",
+   "fala": "Controle rigoroso de frequência, cumprimento integral da jornada, contabilização das horas extraordinárias e recolhimento diário das viaturas…",
+   "tela": []
+  },
+  {
+   "id": "quer",
+   "tom": "ironic, slow",
+   "fala": "Será que alguém realmente quer isso?",
+   "tela": []
+  },
+  {
+   "id": "problema",
+   "tom": "reflective, serious",
+   "fala": "O problema é que a irresponsabilidade individual pode comprometer uma conquista coletiva.",
+   "tela": []
+  },
+  {
+   "id": "ruim",
+   "tom": "frank, colloquial",
+   "fala": "Se o sistema endurecer e passar a funcionar com toda a rigidez administrativa, vai ficar ruim pra geral.",
+   "tela": []
+  },
+  {
+   "id": "respeitar",
+   "tom": "friendly, light, smiling",
+   "fala": "Então, vamos respeitar, né, pessoal?",
+   "tela": []
+  },
+  {
+   "id": "encerramento",
+   "tom": "",
+   "fala": "",
+   "tela": [
+    "CONQUISTAS COLETIVAS.",
+    "RESPONSABILIDADES INDIVIDUAIS.",
+    "NÃO DEIXE QUE O ABUSO DE POUCOS PREJUDIQUE TODOS."
+   ]
+  }
  ],
  "historico": []
 }
