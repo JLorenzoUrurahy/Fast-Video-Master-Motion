@@ -1,0 +1,52 @@
+{
+ "id": "2026-12-04_tdah-centanafadina-o-remedio-novo-do-tdah",
+ "titulo": "Centanafadina: o remédio novo do TDAH",
+ "tipo": "motion",
+ "modo": "cenas geradas",
+ "assunto": "TDAH",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "renderizado",
+ "criado": "2026-12-04",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": {
+  "n": 4,
+  "nome": "Diagnóstico em poucas linhas",
+  "grupo": "conversão"
+ },
+ "fontes": [
+  {
+   "ref": "https://www.otsuka.co.jp/en/company/newsreleases/2026/20260727_1.html",
+   "sobre": "aprovação no FDA (Simtriyo, julho de 2026), quatro estudos de fase 3 contra placebo"
+  },
+  {
+   "ref": "https://www.medscape.com/viewarticle/fda-approves-first-ndsri-adhd-adults-and-children-2026a1000pfg",
+   "sobre": "primeiro inibidor de recaptação de noradrenalina, dopamina e serotonina para TDAH"
+  },
+  {
+   "ref": "https://ryansultan.com/blog/blog-centanafadine-simtriyo-adhd",
+   "sobre": "bula: alerta em caixa para abuso, uso indevido e dependência; estimulante do SNC"
+  },
+  {
+   "ref": "https://legis1.com/news/simtriyo-adhd-drug-dea-places-under-schedule-iii",
+   "sobre": "DEA: Schedule III a partir de 30/10/2026"
+  }
+ ],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "66,4 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-12-04"
+  }
+ ],
+ "notas": [
+  "Cartão de estilo do preset Editorial Motion Graphics falhou no Higgsfield (could not fetch media url); chave de estilo feita só pela descrição. 9 clipes, 65 s gerados."
+ ]
+}
