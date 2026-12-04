@@ -1,8 +1,11 @@
 {
  "titulo": "TDAH — Centanafadina: o remédio novo do TDAH",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-12-04"
+ },
  "trocas": [
   {
    "escrito": "TDAH",
