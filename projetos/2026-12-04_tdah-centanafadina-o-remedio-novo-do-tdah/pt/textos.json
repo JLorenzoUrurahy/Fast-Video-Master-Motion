@@ -17,7 +17,7 @@
   {
    "id": "gancho",
    "tom": "direct, intriguing",
-   "fala": "Novo remédio de TDAH vem gerando opiniões diversas. Vale o alerta! Três perguntas antes de pedir o remédio novo do TDAH.",
+   "fala": "Novo remédio de TDAH vem gerando opiniões diversas. Vale o alerta! Três perguntas antes de pedir o seu.",
    "tela": [
     "3 PERGUNTAS ANTES DE PEDIR"
    ]
@@ -160,6 +160,13 @@
    "campo": "fala",
    "de": "Três perguntas antes de pedir o remédio novo do TDAH.",
    "para": "Novo remédio de TDAH vem gerando opiniões diversas. Vale o alerta! Três perguntas antes de pedir o remédio novo do TDAH."
+  },
+  {
+   "data": "2026-12-04",
+   "bloco": "gancho",
+   "campo": "fala",
+   "de": "Novo remédio de TDAH vem gerando opiniões diversas. Vale o alerta! Três perguntas antes de pedir o remédio novo do TDAH.",
+   "para": "Novo remédio de TDAH vem gerando opiniões diversas. Vale o alerta! Três perguntas antes de pedir o seu."
   }
  ]
 }
