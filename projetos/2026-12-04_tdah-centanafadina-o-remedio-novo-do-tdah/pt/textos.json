@@ -17,7 +17,7 @@
   {
    "id": "gancho",
    "tom": "direct, intriguing",
-   "fala": "Três perguntas antes de pedir o remédio novo do TDAH.",
+   "fala": "Novo remédio de TDAH vem gerando opiniões diversas. Vale o alerta! Três perguntas antes de pedir o remédio novo do TDAH.",
    "tela": [
     "3 PERGUNTAS ANTES DE PEDIR"
    ]
@@ -153,5 +153,13 @@
    "como saber se um remédio tem registro na Anvisa"
   ]
  },
- "historico": []
+ "historico": [
+  {
+   "data": "2026-12-04",
+   "bloco": "gancho",
+   "campo": "fala",
+   "de": "Três perguntas antes de pedir o remédio novo do TDAH.",
+   "para": "Novo remédio de TDAH vem gerando opiniões diversas. Vale o alerta! Três perguntas antes de pedir o remédio novo do TDAH."
+  }
+ ]
 }
