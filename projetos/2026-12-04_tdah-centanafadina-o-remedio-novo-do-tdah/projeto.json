@@ -2,12 +2,12 @@
  "id": "2026-12-04_tdah-centanafadina-o-remedio-novo-do-tdah",
  "titulo": "Centanafadina: o remédio novo do TDAH",
  "tipo": "motion",
- "modo": "",
+ "modo": "cenas geradas",
  "assunto": "TDAH",
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "renderizado",
  "criado": "2026-12-04",
  "formato": "9:16",
  "perfil": "joao",
@@ -34,6 +34,19 @@
    "sobre": "DEA: Schedule III a partir de 30/10/2026"
   }
  ],
- "voz": {},
- "entregas": []
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "66,4 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-12-04"
+  }
+ ],
+ "notas": [
+  "Cartão de estilo do preset Editorial Motion Graphics falhou no Higgsfield (could not fetch media url); chave de estilo feita só pela descrição. 9 clipes, 65 s gerados."
+ ]
 }
