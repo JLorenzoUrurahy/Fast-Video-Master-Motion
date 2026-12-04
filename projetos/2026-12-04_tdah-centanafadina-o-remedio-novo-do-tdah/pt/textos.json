@@ -1,0 +1,43 @@
+{
+ "titulo": "TDAH — Centanafadina: o remédio novo do TDAH",
+ "idioma": "pt",
+ "estado": "rascunho",
+ "aprovacao": null,
+ "trocas": [
+  {"escrito": "TDAH", "falado": "tê dê á agá"},
+  {"escrito": "Anvisa", "falado": "Anvisa"}
+ ],
+ "blocos": [
+  {"id": "gancho", "tom": "direct, intriguing", "fala": "Três perguntas antes de você pedir o remédio novo do TDAH.", "tela": ["3 PERGUNTAS ANTES DE PEDIR"]},
+  {"id": "nome", "tom": "informative, brisk", "fala": "Ele se chama centanafadina. Foi aprovado nos Estados Unidos em julho, e já tem muita gente procurando.", "tela": ["CENTANAFADINA", "Aprovado nos EUA · julho de 2026"]},
+  {"id": "novidade", "tom": "curious, a little impressed", "fala": "A novidade: ele mexe em três mensageiros do cérebro de uma vez. Dopamina, noradrenalina e serotonina.", "tela": ["DOPAMINA", "NORADRENALINA", "SEROTONINA"]},
+  {"id": "aposta", "tom": "measured, careful", "fala": "A serotonina é a aposta para humor e ansiedade, que pesam muito em quem tem TDAH. Aposta. Ainda não é certeza.", "tela": ["APOSTA ≠ CERTEZA"]},
+  {"id": "pergunta1", "tom": "firm, clear", "fala": "Primeira pergunta: ele tem registro na Anvisa? Não. Aqui ele não pode ser vendido. Se te oferecerem pela internet, desconfia.", "tela": ["1 · TEM REGISTRO NA ANVISA?", "NÃO"]},
+  {"id": "pergunta2", "tom": "firm, slightly provocative", "fala": "Segunda: ele é melhor que o remédio que você já toma? Ninguém sabe. Nos estudos, ele ganhou do placebo. Ninguém botou os dois lado a lado.", "tela": ["2 · É MELHOR QUE O SEU?", "NINGUÉM TESTOU"]},
+  {"id": "pergunta3", "tom": "serious, direct", "fala": "Terceira: você leu a bula americana? Ele é estimulante, tem alerta de abuso e dependência, e lá virou remédio controlado.", "tela": ["3 · VOCÊ LEU A BULA?", "ESTIMULANTE · CONTROLADO"]},
+  {"id": "virada", "tom": "calmer, fair", "fala": "Mas isso não quer dizer que ele é ruim. Quer dizer que ainda é cedo.", "tela": ["CEDO NÃO É RUIM"]},
+  {"id": "veredito", "tom": "warm, assured", "fala": "Se você respondeu não às três, a sua conversa não é com a farmácia. É com o seu médico.", "tela": ["FALE COM SEU MÉDICO"]},
+  {"id": "fecho", "tom": "curious, open", "fala": "E aí: você trocaria o remédio que funciona por um que acabou de chegar?", "tela": ["VOCÊ TROCARIA?"]}
+ ],
+ "ganchos": [
+  {"tipo": "pergunta", "fala": "Três perguntas antes de você pedir o remédio novo do TDAH.", "tela": "3 PERGUNTAS ANTES DE PEDIR", "porque": "promete o teste e a pessoa fica para se avaliar"},
+  {"tipo": "contra a corrente", "fala": "Remédio novo não é remédio melhor.", "tela": "NOVO NÃO É MELHOR", "porque": "contraria a pressa de quem já quer trocar"},
+  {"tipo": "número", "fala": "Três mensageiros do cérebro de uma vez. É o remédio novo do TDAH.", "tela": "3 MENSAGEIROS DE UMA VEZ", "porque": "abre pela novidade técnica, que é o que faz as pessoas procurarem"}
+ ],
+ "roteirizador": {
+  "fonte": [{"tipo": "print", "ref": "carrossel de outro criador (8 prints) sobre a centanafadina: usado só como assunto"}],
+  "perfil": "joao",
+  "lei": {"n": 4, "porque": "o tema pede autoavaliação antes de uma decisão (pedir o remédio), e o ritmo do perfil pede conversão depois da Lei 5"},
+  "alternativas": [
+   {"n": 3, "porque": "quebrar a crença de que remédio novo é remédio melhor; também casa com o tema"},
+   {"n": 10, "porque": "a notícia circula confusa (aprovado aqui? estimulante ou não?); daria para só organizar"}
+  ],
+  "ideia": "Antes de pedir o remédio novo do TDAH, responda três perguntas: registro, comparação e bula.",
+  "promessa": "três perguntas para saber se é a hora de pedir a centanafadina",
+  "laco": "'três perguntas' abre no bloco 1 e fecha no veredito (bloco 9)",
+  "virada": "isso não quer dizer que ele é ruim, quer dizer que ainda é cedo",
+  "tom": "provocador",
+  "sobras": ["o que é placebo e por que comparar só com ele não basta", "como saber se um remédio tem registro na Anvisa"]
+ },
+ "historico": []
+}
