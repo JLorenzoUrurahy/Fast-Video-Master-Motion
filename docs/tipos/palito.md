@@ -39,3 +39,31 @@ com o preset `Stickman Cartoon` (`237dd06c-3729-4895-9672-1c623c4266e0`). O que 
   schoolboy-sized figure", sem as palavras child/kid, que o filtro do modelo costuma barrar.
 - Alguns clipes voltam com um leve tom acinzentado em parte dos planos. Não quebra o vídeo, mas
   vale olhar a tira de quadros de cada clipe antes de montar.
+
+## Cena por cena com quadro inicial (vídeo 20, Alliance Barra)
+
+Variante que deu mais controle e saiu mais barata (61 s, 128 créditos): em vez de bloco com
+vários cortes, **cada fala ganha uma ilustração própria e o clipe parte dela**.
+
+1. **Folha de elenco** — uma imagem 16:9 em `seedream_v5_pro` com todos os bonecos lado a lado,
+   usando o card do preset em `image_references`. Conferir antes de seguir.
+2. **Um quadro inicial por cena** — 9:16, com a folha de elenco em `image_references`, a fórmula
+   de estilo repetida e "personagens nos dois terços de cima, terço de baixo vazio" (é onde a
+   legenda cai). Aqui já se vê se saiu texto, cor errada ou boneco trocado, a 1,25 crédito.
+3. **Clipe** — `minimax_h3` com o quadro em `start_image`, um plano só, câmera parada, ação
+   descrita em ordem. O mesmo quadro serve a mais de um clipe (plano do sofá, plano do psicólogo).
+4. **Contraste em duas metades** (NA TELA / NO TATAME): um clipe por metade e o corte cai na
+   palavra. No `segmentos.json`, o quarto valor (`usa`) aproveita só o começo do clipe:
+   `[5, 25.76, 3.24, 3.7]`. Os selos do alto entram como estilo extra no `.ass`.
+5. **Cartão final com logotipo** — `tipos/palito/cartao.py`: a cena é gerada com uma faixa preta
+   vazia na parede e o logotipo **real** do cliente é colado aqui, com endereço e balão de
+   chamada em sincronia com a fala. Logotipo nunca é gerado.
+
+- ⚠ **O `minimax_h3` recusa clipe de 4 s** ("Something went wrong", crédito devolvido na hora).
+  O mínimo que roda é **5 s**. Fala de 3 s: gerar 5 s e usar o começo.
+- ⚠ **Filtro com boneco pequeno de quimono**: três das quatro cenas do tatame voltaram `nsfw`
+  em todas as tentativas, mudando o prompt ou não (crédito devolvido). A saída é
+  `tipos/palito/vivo.py`, que anima a ilustração aqui (aproximação, pulinhos, câmera correndo
+  de lado). Não insistir mais de duas vezes; outros modelos custam de 8 a 16 créditos por segundo.
+- A fila aceitou até 6 gerações de vídeo ao mesmo tempo (antes eram 3 ou 4).
+- `montar.py` agora recebe a pasta de trabalho: `python3 tipos/palito/montar.py saida.mp4 <pasta>`.

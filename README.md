@@ -112,7 +112,7 @@ Fast-Video-Master-Motion/
 ├── nucleo/                            ferramentas comuns: projeto, textos, narração, legenda, banco de imagens, conferência
 ├── painel/                            a página do João no claude.ai
 ├── tipos/
-│   ├── palito/                        montagem dos clipes do Higgsfield
+│   ├── palito/                        montagem dos clipes do Higgsfield, cartão final com logotipo, animação local
 │   ├── motion/prints/                 renderizador de prints e gráficos
 │   ├── motion/checagem/               renderizador de checagem de fatos
 │   ├── motion/arte/                   renderizador de arte pronta (cartazes e recortes)
@@ -139,7 +139,7 @@ geradas, o conector do Higgsfield. Montagem do ambiente: [docs/ambiente.md](docs
 
 | Item | Situação |
 |---|---|
-| Bonecos Palito | em produção: 2 vídeos entregues |
+| Bonecos Palito | em produção: 3 vídeos entregues |
 | Motion Stories | em produção: 6 vídeos entregues (cenas geradas, prints, checagem, arte pronta, explainer com cenas geradas, explainer com prints) |
 | Histórias com Mapas | template aprovado em teste; falta o primeiro vídeo próprio |
 | Criativos Comerciais | em produção: 2 anúncios entregues (institucional de serviço em 2 idiomas; lista de motivos de um aplicativo) |

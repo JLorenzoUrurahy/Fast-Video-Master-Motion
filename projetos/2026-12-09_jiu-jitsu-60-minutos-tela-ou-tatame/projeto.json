@@ -2,12 +2,12 @@
  "id": "2026-12-09_jiu-jitsu-60-minutos-tela-ou-tatame",
  "titulo": "60 minutos tela ou tatame",
  "tipo": "palito",
- "modo": "",
+ "modo": "clipes gerados + cartão final com logotipo",
  "assunto": "Jiu-jitsu",
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "entregue",
  "criado": "2026-12-09",
  "formato": "9:16",
  "perfil": "joao",
@@ -17,6 +17,21 @@
   "grupo": "vínculo"
  },
  "fontes": [],
- "voz": {},
- "entregas": []
+ "voz": {
+  "pt": "1 · Lendário"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "61,2 s",
+   "voz": "1 · Lendário",
+   "rodizio": true,
+   "data": "2026-12-09"
+  }
+ ],
+ "higgsfield": {
+  "creditos": 128,
+  "pecas": "14 ilustrações (seedream_v5_pro) e 10 clipes (minimax_h3: 4 de 6-7 s e 6 de 5 s); 3 cenas do tatame barradas pelo filtro foram animadas aqui (tipos/palito/vivo.py)"
+ },
+ "pauta": "trend de carrossel \"tela x tatame\" enviada pelo João (6 slides) adaptada para história: pais no psicólogo infantil, objeções, quatro contrastes, fecho na Alliance Barra com chamada para direct; logotipo da Alliance enviado e autorizado por ele"
 }

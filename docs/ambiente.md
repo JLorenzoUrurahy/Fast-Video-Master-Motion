@@ -37,12 +37,28 @@ Openverse e Wikimedia não pedem chave.
 Montserrat (licença SIL OFL). Os `.woff2` dos renderizadores estão em `tipos/*/fonts/`.
 Para a legenda queimada pelo ffmpeg, instalar o `.ttf` em `/root/.fonts` a cada sessão:
 o nome interno da fonte é **`Montserrat Thin Black`**; com `--fonte Montserrat` o ffmpeg
-troca por outra sem avisar.
+troca por outra sem avisar. Receita (com `pip install fonttools brotli`): abrir
+`tipos/motion/checagem/fonts/montserrat-latin-900-normal.woff2` com `fontTools.ttLib.TTFont`,
+pôr `flavor = None` e salvar como `/root/.fonts/Montserrat-Black.ttf`; depois `fc-cache -f`.
+
+## Quando o contêiner é trocado no meio do trabalho
+
+O disco some, menos o que já foi para o GitHub. **Fazer commit e push cedo** (roteiro, segmentos,
+scripts) e lembrar que quase tudo que custa dinheiro continua guardado fora daqui:
+
+- **Higgsfield**: imagens e clipes seguem no endereço de resultado; `jobs_wait` devolve a URL.
+- **ElevenLabs**: a narração fica no histórico. `GET /v1/history` lista, `GET /v1/history/<id>/audio`
+  baixa o mesmo áudio. Os tempos por palavra voltam com `POST /v1/forced-alignment` (áudio + texto
+  falado). Não narrar de novo: gasta caracteres e muda os tempos.
+- **Anexos do João**: somem do disco. O logotipo foi recuperado do histórico da sessão
+  (`/root/.claude/projects/-home-user/<sessão>.jsonl`, imagens em base64).
+- ⚠ Em 09/12/2026 a conta do ElevenLabs apareceu no plano **gratuito**, que não aceita as vozes
+  do rodízio pela API (erro 402). Conferir com `GET /v1/user/subscription` antes de narrar.
 
 ## Higgsfield
 
 Usado pelo conector (MCP), não por chave. Modelos: `seedream_v5_pro` (imagem, 1,25 crédito)
-e `minimax_h3` (vídeo, 2 créditos por segundo, clipes de 4 a 15 s). Entram 3 gerações de
+e `minimax_h3` (vídeo, 2 créditos por segundo, clipes de 5 a 15 s; 4 s é recusado). Entram 3 gerações de
 vídeo por vez; a quarta volta `429`. Conferir o saldo antes de começar um vídeo de Palito
 ou de Motion com cenas geradas.
 
