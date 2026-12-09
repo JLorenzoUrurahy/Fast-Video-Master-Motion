@@ -1,0 +1,36 @@
+{
+ "id": "2026-11-30_frixzer-5-as-contas-da-casa",
+ "titulo": "5 As contas da casa",
+ "tipo": "criativo",
+ "modo": "app (funcionalidade)",
+ "assunto": "Frixzer",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-30",
+ "formato": "9:16",
+ "perfil": "",
+ "lei": null,
+ "fontes": [
+  {
+   "fato": "Textos e telas do material oficial",
+   "urls": [
+    "https://frixzer.com.br/"
+   ]
+  }
+ ],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "21,6 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-11-30"
+  }
+ ],
+ "ordem": 5
+}

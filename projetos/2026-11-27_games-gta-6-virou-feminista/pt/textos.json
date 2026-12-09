@@ -1,0 +1,197 @@
+{
+ "titulo": "Games — GTA 6 virou feminista? (roteiro do João, 27/11/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "trocas": [
+  {
+   "escrito": "GTA 6",
+   "falado": "GTA seis"
+  },
+  {
+   "escrito": "GTA IV",
+   "falado": "GTA quatro"
+  },
+  {
+   "escrito": "20 minutos",
+   "falado": "vinte minutos"
+  },
+  {
+   "escrito": "Lucia",
+   "falado": "Lucía"
+  },
+  {
+   "escrito": "Jason",
+   "falado": "Djêison"
+  },
+  {
+   "escrito": "Roman",
+   "falado": "Rôman"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "playful, intrigued, leaning in",
+   "fala": "GTA 6 virou feminista?",
+   "tela": [
+    "GTA 6 VIROU FEMINISTA?"
+   ]
+  },
+  {
+   "id": "espera",
+   "tom": "amused, mock alarm",
+   "fala": "Você esperou mais de uma década pelo GTA 6. Aí abre o Instagram e descobre que a missão mais temida de Vice City é lavar a louça.",
+   "tela": [
+    "13 ANOS DE ESPERA",
+    "MISSÃO MAIS TEMIDA: LAVAR A LOUÇA"
+   ]
+  },
+  {
+   "id": "memes",
+   "tom": "quick, light, playful pace",
+   "fala": "Tem meme de missão pra cuidar da Lucia com cólica, de cancelar o rolê com os amigos pra levar ela ao shopping… E tem até a piada de deixar a Lucia presa pro Jason curtir a vida. Os caras acharam um jeito de transformar cadeia em modo solteiro.",
+   "tela": [
+    "MEME",
+    "MONTAGEM",
+    "CADEIA = MODO SOLTEIRO"
+   ]
+  },
+  {
+   "id": "real",
+   "tom": "matter-of-fact",
+   "fala": "O que existe de verdade no jogo é bem menor: umas tarefas opcionais, tipo comprar flores e passar no mercado. O resto é montagem.",
+   "tela": [
+    "O QUE EXISTE NO JOGO",
+    "TAREFAS OPCIONAIS",
+    "COMPRAR FLORES",
+    "PASSAR NO MERCADO",
+    "O RESTO É MONTAGEM"
+   ]
+  },
+  {
+   "id": "rotulo",
+   "tom": "measured",
+   "fala": "Daí veio o rótulo de “GTA feminista”. A história que a Rockstar apresentou é sobre dois criminosos que precisam confiar um no outro depois que um golpe dá errado.",
+   "tela": [
+    "O RÓTULO",
+    "“GTA FEMINISTA”",
+    "A HISTÓRIA",
+    "DOIS CRIMINOSOS E UM GOLPE QUE DEU ERRADO"
+   ]
+  },
+  {
+   "id": "cliche",
+   "tom": "amused, then thoughtful",
+   "fala": "Já nos memes, o Jason virou marido de sitcom e a Lucia virou a mulher que estraga o rolê. Repara como até a zoeira depende de um monte de clichê.",
+   "tela": [
+    "NOS MEMES",
+    "JASON: MARIDO DE SITCOM",
+    "LUCIA: A QUE ESTRAGA O ROLÊ",
+    "ATÉ A ZOEIRA DEPENDE DE CLICHÊ"
+   ]
+  },
+  {
+   "id": "roman",
+   "tom": "deadpan, punchy",
+   "fala": "Agora, se o jogo me obrigar a passar 20 minutos no shopping, eu vou reclamar também. O Roman me chamava pra jogar boliche no GTA IV e eu já queria jogar o celular dele pela janela.",
+   "tela": [
+    "20 MINUTOS NO SHOPPING?",
+    "EU RECLAMO TAMBÉM",
+    "ROMAN CHAMANDO",
+    "“VAMOS JOGAR BOLICHE?”"
+   ]
+  },
+  {
+   "id": "virada",
+   "tom": "confident, inviting, playful",
+   "fala": "Mas o melhor dessa história é que a galera pegou um jogo sobre dois criminosos e transformou num jogo em que o maior medo do Jason é ouvir “amor, passa no mercado na volta”.",
+   "tela": [
+    "O MAIOR MEDO DO JASON",
+    "“AMOR, PASSA NO MERCADO NA VOLTA”"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "sly",
+   "fala": "E, pelo tamanho da briga nos comentários, essa missão já tá com cinco estrelas.",
+   "tela": [
+    "MISSÃO: BRIGA NOS COMENTÁRIOS",
+    "★★★★★"
+   ]
+  }
+ ],
+ "historico": [
+  {
+   "data": "2026-11-27",
+   "bloco": "real",
+   "campo": "fala",
+   "de": "(não existia)",
+   "para": "O que existe de verdade no jogo é bem menor: umas tarefas opcionais, tipo comprar flores e passar no mercado. O resto é montagem."
+  },
+  {
+   "data": "2026-11-27",
+   "bloco": "virada",
+   "campo": "fala",
+   "de": "…a galera pegou um jogo sobre dois criminosos e inventou um em que o maior medo do Jason é ouvir…",
+   "para": "…a galera pegou um jogo sobre dois criminosos e transformou num jogo em que o maior medo do Jason é ouvir…"
+  },
+  {
+   "data": "2026-11-27",
+   "bloco": "espera",
+   "campo": "tela+",
+   "de": "",
+   "para": "SEM DADO OFICIAL"
+  },
+  {
+   "data": "2026-11-27",
+   "bloco": "espera",
+   "campo": "tela-3",
+   "de": "SEM DADO OFICIAL",
+   "para": ""
+  }
+ ],
+ "ganchos": [
+  {
+   "tipo": "pergunta",
+   "fala": "GTA 6 virou feminista?",
+   "tela": "GTA 6 VIROU FEMINISTA?",
+   "porque": "é o gancho do João: a pergunta que o feed inteiro está fazendo"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "joao",
+  "lei": {
+   "n": 8,
+   "porque": "roteiro do João; comentário leve e engraçado com uma leitura por baixo (a zoeira vive de clichê). É do grupo de conversão, que é o que o ritmo pede depois da Lei 3"
+  },
+  "alternativas": [
+   {
+    "n": 3,
+    "porque": "tratar como quebra de crença (\"o GTA virou feminista\"); repetiria o grupo de tensão do vídeo anterior"
+   }
+  ],
+  "fonte": [
+   {
+    "tipo": "roteiro do João",
+    "ref": "enviado no chat em 27/11/2026, com 16 prints"
+   },
+   {
+    "tipo": "pesquisa",
+    "ref": "imprensa e guias de 18 a 27/11/2026; lista em projeto.json"
+   }
+  ],
+  "ideia": "O rótulo de \"GTA feminista\" nasceu de memes e montagens em cima de umas poucas tarefas opcionais; a zoeira diz mais sobre os clichês de quem zoa do que sobre o jogo.",
+  "promessa": "Entender de onde veio o rótulo e o que existe de verdade no jogo.",
+  "laco": "A pergunta do gancho (virou feminista?) fecha no bloco da virada.",
+  "virada": "O que existe no jogo é bem menor que o meme: tarefas opcionais.",
+  "tom": "leve, bem-humorado",
+  "sobras": [
+   "\"Jogo mais desinstalado da história\": boato sem dado oficial",
+   "Jogadores adiando buscar a Lucia na prisão: o jogo põe limite, ela liga e pega o ônibus"
+  ]
+ },
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-11-27"
+ }
+}

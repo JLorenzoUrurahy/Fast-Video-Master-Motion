@@ -1,0 +1,102 @@
+{
+ "titulo": "Frixzer — As contas da casa (criativo 5 de 5, 30/11/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-11-30"
+ },
+ "trocas": [
+  {
+   "escrito": "14 dias",
+   "falado": "catorze dias"
+  },
+  {
+   "escrito": "frixzer.com.br",
+   "falado": "Fríkzer ponto com ponto bê erre"
+  },
+  {
+   "escrito": "Frixzer",
+   "falado": "Fríkzer"
+  },
+  {
+   "escrito": "230",
+   "falado": "duzentos e trinta"
+  },
+  {
+   "escrito": "3 vezes",
+   "falado": "três vezes"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "friendly, warm",
+   "fala": "Divide as contas da casa? Divide o Frixzer também.",
+   "tela": [
+    "Divide as contas da casa?",
+    "Divide o Frixzer também"
+   ]
+  },
+  {
+   "id": "passo1",
+   "tom": "calm, confident",
+   "fala": "Crie um espaço compartilhado e convide quem divide as contas com você.",
+   "tela": [
+    "Espaço compartilhado",
+    "Convide quem divide as contas"
+   ]
+  },
+  {
+   "id": "passo2",
+   "tom": "",
+   "fala": "Cada pessoa entra com o próprio login e um papel. E o seu espaço pessoal continua privado.",
+   "tela": [
+    "Cada um com seu login",
+    "Seu espaço continua privado"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "warm, inviting",
+   "fala": "Teste 14 dias grátis, sem cartão. Em frixzer.com.br.",
+   "tela": [
+    "14 dias grátis, sem cartão",
+    "Experimentar grátis",
+    "frixzer.com.br"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, confident, low",
+   "fala": "Frixzer. Finanças sem fricção.",
+   "tela": [
+    "Finanças sem fricção."
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "dor",
+   "fala": "Divide as contas da casa? Divide o Frixzer também.",
+   "tela": "Divide as contas da casa?",
+   "porque": "pergunta do dia a dia que a funcionalidade resolve"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "cliente",
+  "fonte": [
+   {
+    "tipo": "material oficial da TAIMATECH (zip de 27/11/2026)",
+    "ref": "textos-oficiais.md e telas reais do app"
+   },
+   {
+    "tipo": "site",
+    "ref": "https://frixzer.com.br/"
+   }
+  ],
+  "ideia": "As contas da casa",
+  "tom": "o da marca: direto, do dia a dia, sem jargão de banco"
+ }
+}

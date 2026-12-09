@@ -14,7 +14,7 @@ templates de cada tipo de vídeo e o arquivo organizado de tudo que já foi prod
 | **A** | **Bonecos Palito** | histórias e conteúdos com humor ou emoção | roteiro ou tema | sim, ~2 por segundo | [palito](docs/tipos/palito.md) |
 | **B** | **Motion Stories** | explicação, tutorial, checagem de fatos | roteiro, prints ou tema | só no modo de cenas geradas | [motion](docs/tipos/motion.md) |
 | **C** | **Histórias com Mapas** | geopolítica, rotas, "onde isso acontece" | roteiro com países e lugares | não | [mapa](docs/tipos/mapa.md) |
-| **D** | **Criativos Comerciais** | anúncio de empresa de serviço | site da empresa e, se houver, PDFs | não | [criativo](docs/tipos/criativo.md) |
+| **D** | **Criativos Comerciais** | anúncio de empresa de serviço ou de aplicativo | site da empresa e, se houver, PDFs | não | [criativo](docs/tipos/criativo.md) |
 
 Todo trabalho novo começa com a mesma pergunta: **PALITO? MOTION? MAPA? CRIATIVO?**
 
@@ -112,13 +112,13 @@ Fast-Video-Master-Motion/
 ├── nucleo/                            ferramentas comuns: projeto, textos, narração, legenda, banco de imagens, conferência
 ├── painel/                            a página do João no claude.ai
 ├── tipos/
-│   ├── palito/                        montagem dos clipes do Higgsfield
+│   ├── palito/                        montagem dos clipes do Higgsfield, cartão final com logotipo, animação local
 │   ├── motion/prints/                 renderizador de prints e gráficos
 │   ├── motion/checagem/               renderizador de checagem de fatos
 │   ├── motion/arte/                   renderizador de arte pronta (cartazes e recortes)
-│   ├── motion/explainer/              renderizador de gráficos animados (13 tipos de cena) e demonstração
+│   ├── motion/explainer/              renderizador de gráficos animados e prints (18 tipos de cena) e demonstração
 │   ├── mapa/                          template do mapa-múndi
-│   └── criativo/                      leitor de site e renderizador de anúncio
+│   └── criativo/                      leitor de site e renderizadores de anúncio (serviço e, em app/, aplicativo)
 ├── projetos/                          um projeto por vídeo, organizado por assunto
 └── registro/                          o que foi entregue, com tipo, idioma, duração e voz
 ```
@@ -139,10 +139,10 @@ geradas, o conector do Higgsfield. Montagem do ambiente: [docs/ambiente.md](docs
 
 | Item | Situação |
 |---|---|
-| Bonecos Palito | em produção: 2 vídeos entregues |
-| Motion Stories | em produção: 4 vídeos entregues (cenas geradas, prints, checagem, arte pronta); modo explainer pronto, com demonstração |
+| Bonecos Palito | em produção: 3 vídeos entregues |
+| Motion Stories | em produção: 6 vídeos entregues (cenas geradas, prints, checagem, arte pronta, explainer com cenas geradas, explainer com prints) |
 | Histórias com Mapas | template aprovado em teste; falta o primeiro vídeo próprio |
-| Criativos Comerciais | em produção: 1 anúncio entregue em 2 idiomas |
+| Criativos Comerciais | em produção: 2 anúncios entregues (institucional de serviço em 2 idiomas; lista de motivos de um aplicativo) |
 | Aprovação de textos | ferramenta pronta; ligada ao renderizador de Criativos |
 | Painel | primeira versão no ar: pedidos, aprovação de textos, biblioteca dos vídeos |
 
