@@ -1,0 +1,87 @@
+{
+ "titulo": "Talos Air — 1 · Relatório com a sua marca",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-09"
+ },
+ "trocas": [
+  {
+   "escrito": "TalosAir",
+   "falado": "Tálos Ér"
+  },
+  {
+   "escrito": "talosair.com",
+   "falado": "tálos ér ponto com"
+  },
+  {
+   "escrito": "2D e 3D",
+   "falado": "dois D e três D"
+  },
+  {
+   "escrito": "100%",
+   "falado": "cem por cento"
+  },
+  {
+   "escrito": "ANAC",
+   "falado": "Anác"
+  },
+  {
+   "escrito": "CSV",
+   "falado": "cê esse vê"
+  },
+  {
+   "escrito": "PDF",
+   "falado": "pê dê éfe"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "confident, direct",
+   "fala": "Seu voo foi impecável. E o relatório que o cliente recebeu?",
+   "tela": [
+    "E O RELATÓRIO?"
+   ]
+  },
+  {
+   "id": "dor",
+   "tom": "dry, matter-of-fact",
+   "fala": "Planilha improvisada e print de tela não passam confiança.",
+   "tela": [
+    "Planilha e print não passam confiança"
+   ]
+  },
+  {
+   "id": "o-que-faz",
+   "tom": "clear, assured",
+   "fala": "No TalosAir, você exporta laudos e diários de voo em PDF, com o logotipo e o nome da sua empresa. Em um clique.",
+   "tela": [
+    "Relatórios PDF Whitelabel",
+    "Seu logotipo · 1 clique",
+    "Whitelabel no plano Enterprise"
+   ]
+  },
+  {
+   "id": "prova",
+   "tom": "steady, professional",
+   "fala": "Diário de voo completo em CSV ou PDF, pronto para auditorias, clientes e registros da ANAC.",
+   "tela": [
+    "Diário de voo · CSV e PDF",
+    "Auditorias · Clientes · ANAC"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "inviting, calm",
+   "fala": "Crie sua conta grátis e teste com até dez voos. Em talosair.com.",
+   "tela": [
+    "The Sentinel of Your Air Operations.",
+    "Começar Gratuitamente",
+    "talosair.com"
+   ]
+  }
+ ],
+ "historico": []
+}

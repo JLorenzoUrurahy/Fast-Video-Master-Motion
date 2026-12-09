@@ -1,0 +1,76 @@
+{
+ "id": "2026-12-08_talos-air-criativos-do-site-3-videos",
+ "titulo": "Criativos do site (3 vídeos)",
+ "tipo": "criativo",
+ "modo": "",
+ "assunto": "Talos Air",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "renderizado",
+ "criado": "2026-12-08",
+ "formato": "9:16",
+ "perfil": "",
+ "lei": null,
+ "fontes": [
+  {
+   "ref": "https://talosair.com/",
+   "sobre": "home, planos, termos, privacidade e reembolso lidos em 08/12/2026 (6 páginas, 6 imagens, 1 vídeo de capa)"
+  }
+ ],
+ "voz": {
+  "pt": "3 · Vagner (v1), 1 · Lendário (v2), 2 · Beto (v3)"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "video": "1 · Relatório com a sua marca",
+   "duracao": "28,2 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-12-09"
+  },
+  {
+   "idioma": "pt",
+   "video": "2 · Zero upload de mídias",
+   "duracao": "26,4 s",
+   "voz": "1 · Lendário",
+   "rodizio": true,
+   "data": "2026-12-09"
+  },
+  {
+   "idioma": "pt",
+   "video": "3 · Pré-voo em um só painel",
+   "duracao": "29,2 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-12-09"
+  }
+ ],
+ "ficha": {
+  "o_que_faz": "Plataforma em nuvem para piloto e empresa de drone: diário de voo, telemetria em mapas 2D/3D, consulta de espaço aéreo e relatórios em PDF.",
+  "para_quem": [
+   "piloto de drone",
+   "empresa que opera drones e entrega relatório ao cliente"
+  ],
+  "diferencial": "Zero upload de mídias: só os flight logs leves vão para a nuvem; fotos e vídeos ficam 100% locais.",
+  "prova": "O site não traz cases, clientes nem números de uso. A prova disponível são os recursos descritos, o teste grátis (até 10 voos) e o reembolso em 14 dias.",
+  "acao": "Começar Gratuitamente / Criar conta grátis em talosair.com",
+  "tom": "técnico, direto, de cabine (cockpit, sentinela, operação)",
+  "marca": {
+   "fundo": "#07131d",
+   "ciano": "#00d2ff",
+   "laranja": "#e68621",
+   "slogan": "The Sentinel of Your Air Operations."
+  },
+  "ressalva": "Termos: dados de espaço aéreo e meteorologia são auxiliares e não substituem autorização oficial de voo."
+ },
+ "angulos": [
+  "1 · Relatório com a sua marca (PDF whitelabel e diário de voo)",
+  "2 · Zero upload: seus vídeos ficam no seu computador",
+  "3 · Pré-voo num só painel (espaço aéreo, vento, baterias)"
+ ],
+ "notas": [
+  "Três criativos de 30 s a partir de 6 imagens e do vídeo de capa do site. Renderizador copiado para a pasta de trabalho e ajustado à marca (cores, logotipo, botão). Sem telas do painel: pedir capturas ao dono para a próxima rodada."
+ ]
+}

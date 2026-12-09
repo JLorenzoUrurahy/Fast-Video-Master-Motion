@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-02_policia-civil-direito-ou-conquista",
+ "titulo": "Direito ou conquista?",
+ "tipo": "palito",
+ "modo": "",
+ "assunto": "Polícia Civil",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "renderizado",
+ "criado": "2026-12-02",
+ "formato": "9:16",
+ "perfil": "",
+ "lei": null,
+ "fontes": [
+  {
+   "ref": "https://diariodorio.com/alerj-aprova-nova-lei-organica-da-policia-civil-com-cinco-beneficios-na-carreira-dos-policiais/",
+   "sobre": "LC 204/2022 (RJ): jornada máxima de 40 horas semanais no projeto aprovado"
+  },
+  {
+   "ref": "https://www12.senado.leg.br/noticias/materias/2023/11/24/lei-organica-das-policias-civis-e-sancionada-com-vetos",
+   "sobre": "Lei 14.735/2023 (nacional): o teto de 40 horas foi vetado na sanção"
+  }
+ ],
+ "voz": {
+  "pt": "1 · Lendário"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "99,2 s",
+   "voz": "1 · Lendário",
+   "rodizio": true,
+   "data": "2026-12-03"
+  }
+ ],
+ "notas": [
+  "Decisão do João em 03/12: este vídeo sai SEM assinatura (@joaoururahy fora da legenda queimada, da capa e do cartão final).",
+  "13 clipes gerados (92 s pedidos) + cartão final de texto feito aqui. Sem assinatura em nenhuma peça."
+ ],
+ "assinatura": false
+}
