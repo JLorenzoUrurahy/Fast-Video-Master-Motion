@@ -1,0 +1,6 @@
+{"fundo": "../midia/hf/c14.png", "logo": "../midia/hf/logo-alliance.png", "dur": 6.4, "desce": 70,
+ "placa": [70, 160, 1010, 640],
+ "logo_t": 0.7,
+ "linhas": [{"texto": "BARRA", "t": 1.35, "tam": 92, "cor": "#F9C21B", "espaco": 6},
+            {"texto": "RECREIO DOS BANDEIRANTES", "t": 2.2, "tam": 40, "cor": "#FFFFFF", "espaco": 3}],
+ "balao": {"texto": "MANDA UM DIRECT", "t": 3.7, "tam": 42, "caixa": [50, 730, 640, 860], "ponta": [450, 990]}}

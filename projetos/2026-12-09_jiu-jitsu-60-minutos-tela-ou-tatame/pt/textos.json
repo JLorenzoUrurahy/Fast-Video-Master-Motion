@@ -1,0 +1,130 @@
+{
+ "titulo": "Jiu-jitsu — 60 minutos: tela ou tatame (Alliance Barra)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-09"
+ },
+ "trocas": [
+  {
+   "escrito": "60 minutos",
+   "falado": "sessenta minutos"
+  },
+  {
+   "escrito": "Alliance",
+   "falado": "Aláiance"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "consulta",
+   "tom": "storytelling, light",
+   "fala": "O pai e a mãe sentaram na frente do psicólogo infantil. O problema: o filho não desgruda da tela.",
+   "tela": []
+  },
+  {
+   "id": "receita",
+   "tom": "amused, a little dramatic",
+   "fala": "O psicólogo ouviu, pensou e deu a receita: jiu-jitsu.",
+   "tela": []
+  },
+  {
+   "id": "objecoes",
+   "tom": "mock alarm, playful",
+   "fala": "A mãe arregalou o olho: “Jiu-jitsu? Mas isso é violento!” E o pai emendou: “Ele vai se machucar. E ele nem tem tempo.”",
+   "tela": []
+  },
+  {
+   "id": "minutos",
+   "tom": "calm, confident, warm",
+   "fala": "O psicólogo sorriu: “São apenas 60 minutos. Os mesmos 60 minutos que ele já passa no tablet.”",
+   "tela": [
+    "SÃO APENAS 60 MINUTOS"
+   ]
+  },
+  {
+   "id": "amigos",
+   "tom": "matter-of-fact, then warm",
+   "fala": "Na tela, ele diz: “tenho amigos virtuais”. No tatame: “fiz amigos de verdade”.",
+   "tela": [
+    "NA TELA",
+    "NO TATAME"
+   ]
+  },
+  {
+   "id": "fase",
+   "tom": "",
+   "fala": "Na tela: “passei pra próxima fase!” No tatame: “ganhei na vida real”.",
+   "tela": [
+    "NA TELA",
+    "NO TATAME"
+   ]
+  },
+  {
+   "id": "forte",
+   "tom": "",
+   "fala": "Na tela: “meu personagem ficou mais forte”. No tatame: “hoje eu fiz tudo sozinho!”",
+   "tela": [
+    "NA TELA",
+    "NO TATAME"
+   ]
+  },
+  {
+   "id": "quieto",
+   "tom": "",
+   "fala": "Na tela: “fiquei quietinho por uma hora”. No tatame: “não parei nem um minuto”.",
+   "tela": [
+    "NA TELA",
+    "NO TATAME"
+   ]
+  },
+  {
+   "id": "onde",
+   "tom": "amused",
+   "fala": "Os pais se olharam. “Tá bom, doutor. Mas onde?”",
+   "tela": []
+  },
+  {
+   "id": "alliance",
+   "tom": "confident, inviting, playful",
+   "fala": "Ah, não é numa academia qualquer, claro. Tem que ser na Alliance Barra, lá no Recreio dos Bandeirantes.",
+   "tela": [
+    "ALLIANCE BARRA",
+    "RECREIO DOS BANDEIRANTES"
+   ]
+  },
+  {
+   "id": "cta",
+   "tom": "warm, inviting",
+   "fala": "Me manda um direct que eu ajudo vocês.",
+   "tela": [
+    "ME MANDA UM DIRECT"
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "história",
+   "fala": "O pai e a mãe sentaram na frente do psicólogo infantil. O problema: o filho não desgruda da tela.",
+   "tela": "",
+   "porque": "abre na cena do psicólogo, como o João pediu"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "joao",
+  "lei": {
+   "n": 9,
+   "porque": "pais se reconhecem nas objeções e nas frases da tela; grupo vínculo"
+  },
+  "fonte": [
+   {
+    "tipo": "carrossel enviado pelo João (6 slides) e direção dele no chat",
+    "ref": "abertura no psicólogo, objeções dos pais, contrastes dos prints, fecho na Alliance Barra com CTA de direct"
+   }
+  ],
+  "ideia": "Os mesmos 60 minutos, na tela ou no tatame, deixam coisas bem diferentes na criança.",
+  "tom": "leve, de história"
+ }
+}
