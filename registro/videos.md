@@ -13,5 +13,11 @@ Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.
 | 7 | 2026-11-15 | HATI | Criativo institucional | Criativos Comerciais | — | en | 51,1 s | Brian (americana, fora do rodízio) |
 | 8 | 2026-11-20 | Geopolítica | Trump, Xi e Putin em Shenzhen: a nova Yalta? | Motion Stories · arte pronta | — | pt | 93,9 s | 1 · Lendário |
 | 9 | 2026-11-25 | Jiu-jitsu | Pai e mãe: do banco para o tatame | Bonecos Palito | 5 | pt | 54,6 s | 2 · Beto |
+| 10 | 2026-12-01 | Geopolítica | Ela tem nome | Bonecos Palito | — | pt | 76,2 s | 3 · Vagner |
+| 11 | 2026-12-03 | Polícia Civil | Direito ou conquista? | Bonecos Palito | — | pt | 99,2 s | 1 · Lendário |
+| 12 | 2026-12-04 | TDAH | Centanafadina: o remédio novo do TDAH | Motion Stories · cenas geradas | 4 | pt | 66,4 s | 2 · Beto |
+| 13 | 2026-12-09 | Talos Air | Criativos do site (3 vídeos) | Criativos Comerciais | — | pt | 28,2 s | 3 · Vagner |
+| 14 | 2026-12-09 | Talos Air | Criativos do site (3 vídeos) | Criativos Comerciais | — | pt | 26,4 s | 1 · Lendário |
+| 15 | 2026-12-09 | Talos Air | Criativos do site (3 vídeos) | Criativos Comerciais | — | pt | 29,2 s | 2 · Beto |
 
-Vídeos no rodízio de vozes: 8. Última voz do rodízio: **2 · Beto**.
+Vídeos no rodízio de vozes: 14. Última voz do rodízio: **2 · Beto**.
