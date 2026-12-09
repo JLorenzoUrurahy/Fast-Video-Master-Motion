@@ -1,8 +1,11 @@
 {
  "titulo": "Talos Air — 1 · Relatório com a sua marca",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-09"
+ },
  "trocas": [
   {
    "escrito": "TalosAir",
