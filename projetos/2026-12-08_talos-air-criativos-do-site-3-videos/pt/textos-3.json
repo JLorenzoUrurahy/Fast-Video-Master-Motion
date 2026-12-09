@@ -1,0 +1,93 @@
+{
+ "titulo": "Talos Air — 3 · Pré-voo em um só painel",
+ "idioma": "pt",
+ "estado": "rascunho",
+ "aprovacao": null,
+ "trocas": [
+  {
+   "escrito": "TalosAir",
+   "falado": "Tálos Ér"
+  },
+  {
+   "escrito": "talosair.com",
+   "falado": "tálos ér ponto com"
+  },
+  {
+   "escrito": "2D e 3D",
+   "falado": "dois D e três D"
+  },
+  {
+   "escrito": "100%",
+   "falado": "cem por cento"
+  },
+  {
+   "escrito": "ANAC",
+   "falado": "Anác"
+  },
+  {
+   "escrito": "CSV",
+   "falado": "cê esse vê"
+  },
+  {
+   "escrito": "PDF",
+   "falado": "pê dê éfe"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "curious, direct",
+   "fala": "Antes de decolar, quantas abas você abre?",
+   "tela": [
+    "QUANTAS ABAS?"
+   ]
+  },
+  {
+   "id": "dor",
+   "tom": "dry, quick",
+   "fala": "Espaço aéreo num site. Vento em outro. Bateria, no palpite.",
+   "tela": [
+    "Espaço aéreo",
+    "Vento",
+    "Bateria"
+   ]
+  },
+  {
+   "id": "o-que-faz",
+   "tom": "clear, assured",
+   "fala": "O TalosAir reúne tudo em um painel: consulta de espaço aéreo no Brasil e no exterior, vento em altitude e rajadas no ponto do mapa, e a saúde de cada bateria.",
+   "tela": [
+    "Espaço Aéreo Global",
+    "Janela Meteorológica",
+    "Saúde das Baterias"
+   ]
+  },
+  {
+   "id": "planejador",
+   "tom": "brisk",
+   "fala": "E ainda desenha a rota e estima a bateria.",
+   "tela": [
+    "Planejador Pré-Voo"
+   ]
+  },
+  {
+   "id": "ressalva",
+   "tom": "measured, honest",
+   "fala": "A autorização oficial continua sendo sua. O planejamento fica mais simples.",
+   "tela": [
+    "Consulta informativa: não substitui autorização oficial de voo"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "inviting, calm",
+   "fala": "Comece gratuitamente em talosair.com.",
+   "tela": [
+    "The Sentinel of Your Air Operations.",
+    "Começar Gratuitamente",
+    "talosair.com"
+   ]
+  }
+ ],
+ "historico": []
+}

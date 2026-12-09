@@ -1,0 +1,83 @@
+{
+ "titulo": "Talos Air — 2 · Zero upload de mídias",
+ "idioma": "pt",
+ "estado": "rascunho",
+ "aprovacao": null,
+ "trocas": [
+  {
+   "escrito": "TalosAir",
+   "falado": "Tálos Ér"
+  },
+  {
+   "escrito": "talosair.com",
+   "falado": "tálos ér ponto com"
+  },
+  {
+   "escrito": "2D e 3D",
+   "falado": "dois D e três D"
+  },
+  {
+   "escrito": "100%",
+   "falado": "cem por cento"
+  },
+  {
+   "escrito": "ANAC",
+   "falado": "Anác"
+  },
+  {
+   "escrito": "CSV",
+   "falado": "cê esse vê"
+  },
+  {
+   "escrito": "PDF",
+   "falado": "pê dê éfe"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "direct, a little tired",
+   "fala": "Cansado de subir gigas de vídeo para a nuvem?",
+   "tela": [
+    "GIGAS PARA A NUVEM?"
+   ]
+  },
+  {
+   "id": "dor",
+   "tom": "firm, calm",
+   "fala": "Seu material de trabalho não precisa sair do seu computador.",
+   "tela": [
+    "Seu material fica com você"
+   ]
+  },
+  {
+   "id": "o-que-faz",
+   "tom": "clear, assured",
+   "fala": "No TalosAir, só os registros de voo, que são leves, vão para a nuvem. Suas fotos e vídeos continuam 100% locais.",
+   "tela": [
+    "Zero upload de mídias",
+    "Fotos e vídeos 100% locais"
+   ]
+  },
+  {
+   "id": "prova",
+   "tom": "engaged, precise",
+   "fala": "E você revê cada voo: vídeo, trilha e telemetria sincronizados, segundo a segundo, em mapas 2D e 3D.",
+   "tela": [
+    "Mapas 2D/3D & Replay",
+    "Segundo a segundo"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "inviting, calm",
+   "fala": "Comece gratuitamente em talosair.com.",
+   "tela": [
+    "The Sentinel of Your Air Operations.",
+    "Começar Gratuitamente",
+    "talosair.com"
+   ]
+  }
+ ],
+ "historico": []
+}
