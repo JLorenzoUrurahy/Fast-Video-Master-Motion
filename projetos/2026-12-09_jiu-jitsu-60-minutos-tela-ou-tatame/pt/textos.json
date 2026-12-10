@@ -13,7 +13,7 @@
   },
   {
    "escrito": "Alliance",
-   "falado": "Aláians"
+   "falado": "Aliânce"
   }
  ],
  "blocos": [
@@ -107,6 +107,10 @@
   {
    "data": "2026-12-10",
    "o_que": "pronúncia de Alliance corrigida para a inglesa (Aláians); trecho final regravado e emendado na narração"
+  },
+  {
+   "data": "2026-12-10",
+   "o_que": "João pediu a pronúncia aportuguesada a-li-ÂN-ce (grafia falada Aliânce); trecho final regravado de novo e emendado"
   }
  ],
  "ganchos": [

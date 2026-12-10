@@ -78,15 +78,15 @@ Os pais se olharam.
 “Tá bom, doutor.
 
 19
-00:00:51,440 --> 00:00:54,987
+00:00:51,440 --> 00:00:54,880
 Mas onde?” Ah, não é numa academia
 qualquer, claro.
 
 20
-00:00:55,007 --> 00:00:58,545
+00:00:54,900 --> 00:00:58,480
 Tem que ser na Alliance Barra, lá no
 Recreio dos Bandeirantes.
 
 21
-00:00:58,565 --> 00:01:00,550
+00:00:58,500 --> 00:01:00,710
 Me manda um direct que eu ajudo vocês.

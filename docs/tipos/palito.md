@@ -67,6 +67,7 @@ vários cortes, **cada fala ganha uma ilustração própria e o clipe parte dela
   de lado). Não insistir mais de duas vezes; outros modelos custam de 8 a 16 créditos por segundo.
 - A fila aceitou até 6 gerações de vídeo ao mesmo tempo (antes eram 3 ou 4).
 - `montar.py` agora recebe a pasta de trabalho: `python3 tipos/palito/montar.py saida.mp4 <pasta>`.
-- **Nome em inglês na narração**: escrever como se fala em português. "Alliance" saiu errado como
-  `Aláiance` (o modelo leu o "ce" final) e certo como **`Aláians`**; a troca devolve "Alliance"
-  na legenda.
+- **Nome próprio na narração**: perguntar ao João como ele fala antes de narrar, e escrever a
+  grafia falada. Para "Alliance" ele quer a forma aportuguesada, a-li-ÂN-ce: grafia falada
+  **`Aliânce`** (a troca devolve "Alliance" na legenda). `Aláiance` e `Aláians` (pronúncia
+  inglesa) foram recusadas por ele.
