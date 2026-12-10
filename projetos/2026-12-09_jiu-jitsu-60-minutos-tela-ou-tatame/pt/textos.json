@@ -13,7 +13,7 @@
   },
   {
    "escrito": "Alliance",
-   "falado": "Aláiance"
+   "falado": "Aláians"
   }
  ],
  "blocos": [
@@ -103,7 +103,12 @@
    ]
   }
  ],
- "historico": [],
+ "historico": [
+  {
+   "data": "2026-12-10",
+   "o_que": "pronúncia de Alliance corrigida para a inglesa (Aláians); trecho final regravado e emendado na narração"
+  }
+ ],
  "ganchos": [
   {
    "tipo": "história",

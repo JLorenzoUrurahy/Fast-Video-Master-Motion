@@ -54,6 +54,18 @@ scripts) e lembrar que quase tudo que custa dinheiro continua guardado fora daqu
   (`/root/.claude/projects/-home-user/<sessão>.jsonl`, imagens em base64).
 - ⚠ Em 09/12/2026 a conta do ElevenLabs apareceu no plano **gratuito**, que não aceita as vozes
   do rodízio pela API (erro 402). Conferir com `GET /v1/user/subscription` antes de narrar.
+  **Saída testada em 10/12**: o conector do ElevenLabs (MCP, `creative_generate_speech` com
+  `eleven_v4` e o `voice_id` do rodízio) gera com as mesmas vozes mesmo no plano gratuito e já
+  devolve os tempos por palavra. O áudio se baixa por `GET /v1/history/<historyItemId>/audio`
+  (o id vem no `product_link` do resultado); o host `elevenlabsusercontent.com` não está liberado.
+
+## Regravar só um trecho da narração
+
+Pronúncia errada numa palavra não pede narração nova: gerar só do começo da frase até o fim do
+vídeo, com as mesmas tags, e emendar no silêncio antes da frase (achar o ponto com `astats` em
+janelas de 50 ms). `ffmpeg` com `atrim` + `afade` de 20–30 ms + `concat`. Depois trocar o rabo do
+`words.json` pelos tempos novos (somando o ponto da emenda) e refazer segmentos, legenda e
+cartão. Conferir a tomada com a transcrição (`scribe_v1`) antes de montar.
 
 ## Higgsfield
 

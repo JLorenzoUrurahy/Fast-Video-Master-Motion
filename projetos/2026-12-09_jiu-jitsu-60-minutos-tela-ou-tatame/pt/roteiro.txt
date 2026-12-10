@@ -16,6 +16,6 @@ Na tela: “fiquei quietinho por uma hora”. No tatame: “não parei nem um mi
 
 [amused] Os pais se olharam. “Tá bom, doutor. Mas onde?”
 
-[confident, inviting, playful] Ah, não é numa academia qualquer, claro. Tem que ser na Aláiance Barra, lá no Recreio dos Bandeirantes.
+[confident, inviting, playful] Ah, não é numa academia qualquer, claro. Tem que ser na Aláians Barra, lá no Recreio dos Bandeirantes.
 
 [warm, inviting] Me manda um direct que eu ajudo vocês.
