@@ -1,0 +1,114 @@
+{
+ "titulo": "Drones — Drone sobre sua casa (Reel 2 do teste @joaoururahy, 15/12)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "trocas": [
+  {
+   "escrito": "C-UAS",
+   "falado": "cê-uás"
+  },
+  {
+   "escrito": "UAS",
+   "falado": "uás"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "conversational, leaning in",
+   "fala": "Você está em casa, ouve um barulho estranho e vê um drone parado sobre o seu telhado. Qual é a sua primeira reação?",
+   "tela": []
+  },
+  {
+   "id": "vontade",
+   "tom": "understanding, then firm",
+   "fala": "Para muita gente, a vontade é derrubar. Eu entendo a vontade. Mas não faz isso.",
+   "tela": [
+    "A vontade é derrubar.",
+    "Não faz isso."
+   ]
+  },
+  {
+   "id": "dano",
+   "tom": "matter-of-fact, serious",
+   "fala": "Derrubar um drone pode virar um problema jurídico e de segurança maior que o próprio drone. Você sai da posição de quem foi incomodado e entra na posição de quem causou um dano.",
+   "tela": []
+  },
+  {
+   "id": "ordem",
+   "tom": "calm, practical",
+   "fala": "Faz o simples, e faz na ordem.",
+   "tela": [
+    "Faz o simples, e faz na ordem."
+   ]
+  },
+  {
+   "id": "observar",
+   "tom": "clear, instructive",
+   "fala": "Primeiro, observa. Horário, direção de onde veio, para onde foi, e o comportamento: estava só passando, estava parado, voltou mais de uma vez?",
+   "tela": [
+    "1. Observar"
+   ]
+  },
+  {
+   "id": "registrar",
+   "tom": "clear, instructive",
+   "fala": "Segundo, registra. Vídeo com uma referência de lugar, sem zoom tremido, sem gritar. Só registra, com calma.",
+   "tela": [
+    "2. Registrar"
+   ]
+  },
+  {
+   "id": "reportar",
+   "tom": "clear, assured",
+   "fala": "Terceiro, reporta. Se houver risco ou repetição, você aciona a autoridade competente com esse registro na mão. Quem chega com informação boa é levado a sério. Quem chega só com raiva, não.",
+   "tela": [
+    "3. Reportar"
+   ]
+  },
+  {
+   "id": "cabeca",
+   "tom": "measured, confident",
+   "fala": "É assim que se trata esse tema: observar, registrar, reportar. Cabeça fria vale mais que reação impulsiva.",
+   "tela": [
+    "Observar, registrar, reportar.",
+    "Cabeça fria vale mais que reação impulsiva."
+   ]
+  },
+  {
+   "id": "cta",
+   "tom": "warm, inviting",
+   "fala": "Eu explico UAS e C-UAS aqui sem alarmismo. Salva este vídeo e me segue para o próximo.",
+   "tela": [
+    "Salva este vídeo.",
+    "Me segue."
+   ]
+  }
+ ],
+ "historico": [
+  {
+   "data": "2026-12-14",
+   "o_que": "fala copiada sem alteração do kit enviado pelo João (Áudio 2, versão narrada aprovada); grafia falada do kit (uás, cê-uás) virou troca, para a legenda mostrar UAS e C-UAS; textos de tela são trechos literais da fala, mais os três títulos de passo que o kit previa"
+  }
+ ],
+ "ganchos": [],
+ "roteirizador": {
+  "perfil": "joao",
+  "lei": {
+   "n": 6,
+   "porque": "responde como mentor: o que fazer, em ordem (observar, registrar, reportar)"
+  },
+  "fonte": [
+   {
+    "tipo": "kit do João (Kit de domingo dos reels, 13/12)",
+    "ref": "Áudio 2 — Drone sobre sua casa; texto dele, usado como está"
+   }
+  ],
+  "ideia": "Drone sobre a casa: não derrube; observe, registre e reporte.",
+  "tom": "direto, sem alarmismo"
+ },
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-12-14"
+ }
+}
