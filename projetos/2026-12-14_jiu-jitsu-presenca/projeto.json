@@ -2,12 +2,12 @@
  "id": "2026-12-14_jiu-jitsu-presenca",
  "titulo": "Presença",
  "tipo": "motion",
- "modo": "explainer com fotos do João",
+ "modo": "explainer com fotos e vídeo do João",
  "assunto": "Jiu-jitsu",
  "idiomas": [
   "pt"
  ],
- "estado": "narrado",
+ "estado": "entregue",
  "criado": "2026-12-14",
  "formato": "9:16",
  "perfil": "joao",
@@ -25,5 +25,13 @@
  "voz": {
   "pt": "2 · Beto"
  },
- "entregas": []
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "55,6 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-12-14"
+  }
+ ]
 }
