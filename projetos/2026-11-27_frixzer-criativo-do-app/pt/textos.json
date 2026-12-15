@@ -1,0 +1,165 @@
+{
+ "titulo": "Frixzer — 5 motivos para usar o Frixzer (criativo, 27/11/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-11-27"
+ },
+ "trocas": [
+  {
+   "escrito": "5 motivos",
+   "falado": "Cinco motivos"
+  },
+  {
+   "escrito": "14 dias",
+   "falado": "catorze dias"
+  },
+  {
+   "escrito": "30 de táxi",
+   "falado": "Trinta de táxi"
+  },
+  {
+   "escrito": "45 no almoço",
+   "falado": "quarenta e cinco no almoço"
+  },
+  {
+   "escrito": "frixzer.com.br",
+   "falado": "Fríkzer ponto com ponto bê erre"
+  },
+  {
+   "escrito": "Frixzer",
+   "falado": "Fríkzer"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "friendly, light, a little wry",
+   "fala": "Cansou de anotar gasto? 5 motivos para usar o Frixzer.",
+   "tela": [
+    "5 motivos",
+    "para usar o Frixzer"
+   ]
+  },
+  {
+   "id": "um",
+   "tom": "calm, confident",
+   "fala": "Um: ele lança sozinho. O banco avisa a compra, e o lançamento chega pronto. Você confere com um toque.",
+   "tela": [
+    "1",
+    "Lança sozinho",
+    "Você confere com um toque"
+   ]
+  },
+  {
+   "id": "dois",
+   "tom": "",
+   "fala": "Dois: lê o comprovante de Pix, e não deixa o mesmo entrar duas vezes.",
+   "tela": [
+    "2",
+    "Lê o comprovante de Pix",
+    "Sem lançamento repetido"
+   ]
+  },
+  {
+   "id": "tres",
+   "tom": "",
+   "fala": "Três: confere a fatura do cartão, e mostra a compra que entrou duas vezes ou ficou de fora.",
+   "tela": [
+    "3",
+    "Confere a fatura",
+    "Mostra a compra repetida"
+   ]
+  },
+  {
+   "id": "quatro",
+   "tom": "light, playful",
+   "fala": "Quatro: você fala do seu jeito. 30 de táxi ontem e 45 no almoço viram dois lançamentos.",
+   "tela": [
+    "4",
+    "Você fala do seu jeito",
+    "30 de táxi ontem e 45 no almoço"
+   ]
+  },
+  {
+   "id": "cinco",
+   "tom": "calm, assured",
+   "fala": "Cinco: não tem a senha do seu banco, e não movimenta dinheiro.",
+   "tela": [
+    "5",
+    "Sem a senha do seu banco",
+    "Não movimenta dinheiro"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "warm, inviting",
+   "fala": "São 14 dias grátis, sem cartão. Experimente em frixzer.com.br.",
+   "tela": [
+    "14 dias grátis, sem cartão",
+    "Experimentar grátis",
+    "frixzer.com.br"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, confident, low",
+   "fala": "Frixzer. Finanças sem fricção.",
+   "tela": [
+    "Finanças sem fricção."
+   ]
+  }
+ ],
+ "historico": [
+  {
+   "data": "2026-11-27",
+   "bloco": "quatro",
+   "campo": "fala",
+   "de": "Quatro: você fala do seu jeito. 30 de corrida ontem e 45 no almoço viram dois lançamentos.",
+   "para": "Quatro: você fala do seu jeito. 30 de táxi ontem e 45 no almoço viram dois lançamentos."
+  },
+  {
+   "data": "2026-11-27",
+   "bloco": "quatro",
+   "campo": "tela.3",
+   "de": "30 de corrida ontem e 45 no almoço",
+   "para": "30 de táxi ontem e 45 no almoço"
+  }
+ ],
+ "ganchos": [
+  {
+   "tipo": "dor + lista",
+   "fala": "Cansou de anotar gasto? 5 motivos para usar o Frixzer.",
+   "tela": "5 motivos para usar o Frixzer",
+   "porque": "abre pela dor do público e entrega o formato que o João pediu"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "cliente",
+  "ideia": "O Frixzer tira o trabalho de anotar: cinco coisas que ele faz, todas tiradas do site.",
+  "promessa": "Cinco motivos, um por vez.",
+  "tom": "claro, leve, sem exagero (o da marca)",
+  "fonte": [
+   {
+    "tipo": "site",
+    "ref": "https://frixzer.com.br/ lido em 27/11/2026; ficha em ficha.md"
+   }
+  ],
+  "sustenta": {
+   "um": "Cada compra que o banco avisa no celular vira um lançamento pronto na Caixa de entrada [...] Você confere e lança com um toque.",
+   "dois": "O Frixzer lê valor, data, quem recebeu e o ID do Pix, e não deixa o mesmo comprovante entrar duas vezes.",
+   "tres": "Quando não bate, o app mostra a compra que entrou duas vezes ou a que ficou de fora",
+   "quatro": "Vários gastos numa frase só. (o exemplo do site cita um aplicativo de corrida; trocado por \"táxi\", que o leitor do site categoriza como Transporte)",
+   "cinco": "Não tem a sua senha do banco e não movimenta dinheiro.",
+   "acao": "14 dias grátis, sem cartão; botão Experimentar grátis",
+   "fecho": "Finanças sem fricção."
+  },
+  "sobras": [
+   "Um consultor por mês (leitura do mês com limites e metas)",
+   "Pergunte por escrito ou por voz",
+   "Espaço compartilhado com a família",
+   "Preço: R$ 7,99 ao mês; plano grátis não expira"
+  ]
+ }
+}

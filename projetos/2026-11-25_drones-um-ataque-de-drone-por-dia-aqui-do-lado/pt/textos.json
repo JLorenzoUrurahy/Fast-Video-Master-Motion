@@ -1,0 +1,252 @@
+{
+ "titulo": "Drones — Um ataque de drone por dia, aqui do lado (Colômbia, 21 a 23/11/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-11-25"
+ },
+ "trocas": [
+  {
+   "escrito": "358",
+   "falado": "trezentos e cinquenta e oito"
+  },
+  {
+   "escrito": "18 meses",
+   "falado": "dezoito meses"
+  },
+  {
+   "escrito": "10 anos",
+   "falado": "dez anos"
+  },
+  {
+   "escrito": "2025",
+   "falado": "dois mil e vinte e cinco"
+  },
+  {
+   "escrito": "60",
+   "falado": "sessenta"
+  },
+  {
+   "escrito": "23",
+   "falado": "vinte e três"
+  },
+  {
+   "escrito": "3",
+   "falado": "três"
+  },
+  {
+   "escrito": "Villavicencio",
+   "falado": "Vilavicêncio"
+  },
+  {
+   "escrito": "Farc",
+   "falado": "Fárqui"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "serious",
+   "fala": "Guerra de drone não é coisa da Ucrânia.",
+   "tela": [
+    "NÃO É SÓ NA UCRÂNIA"
+   ]
+  },
+  {
+   "id": "promessa",
+   "tom": "",
+   "fala": "Um ataque de drone com bomba por dia. Aqui do lado, na Colômbia. E os últimos dias provaram.",
+   "tela": [
+    "UM POR DIA, AQUI DO LADO",
+    "COLÔMBIA · 21 A 23/11"
+   ]
+  },
+  {
+   "id": "mito",
+   "tom": "",
+   "fala": "A gente associa drone com bomba a exército, a trincheira, a guerra de país rico. Coisa cara, de longe.",
+   "tela": [
+    "O MITO",
+    "DRONE COM BOMBA É COISA DE EXÉRCITO"
+   ]
+  },
+  {
+   "id": "cucuta",
+   "tom": "",
+   "fala": "Na madrugada de segunda, drones com explosivos atingiram o comando da polícia em Cúcuta. E caíram também nas casas em volta.",
+   "tela": [
+    "CÚCUTA · 23/11, DE MADRUGADA",
+    "DRONES NO COMANDO DA POLÍCIA"
+   ]
+  },
+  {
+   "id": "bebe",
+   "tom": "somber",
+   "fala": "3 civis feridos. Um deles, um bebê de 18 meses. Cerca de 60 casas danificadas.",
+   "tela": [
+    "3 CIVIS FERIDOS",
+    "UM BEBÊ DE 18 MESES",
+    "CERCA DE 60 CASAS DANIFICADAS"
+   ]
+  },
+  {
+   "id": "defesa",
+   "tom": "",
+   "fala": "E o secretário de segurança da cidade admitiu: Cúcuta não tem sistema antidrone.",
+   "tela": [
+    "CÚCUTA NÃO TEM SISTEMA ANTIDRONE"
+   ]
+  },
+  {
+   "id": "dado",
+   "tom": "",
+   "fala": "Não foi exceção. De janeiro a novembro, a Colômbia registrou 358 ataques com drones explosivos. É daí que sai o um por dia.",
+   "tela": [
+    "358 ATAQUES EM 2026",
+    "UM POR DIA",
+    "Fonte: Ministério da Defesa da Colômbia, via AFP"
+   ]
+  },
+  {
+   "id": "quem",
+   "tom": "",
+   "fala": "Mas quem lança não é exército. É guerrilha e dissidência, com drone comercial adaptado.",
+   "tela": [
+    "ELN: 157 ATAQUES",
+    "DISSIDÊNCIAS DAS FARC: 102",
+    "DRONE COMERCIAL + EXPLOSIVO"
+   ]
+  },
+  {
+   "id": "carro",
+   "tom": "",
+   "fala": "Na mesma segunda, à noite, um carro-bomba explodiu na frente do governo do Meta, em Villavicencio. Pelo menos 23 feridos. Nenhum morto.",
+   "tela": [
+    "VILLAVICENCIO · 23/11, À NOITE",
+    "CARRO-BOMBA NA SEDE DO GOVERNO",
+    "PELO MENOS 23 FERIDOS, NENHUM MORTO"
+   ]
+  },
+  {
+   "id": "contexto",
+   "tom": "",
+   "fala": "O governo culpa dissidentes das Farc. Ninguém assumiu, ninguém foi preso. Tudo isso na véspera dos 10 anos do acordo de paz.",
+   "tela": [
+    "GOVERNO CULPA DISSIDENTES DAS FARC",
+    "NINGUÉM ASSUMIU, NINGUÉM PRESO",
+    "VÉSPERA DOS 10 ANOS DO ACORDO DE PAZ"
+   ]
+  },
+  {
+   "id": "brasil",
+   "tom": "",
+   "fala": "E antes de achar que é problema dos outros: olha o Rio. Em 2025, a polícia já relatou drones lançando bombas numa operação.",
+   "tela": [
+    "RIO DE JANEIRO · OUTUBRO DE 2025",
+    "POLÍCIA RELATA DRONES COM BOMBAS"
+   ]
+  },
+  {
+   "id": "verdade",
+   "tom": "thoughtful",
+   "fala": "O drone com bomba deixou de ser arma de exército. Virou arma de qualquer grupo com um drone de loja e um explosivo.",
+   "tela": [
+    "A VERDADE",
+    "ARMA BARATA, ALVO NA CIDADE"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "",
+   "fala": "O Brasil está preparado para isso? Concorda ou discorda? Comenta.",
+   "tela": [
+    "O BRASIL ESTÁ PREPARADO?"
+   ]
+  }
+ ],
+ "historico": [
+  {
+   "data": "2026-11-25",
+   "bloco": "promessa",
+   "campo": "fala",
+   "de": "Ela está aqui do lado, na Colômbia. E os últimos dias provaram.",
+   "para": "Um ataque de drone com bomba por dia. Aqui do lado, na Colômbia. E os últimos dias provaram."
+  },
+  {
+   "data": "2026-11-25",
+   "bloco": "promessa",
+   "campo": "tela.1",
+   "de": "COLÔMBIA · 21 A 23/11",
+   "para": "UM POR DIA, AQUI DO LADO"
+  },
+  {
+   "data": "2026-11-25",
+   "bloco": "promessa",
+   "campo": "tela+",
+   "de": "",
+   "para": "COLÔMBIA · 21 A 23/11"
+  },
+  {
+   "data": "2026-11-25",
+   "bloco": "dado",
+   "campo": "fala",
+   "de": "Não foi exceção. De janeiro a novembro, a Colômbia registrou 358 ataques com drones explosivos. Um por dia.",
+   "para": "Não foi exceção. De janeiro a novembro, a Colômbia registrou 358 ataques com drones explosivos. É daí que sai o um por dia."
+  }
+ ],
+ "ganchos": [
+  {
+   "tipo": "contra a corrente",
+   "fala": "Guerra de drone não é coisa da Ucrânia.",
+   "tela": "NÃO É SÓ NA UCRÂNIA",
+   "porque": "nega o que quase todo mundo pensa e abre o mito que o vídeo derruba"
+  },
+  {
+   "tipo": "número",
+   "fala": "Um ataque de drone com bomba por dia. Aqui do lado.",
+   "tela": "1 POR DIA, NA COLÔMBIA",
+   "porque": "o número é oficial e a proximidade assusta"
+  },
+  {
+   "tipo": "cena",
+   "fala": "Imagina acordar com um drone explodindo no seu telhado.",
+   "tela": "DE MADRUGADA, EM CÚCUTA",
+   "porque": "põe a pessoa dentro da casa atingida"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "joao",
+  "lei": {
+   "n": 3,
+   "porque": "o tema derruba um mito (drone com bomba é coisa de guerra distante) com dado oficial; é do grupo de tensão, o que mais rende no perfil, e não repete o grupo do vídeo anterior"
+  },
+  "alternativas": [
+   {
+    "n": 5,
+    "porque": "contar só a virada (a arma ficou barata) com a história do bebê de Cúcuta"
+   },
+   {
+    "n": 10,
+    "porque": "organizar os cinco ataques do fim de semana em ordem; repetiria o grupo do vídeo anterior"
+   }
+  ],
+  "fonte": [
+   {
+    "tipo": "pesquisa",
+    "ref": "imprensa colombiana e agências, 21 a 25/11/2026; lista em projeto.json"
+   }
+  ],
+  "ideia": "O drone com bomba deixou de ser arma de exército: na Colômbia já é um ataque por dia, e chegou às cidades.",
+  "promessa": "Ver o que aconteceu nos últimos dias na Colômbia e por que isso muda o que se pensa sobre drone.",
+  "laco": "De quem é essa arma hoje? Fecha no bloco 12.",
+  "virada": "Quem lança não é exército, e o alvo virou a cidade.",
+  "tom": "provocador",
+  "sobras": [
+   "A sequência completa do fim de semana: batalhão em La Jagua de Ibirico (1 soldado morto), Tibú, Curumaní",
+   "O carro roubado oito meses antes e os 80 quilos de explosivo de Villavicencio",
+   "A linha dura do novo governo colombiano e o fim das mesas de paz",
+   "Farc dissidente perto da fronteira com o Brasil: há relatos, sem confirmação de presença em território brasileiro"
+  ]
+ }
+}

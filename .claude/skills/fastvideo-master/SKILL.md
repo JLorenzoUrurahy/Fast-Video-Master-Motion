@@ -11,6 +11,22 @@ entrega. O João aprova os textos e recebe o MP4 com a legenda do post.
 Leia `docs/regras.md` antes do primeiro trabalho da sessão. As regras ali são do João e
 não se negociam.
 
+## Onde trabalhar
+
+Os caminhos desta skill (`docs/`, `nucleo/`, `tipos/`) partem da raiz do kit.
+
+- **Com o repositório `Fast-Video-Master-Motion` na sessão:** trabalhe nele. É a fonte da
+  verdade: guarda os projetos, o registro de entregas e o rodízio de vozes.
+- **Sem o repositório** (skill instalada sozinha): o kit inteiro vem junto com esta skill.
+  A pasta da skill pode ser só de leitura, então copie o kit para uma pasta gravável e
+  trabalhe de lá:
+  `mkdir -p ~/fastvideo && cp -r <pasta desta skill>/{docs,nucleo,tipos} ~/fastvideo/ && mkdir -p ~/fastvideo/{projetos,registro}`.
+  Nesse caso o histórico não está à mão: pergunte ao João qual foi a última voz usada.
+- **O ambiente precisa de:** Python 3, Node com Playwright e Chromium, ffmpeg, a variável
+  `ELEVENLABS_API_KEY` e rede liberada para `api.elevenlabs.io` (`docs/ambiente.md`).
+  Sem isso dá para roteirizar e aprovar textos, mas não para narrar nem renderizar: diga
+  ao João o que falta em vez de improvisar.
+
 ## Primeiro: a pergunta de rota
 
 Todo trabalho novo começa com esta pergunta, e nada antes dela:
@@ -54,6 +70,18 @@ Siga `docs/esteira.md`. Em resumo:
 8. **Entrega** — MP4 e legenda do post (`docs/legendas.md`), sempre juntos. Registre a
    entrega no `projeto.json` e rode `python3 nucleo/projeto.py registro`.
 
+## Atalhos que o João já pediu
+
+- **Post dele vira vídeo como está.** Carrossel ou texto que ele publicou entra como fala e
+  tela sem reescrever nem checar, e conta como aprovado (`docs/regras.md`).
+- **Vídeo de referência em outra língua.** Extraia o áudio com o ffmpeg, transcreva com o
+  ElevenLabs (`POST https://api.elevenlabs.io/v1/speech-to-text`, `model_id=scribe_v1`) e
+  entregue o original e um rascunho em português para ele editar. Do vídeo de referência
+  só o texto serve de base: imagem, voz e anúncio ficam de fora.
+- **Série para o mesmo cliente** (vários criativos de uma vez): um projeto por vídeo, os
+  roteiros aprovados juntos numa pergunta só, e o material oficial do cliente (telas,
+  logotipo, fontes, textos) vale como fonte, igual ao site.
+
 ## Quando a chamada vem do painel
 
 Se a mensagem traz "Projeto do painel: <id>", o João está usando o painel e não o chat.
@@ -68,6 +96,9 @@ já veio escolhido no pedido.
 - "Legenda" para ele é **o texto do post**, não a legenda de fala.
 - Diga o que mudou em relação ao que ele pediu e por quê.
 - Avise antes de qualquer coisa que custe crédito ou precise liberar um site na rede.
+- Ele quer o vídeo, não a discussão. Quando o texto é dele, faça; se houver um risco de
+  verdade, diga em uma linha e siga, sem abrir pesquisa que ele não pediu.
+- Enquanto um render ou uma geração demora, mande uma linha curta dizendo o que está rodando.
 
 ## Ao terminar
 
@@ -91,5 +122,7 @@ já veio escolhido no pedido.
 | fotos e vídeos de acervo aberto (Openverse, Wikimedia, Pixabay), com crédito | `docs/banco-de-imagens.md`, `nucleo/banco.py` |
 | rede, chave, fontes, Higgsfield | `docs/ambiente.md` |
 | cada tipo de vídeo | `docs/tipos/*.md` e `tipos/*/` |
+| anúncio de aplicativo (lista de motivos, série por funcionalidade) | `docs/tipos/criativo.md` (modo app), `tipos/criativo/app/` |
+| empacotar esta skill num arquivo | `python3 nucleo/empacotar.py` |
 | o que já foi entregue | `registro/videos.md` |
 | painel (página do João) | `docs/painel.md`, `painel/index.html` |

@@ -1,0 +1,153 @@
+1
+00:00:00,230 --> 00:00:02,780
+Délhi, tempo do Império Britânico.
+
+2
+00:00:02,800 --> 00:00:06,210
+A cidade tinha um problema: cobra demais.
+
+3
+00:00:06,310 --> 00:00:09,290
+Os britânicos tiveram uma ideia que
+parecia genial:
+
+4
+00:00:09,310 --> 00:00:12,120
+pagar uma recompensa por cada cobra morta.
+
+5
+00:00:12,140 --> 00:00:13,100
+E funcionou.
+
+6
+00:00:13,120 --> 00:00:16,380
+O povo saiu caçando, e as cobras começaram
+a sumir.
+
+7
+00:00:16,400 --> 00:00:20,410
+Até que alguém fez a conta: se cobra morta
+vale dinheiro…
+
+8
+00:00:20,430 --> 00:00:22,220
+por que não criar cobra em casa?
+
+9
+00:00:22,240 --> 00:00:23,340
+Virou negócio.
+
+10
+00:00:23,360 --> 00:00:26,460
+Quando o governo descobriu, cancelou o
+programa na hora.
+
+11
+00:00:26,480 --> 00:00:30,430
+E os criadores ficaram com o quintal cheio
+de cobras que não valiam mais nada.
+
+12
+00:00:30,450 --> 00:00:31,820
+Soltaram todas.
+
+13
+00:00:31,840 --> 00:00:35,970
+Resultado: Délhi terminou com mais cobras
+do que tinha no começo.
+
+14
+00:00:35,990 --> 00:00:39,500
+Os economistas deram um nome pra isso:
+efeito cobra.
+
+15
+00:00:39,520 --> 00:00:41,340
+E a regra por trás é simples.
+
+16
+00:00:41,360 --> 00:00:43,740
+Você não recebe o comportamento que quer.
+
+17
+00:00:43,760 --> 00:00:45,970
+Recebe o comportamento que mede.
+
+18
+00:00:45,990 --> 00:00:47,420
+Mede chamadas atendidas?
+
+19
+00:00:47,440 --> 00:00:48,730
+Vai ter chamada curta.
+
+20
+00:00:48,750 --> 00:00:49,900
+Mede linhas de código?
+
+21
+00:00:49,920 --> 00:00:51,340
+Vai ter código comprido.
+
+22
+00:00:51,360 --> 00:00:52,380
+Mede prisões?
+
+23
+00:00:52,400 --> 00:00:53,720
+Vai ter prisões.
+
+24
+00:00:53,740 --> 00:00:56,060
+Todo incentivo que você já recebeu na vida
+
+25
+00:00:56,080 --> 00:00:58,380
+foi criado por alguém que esqueceu disso.
+
+26
+00:00:58,400 --> 00:01:01,240
+Um hospital avaliado pela taxa de
+sobrevivência começa
+
+27
+00:01:01,260 --> 00:01:03,290
+a recusar os pacientes mais graves.
+
+28
+00:01:03,310 --> 00:01:05,050
+Não porque os cirurgiões são ruins.
+
+29
+00:01:05,070 --> 00:01:07,260
+Porque é isso que o número recompensa.
+
+30
+00:01:07,280 --> 00:01:11,260
+A maioria das pessoas passa a vida inteira
+sem entender por que as regras em volta
+
+31
+00:01:11,280 --> 00:01:12,940
+delas são tão estranhas.
+
+32
+00:01:12,960 --> 00:01:14,650
+Não por falta de inteligência.
+
+33
+00:01:14,670 --> 00:01:17,610
+Porque ninguém nunca contou essa história
+pra elas.
+
+34
+00:01:17,630 --> 00:01:18,810
+Agora você sabe.
+
+35
+00:01:18,830 --> 00:01:20,620
+Qual é a cobra do seu trabalho?
+
+36
+00:01:20,640 --> 00:01:21,530
+Comenta.

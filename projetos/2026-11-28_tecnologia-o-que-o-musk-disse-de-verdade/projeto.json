@@ -1,0 +1,33 @@
+{
+ "id": "2026-11-28_tecnologia-o-que-o-musk-disse-de-verdade",
+ "titulo": "A previsão de Elon Musk para os próximos 10 anos",
+ "tipo": "motion",
+ "modo": "explainer",
+ "assunto": "Tecnologia",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-28",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": {
+  "n": 10,
+  "nome": "Clareza cirúrgica",
+  "grupo": "técnica"
+ },
+ "fontes": [],
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "72,6 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-11-28"
+  }
+ ],
+ "pauta": "post do próprio João (5 slides); texto e imagens usados como estão, sem checagem, a pedido dele em 28/11"
+}

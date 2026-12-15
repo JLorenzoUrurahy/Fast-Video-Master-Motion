@@ -40,6 +40,33 @@ Arquivos em `tipos/criativo/`:
   muda de um anúncio para outro**: `FOTOS` (tempo, imagem, foco), `ROTULOS`, `LEG`
   (quebras de frase e palavras fortes) e `FECHO`.
 
+## Modo app — produto digital, lista de motivos
+
+Para aplicativo ou produto digital cujo site não tem foto, só telas de demonstração. Primeiro
+entregue: "5 motivos para usar o Frixzer" (27/11/2026). Arquivos em `tipos/criativo/app/`.
+
+- **As imagens são as telas do próprio site**, capturadas com o Playwright (`locator(...).screenshot`
+  em celular, `deviceScaleFactor: 3`). Site com animação de rolagem: rolar a página inteira antes,
+  senão as seções saem em branco.
+- **Nome de terceiro vira genérico antes da captura** (trocar o texto no DOM): aplicativo de
+  corrida, banco, apelido de cartão. Se o site tem demonstração interativa (campo que lê uma
+  frase), digitar a frase do roteiro e capturar o resultado real. Testar antes de escrever a fala:
+  a frase precisa de um exemplo que o leitor do site categorize bem.
+- `index.html` — `capa` (número gigante que conta até N), `motivo` (selo com o número, título,
+  linha de apoio e a tela; `toque` pulsa um toque num botão; `campo` digita uma frase; `icone`
+  no lugar da tela), `acao` (oferta com grifo, botão e endereço) e `fecho` (logotipo, nome e
+  slogan). A legenda da fala é do próprio renderizador, na fonte da marca, palavra por palavra.
+- `cenas.js` traz `MARCA` (nome, logotipo, `cores` e `fontes` do site), `CENAS` e `LEG`.
+- Fontes da marca: baixar as do próprio site para `fonts/` da pasta de trabalho.
+- Roda com o mesmo `tipos/criativo/render.js`. As palavras da legenda saem de
+  `prepara.py palavras`, que agora troca expressões inteiras ("catorze dias" vira "14 dias").
+- Site que diz que o app de loja "está em testes" não leva "baixe na loja": a ação é a do
+  botão do site.
+- Série por funcionalidade (30/11/2026, 5 vídeos de ~22 s): cena `titulo` (gancho em duas linhas,
+  a segunda em verde, com o ícone por cima) e `motivo` sem `num` (passo sem selo). Telas do
+  material oficial do cliente (`03-telas/celular-claro`), recortadas sem alterar números nem textos.
+- Áudio mais curto que o vídeo (fecho com respiro): `-af apad=whole_dur=<DUR> -t <DUR>`.
+
 O que o teste da HATI ensinou:
 - Material extra do cliente (PDF de apresentação, cases) entra como **fonte**, igual ao
   site: `pdftotext` para o texto, `pdfimages` para logotipo e gráficos (juntar a imagem

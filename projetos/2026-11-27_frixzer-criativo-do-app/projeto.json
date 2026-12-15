@@ -1,0 +1,44 @@
+{
+ "id": "2026-11-27_frixzer-criativo-do-app",
+ "titulo": "5 motivos para usar o Frixzer",
+ "tipo": "criativo",
+ "modo": "app (lista de motivos)",
+ "assunto": "Frixzer",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-11-27",
+ "formato": "9:16",
+ "perfil": "",
+ "lei": null,
+ "fontes": [
+  {
+   "fato": "Todo o conteúdo do anúncio",
+   "urls": [
+    "https://frixzer.com.br/",
+    "https://frixzer.com.br/termos",
+    "https://frixzer.com.br/privacidade"
+   ]
+  }
+ ],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "41,0 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-11-27"
+  }
+ ],
+ "ordem": 2,
+ "decisoes": [
+  "Formato pedido pelo João: \"X motivos para usar o Frixzer\" (ficaram cinco)",
+  "Pronúncia da marca: FRÍK-zer",
+  "Exemplo do motivo 4 trocado de aplicativo de corrida para táxi, que o leitor do site categoriza como Transporte",
+  "Nomes de terceiros dos exemplos do site trocados por genéricos nas telas (Corrida, Cartão, Banco)"
+ ]
+}

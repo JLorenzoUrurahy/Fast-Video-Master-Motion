@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Criativo de aplicativo ou produto digital, em formato de lista ("N motivos para usar X"). Abrir com ?d=<idioma>: carrega
+     <idioma>/textos.js (textos de tela aprovados), <idioma>/words.js (prepara.py palavras) e <idioma>/cenas.js.
+     As imagens sao as telas de demonstracao capturadas do proprio site (telas/*.png). Cores, fontes e logotipo vem de MARCA.
+     Area util: y 230 a 1360 para o conteudo e y 1400 a 1530 para a legenda da fala (abaixo fica a interface do Reels).
+     Todo quadro sai so do tempo: window.render(t). Docs: docs/tipos/criativo.md (modo app). -->
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Texto,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+#noite{position:absolute;inset:0;background:var(--night);opacity:0}
+.cena{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.a{position:absolute;opacity:0;will-change:transform,opacity}
+.T{font-family:Titulo,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98}
+#topo{position:absolute;left:64px;top:118px;display:flex;align-items:center;gap:18px}
+#topo img{width:62px;height:62px;display:block}#topo b{font-family:Titulo;font-weight:800;font-size:44px;letter-spacing:-.03em}
+#passos{position:absolute;right:64px;top:138px;display:flex;gap:10px}
+#passos i{display:block;width:44px;height:12px;border-radius:6px;background:var(--surface2);overflow:hidden}#passos i u{display:block;width:100%;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+/* capa */
+.capa .n{left:64px;top:300px;font-size:620px;line-height:.8;color:var(--accent)}
+.capa .l1{left:64px;top:850px;font-size:190px}.capa .l2{left:68px;top:1060px;font-size:84px;color:var(--muted);letter-spacing:-.03em}
+/* motivo */
+.mot .nb{left:64px;top:262px;width:132px;height:132px;border-radius:32px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Titulo;font-weight:800;font-size:92px;line-height:1}
+.mot .tt{left:226px;top:262px;width:800px;min-height:132px;display:flex;align-items:center}
+.mot .sb{left:64px;width:952px;font-weight:600;font-size:54px;line-height:1.18;color:var(--muted)}
+.tela{border-radius:52px;overflow:hidden;background:var(--surface);box-shadow:0 2px 0 rgba(19,32,26,.04),0 30px 70px rgba(19,32,26,.16)}.tela img{display:block;width:100%;height:100%}
+.anel{width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:9px solid var(--accent)}
+.dedo{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 14px rgba(24,161,72,.22)}
+.campo{left:64px;width:952px;border-bottom:6px solid var(--surface2);padding-bottom:22px}.campo .T{font-size:86px;line-height:1.04}
+.campo .cur{display:inline-block;width:8px;height:82px;margin-left:6px;background:var(--accent);vertical-align:-10px}
+.icone{left:50%;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center}
+/* acao e fecho (fundo noite) */
+.acao .o1{left:64px;top:540px;width:952px;font-size:136px;color:var(--night-ink)}.acao .o1 mark{background:var(--accent);color:#fff;border-radius:18px;padding:0 18px 6px;margin-left:-18px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.acao .bt{left:64px;top:900px;height:150px;padding:0 70px;border-radius:75px;background:var(--accent);color:#fff;display:flex;align-items:center;font-weight:600;font-size:58px;white-space:nowrap;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.acao .ur{left:68px;top:1110px;font-family:Titulo;font-weight:800;font-size:76px;letter-spacing:-.03em;color:var(--night-ink)}
+.fecho .lg{left:64px;top:520px;width:210px;height:210px}.fecho .nm{left:64px;top:780px;font-size:230px;color:var(--accent)}
+.fecho .sl{left:68px;top:1040px;width:940px;font-size:104px;color:var(--night-ink);line-height:1.02}
+/* legenda da fala */
+#leg{position:absolute;left:64px;top:1400px;width:952px;height:130px}
+#leg div{position:absolute;left:0;top:0;width:952px;font-weight:600;font-size:60px;line-height:1.2;opacity:0}
+#leg span{display:inline-block;white-space:pre;will-change:opacity}#leg b{font-weight:700;color:var(--accent-ink)}
+#stage.n #leg{color:var(--night-ink)}#stage.n #leg b{color:#7be3a0}#stage.n #topo b{color:var(--night-ink)}
+</style></head>
+<body><div id="stage"><div id="noite"></div><div id="cenas"></div>
+  <div id="topo"><img><b></b></div><div id="passos"></div><div id="leg"></div></div>
+<script>
+const D = new URLSearchParams(location.search).get('d') || 'pt';
+const carrega = src => new Promise((ok, err) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => err(new Error('faltou ' + src)); document.head.appendChild(s); });
+const cl = v => Math.max(0, Math.min(1, v)), ss = x => x * x * (3 - 2 * x), lerp = (a, b, p) => a + (b - a) * p, eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const add = (pai, cls, css, html) => { const e = document.createElement('div'); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; pai.appendChild(e); return e; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+// "bloco.N" busca a N-esima linha de tela do bloco no textos.js aprovado; qualquer outra coisa e literal
+const tx = s => { const m = /^([\w-]+)\.(\d+)$/.exec(s || ''), T = window.TEXTOS; return m && T && T[m[1]] && T[m[1]][m[2] - 1] != null ? T[m[1]][m[2] - 1] : s; };
+const IMG = {};
+// entrada padrao: p cru; sobe d px e aparece
+const E = (e, p, d = 46, extra = '') => { e.style.opacity = cl(p * 2); e.style.transform = `translateY(${(1 - eo(p)) * d}px) ${extra}`; };
+const cabe = (e, larg, tams) => { for (const f of tams) { e.style.fontSize = f + 'px'; if (e.scrollWidth <= larg + 1 && e.offsetHeight <= f * 2.2) return f; } return tams[tams.length - 1]; };
+const CADEADO = '<svg viewBox="0 0 120 120" width="230" height="230"><rect x="22" y="52" width="76" height="56" rx="14" fill="var(--accent)"/><path d="M38 52V38a22 22 0 0144 0v14" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/><circle cx="60" cy="76" r="8" fill="#fff"/><path d="M60 80v12" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>';
+
+const TIPOS = {
+  // titulo: gancho em duas linhas grandes (l1 em tinta, l2 em verde), com o icone do app por cima. q = [l1, l2]
+  titulo(c, s) {
+    const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .15 + i * .6) - s.t, M = window.MARCA;
+    const ic = add(c, 'a', 'left:64px;top:420px;width:150px;height:150px', `<img src="${M.logo}" style="width:100%;height:100%;display:block">`);
+    const a = add(c, 'a T', 'left:64px;top:620px;width:952px;font-size:120px', esc(tx(s.l1))), b = add(c, 'a T', 'left:64px;width:952px;font-size:120px;color:var(--accent)', esc(tx(s.l2)));
+    [a, b].forEach(e => { for (const f of [132, 120, 108, 96, 86, 76]) { e.style.fontSize = f + 'px'; if (e.offsetHeight <= f * 2.1) break; } }); b.style.top = (620 + a.offsetHeight + 24) + 'px';
+    return lt => { const p = (lt - .05) / .4; ic.style.opacity = cl(p * 2.5); ic.style.transform = `scale(${lerp(.5, 1, back(cl(p)))}) rotate(${(1 - eo(p)) * -12}deg)`; E(a, (lt - q(0)) / .4, 60); E(b, (lt - q(1)) / .4, 60); };
+  },
+  // capa: numero gigante e as duas linhas do titulo (gancho.1 = "5 motivos", gancho.2 = "para usar o X")
+  capa(c, s) {
+    const [n, ...r] = tx(s.l1).split(' '), a = add(c, 'a T n', '', esc(n)), b = add(c, 'a T l1', '', esc(r.join(' '))), d = add(c, 'a T l2', '', esc(tx(s.l2)));
+    const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .2 + i * .4) - s.t, alvo = +n || 0;
+    return lt => { const p = (lt - q(0)) / .5; a.style.opacity = cl(p * 2.5); a.style.transform = `scale(${lerp(.6, 1, back(cl(p)))})`; a.style.transformOrigin = '12% 60%';
+      if (alvo) a.textContent = Math.max(1, Math.round(lerp(1, alvo, cl((lt - q(0)) / (s.conta || .7))))); E(b, (lt - q(1)) / .4, 60); E(d, (lt - q(2)) / .4, 40); };
+  },
+  // motivo: selo com o numero, titulo, linha de apoio e a tela do app. `tela` (png em telas/), `toque:[fx, fy, t]` pulsa um toque,
+  // `campo` (frase digitada entre `dig[0]` e `dig[1]`) ou `icone:'cadeado'` no lugar da tela. q = [titulo, tela, apoio]
+  motivo(c, s) {
+    const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .2 + i * .9) - s.t, U = [];
+    const nb = add(c, 'a nb', s.num ? '' : 'display:none', esc(tx(s.num || ''))), tt = add(c, 'a tt', s.num ? '' : 'left:64px;width:952px', `<span class="T">${esc(tx(s.titulo))}</span>`), sp = tt.firstChild; cabe(sp, s.num ? 800 : 952, [96, 88, 80, 72, 64]);   // sem `num`: passo sem selo
+    U.push(lt => { const p = (lt - .08) / .36; nb.style.opacity = cl(p * 2.5); nb.style.transform = `scale(${lerp(.4, 1, back(cl(p)))}) rotate(${(1 - eo(p)) * -14}deg)`; E(tt, (lt - q(0)) / .4, 0, `translateX(${(1 - eo((lt - q(0)) / .4)) * 50}px)`); });
+    let y = 262 + Math.max(132, tt.offsetHeight) + 40;
+    if (s.sub) { const sb = add(c, 'a sb', `top:${y}px`, esc(tx(s.sub))); U.push(lt => E(sb, (lt - q(2)) / .36, 26)); y += sb.offsetHeight + 44; } else y += 20;
+    const Y1 = 1360, zona = Y1 - y;
+    if (s.campo) {     // frase digitada, como no site
+      const t = tx(s.campo), cp = add(c, 'a campo', `top:${y + 10}px;opacity:1`, '<span class="T"></span><i class="cur"></i>'), txt = cp.firstChild, cur = cp.lastChild; txt.textContent = t; const hh = cp.offsetHeight; txt.textContent = '';
+      const d0 = s.dig[0] - s.t, d1 = s.dig[1] - s.t; U.push(lt => { cp.style.opacity = cl((lt - d0 + .3) / .25); txt.textContent = t.slice(0, Math.round(t.length * cl((lt - d0) / (d1 - d0)))); cur.style.opacity = lt < d1 + .2 ? (Math.floor(lt * 3) % 2 ? 1 : .15) : 0; });
+      y += hh + 60;
+    }
+    if (s.tela) {
+      const m = IMG[s.tela], k = Math.min((s.larg || 900) / m.w, (Y1 - y - 10) / m.h), w = Math.round(m.w * k), h = Math.round(m.h * k), x = Math.round((1080 - w) / 2), yy = Math.round(y + Math.max(0, (Y1 - y - h) / 2 - (s.campo ? 0 : 10)));
+      const e = add(c, 'a tela', `left:${x}px;top:${yy}px;width:${w}px;height:${h}px;border-radius:${Math.round(66 * k)}px`, `<img src="telas/${s.tela}">`), dur = s.fim - s.t;
+      U.push(lt => { const p = (lt - q(1)) / .5; e.style.opacity = cl(p * 2.2); e.style.transform = `translateY(${(1 - eo(p)) * 130}px) scale(${lerp(.94, 1, eo(p)) * (1 + .025 * cl(lt / dur))})`; });
+      if (s.toque) { const [fx, fy, t0] = s.toque, px = x + fx * w, py = yy + fy * h, dd = add(c, 'a dedo', `left:${px}px;top:${py}px`), an = add(c, 'a anel', `left:${px}px;top:${py}px`), u0 = t0 - s.t;
+        U.push(lt => { const u = lt - u0; dd.style.opacity = u > -.35 && u < .5 ? cl((u + .35) / .2) * (1 - cl((u - .25) / .25)) * .9 : 0; dd.style.transform = `scale(${u < 0 ? lerp(1.5, 1, eo((u + .35) / .35)) : 1 - .25 * Math.sin(Math.PI * cl(u / .25))})`;
+          an.style.opacity = u > 0 ? Math.max(0, 1 - u / .6) : 0; an.style.transform = `scale(${.4 + 1.1 * eo(u / .6)})`; }); }
+    } else if (s.icone) {
+      const e = add(c, 'a icone', `top:${Math.round(y + (zona - 420) / 2 - 10)}px`, CADEADO); U.push(lt => { const p = (lt - q(1)) / .45; e.style.opacity = cl(p * 2.5); e.style.transform = `scale(${lerp(.5, 1, back(cl(p)))})`; });
+    }
+    return lt => U.forEach(f => f(lt));
+  },
+  // acao: oferta (com `marca` grifado), botao e endereco, sobre o fundo escuro da marca. q = [oferta, botao, url]
+  acao(c, s) {
+    const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .2 + i * .9) - s.t, t = tx(s.oferta), g = s.grifo ? tx(s.grifo) : '';
+    const o = add(c, 'a T o1', '', g && t.includes(g) ? esc(t).replace(esc(g), `<mark>${esc(g)}</mark>`) : esc(t)), b = add(c, 'a bt', '', esc(tx(s.botao))), u = add(c, 'a T ur', '', esc(tx(s.url)));
+    b.style.top = (540 + o.offsetHeight + 90) + 'px'; u.style.top = (540 + o.offsetHeight + 90 + 150 + 70) + 'px';
+    return lt => { E(o, (lt - q(0)) / .45, 60); const p = (lt - q(1)) / .4; b.style.opacity = cl(p * 2.5); b.style.transform = `scale(${lerp(.7, 1, back(cl(p))) * (1 + .03 * Math.sin(Math.max(0, lt - q(1) - .4) * 5))})`; b.style.transformOrigin = '0 50%'; E(u, (lt - q(2)) / .4, 30); };
+  },
+  // fecho: logotipo, nome e slogan. q = [logo, slogan]
+  fecho(c, s) {
+    const q = i => (s.q && s.q[i] != null ? s.q[i] : s.t + .1 + i * .9) - s.t, M = window.MARCA;
+    const lg = add(c, 'a lg', '', `<img src="${M.logo}" style="width:100%;height:100%;display:block">`), nm = add(c, 'a T nm', '', esc(M.nome)), sl = add(c, 'a T sl', '', esc(tx(s.slogan)));
+    return lt => { const p = (lt - q(0)) / .45; lg.style.opacity = cl(p * 2.5); lg.style.transform = `scale(${lerp(.5, 1, back(cl(p)))}) rotate(${(1 - eo(p)) * -12}deg)`; E(nm, (lt - q(0) - .12) / .45, 70); E(sl, (lt - q(1)) / .5, 50); };
+  },
+};
+
+function monta() {
+  const M = window.MARCA, C = window.CENAS, st = document.getElementById('stage'), pai = document.getElementById('cenas');
+  Object.entries(M.cores).forEach(([k, v]) => st.style.setProperty('--' + k, v));
+  document.querySelector('#topo img').src = M.logo; document.querySelector('#topo b').textContent = M.nome;
+  const mots = C.filter(s => s.tipo === 'motivo'), ps = document.getElementById('passos'); mots.forEach(() => add(ps, '', '', '').outerHTML = '<i><u></u></i>');
+  C.forEach((s, i) => { s.fim = i + 1 < C.length ? C[i + 1].t : window.DUR + 1; if (!TIPOS[s.tipo]) throw new Error('tipo desconhecido: ' + s.tipo);
+    const c = add(pai, 'cena ' + (s.tipo === 'motivo' ? 'mot' : s.tipo)); s.c = c; s.upd = TIPOS[s.tipo](c, s); s.noite = s.tipo === 'acao' || s.tipo === 'fecho'; });
+  // legenda: frases curtas quebradas na pontuacao; cada palavra acende quando e falada
+  const L = window.LEG || {}, W = window.WORDS, fortes = new Set((L.fortes || []).map(x => x.toLowerCase())), FR = []; let cur = [];
+  const fecha = () => { if (cur.length) { FR.push(cur); cur = []; } };
+  W.forEach((w, i) => { const n = cur.reduce((a, x) => a + x.w.length + 1, 0); if (n + w.w.length > (L.max || 34) || (L.quebras || []).includes(i)) fecha(); cur.push(w); if (/[.?!…:]$/.test(w.w) || (/[,;]$/.test(w.w) && n + w.w.length >= 14)) fecha(); });
+  fecha();
+  const leg = document.getElementById('leg');
+  window.FR = FR.map((fr, i) => { const d = add(leg, '', '', fr.map(w => { const lim = w.w.toLowerCase().replace(/[^\p{L}\p{N}.]/gu, '').replace(/\.$/, ''); return `<span>${fortes.has(lim) ? '<b>' + esc(w.w) + '</b>' : esc(w.w)} </span>`; }).join(''));
+    return { d, S: [...d.children], w: fr, ini: fr[0].s - .08, fim: (i + 1 < FR.length ? Math.min(FR[i + 1][0].s - .08, fr[fr.length - 1].e + 1.2) : fr[fr.length - 1].e + .9) }; });
+}
+window.render = function (t) {
+  const C = window.CENAS, st = document.getElementById('stage'); let noite = 0, mot = -1, nm = 0;
+  C.forEach((s, i) => {
+    const ent = cl((t - s.t) / .22), sai = cl((t - s.fim + .2) / .2), a = t < s.t ? 0 : Math.min(i === 0 ? 1 : ent, 1 - sai);
+    s.c.style.opacity = a; s.c.style.visibility = a > 0 ? 'visible' : 'hidden';
+    if (s.tipo === 'motivo') { if (t >= s.t) mot = nm; nm++; }
+    if (s.noite) noite = Math.max(noite, cl((t - s.t + .15) / .3));
+    if (a > 0) { s.c.style.transform = sai > 0 ? `translateY(${-40 * ss(sai)}px)` : ''; s.upd(t - s.t); }
+  });
+  document.getElementById('noite').style.opacity = noite; st.classList.toggle('n', noite > .5);
+  const P = document.querySelectorAll('#passos i'), M = C.filter(s => s.tipo === 'motivo'), capa = (C[0].tipo === 'capa' || C[0].tipo === 'titulo') ? C[0] : null;
+  document.getElementById('passos').style.opacity = (capa ? cl((t - capa.fim + .1) / .3) : 1) * (1 - noite);
+  document.getElementById('topo').style.opacity = 1 - (C.some(s => s.tipo === 'fecho' && t >= s.t - .2) ? cl((t - C[C.length - 1].t + .2) / .2) : 0);
+  P.forEach((p, i) => { p.firstChild.style.transform = `scaleX(${i < mot ? 1 : i === mot ? cl((t - M[i].t) / (M[i].fim - M[i].t)) : 0})`; });
+  const ate = (window.LEG || {}).ate || 1e9;
+  window.FR.forEach(f => { const a = t >= f.ini && t < f.fim && f.w[0].s < ate ? cl((t - f.ini) / .12) * (1 - cl((t - f.fim + .12) / .12)) : 0; f.d.style.opacity = a; if (a > 0) f.S.forEach((sp, k) => { sp.style.opacity = lerp(.28, 1, cl((t - f.w[k].s + .04) / .12)); }); });
+  return 0;
+};
+const fonte = (nome, arq, peso) => new FontFace(nome, `url(${arq})`, { weight: String(peso) }).load().then(f => document.fonts.add(f));
+window.ready = carrega(D + '/textos.js').then(() => carrega(D + '/words.js')).then(() => carrega(D + '/cenas.js'))
+  .then(() => Promise.all(window.MARCA.fontes.map(f => fonte(...f))))
+  .then(() => Promise.all(window.CENAS.filter(s => s.tela).map(s => new Promise((ok, err) => { const i = new Image(); i.onload = () => { IMG[s.tela] = { w: i.naturalWidth, h: i.naturalHeight }; ok(); }; i.onerror = () => err(new Error('faltou telas/' + s.tela)); i.src = 'telas/' + s.tela; }))))
+  .then(monta).then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
+</script></body></html>
