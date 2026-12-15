@@ -242,6 +242,25 @@ window.CENAS = [
 | `chamada` | telefone tocando, com balão de fala; em `q[2]` o aparelho é arremessado para fora | `nome`, `fala` | piada de ligação, notificação insistente |
 | `estrelas` | texto grande e estrelas que acendem uma a uma em `q[1]` | `texto`, `estrelas` (a quantidade vem do tamanho do texto), `passo` | nota, nível, fecho |
 
+## Fotos e vídeo do próprio João (reels pessoais, 14/12)
+
+Reel narrado sobre o material dele (fotos de família, treino, trabalho) é este modo, só com
+cenas `foto` e `frase`. Exemplo: `projetos/2026-12-14_jiu-jitsu-presenca/`.
+
+- **Foto**: aplicar a rotação do EXIF (`ImageOps.exif_transpose`) e reduzir para até 2.400 px.
+  Foto deitada perde mais da metade da largura no 9:16: o foco (`mov[2]`, `mov[3]`) vai no
+  rosto de quem importa, e isso também tira do quadro quem não é da família.
+- **Vídeo dele** vira trechos em quadros (`seq`), cada um já no tempo da cena:
+  `ffmpeg -ss INI -t DUR -i v.mp4 -vf "setpts=F*PTS,fps=30,scale=1080:1920" img/<nome>/f%05d.jpg`.
+  Gravação a 60 qps aguenta câmera lenta de 2x (`F=2`) sem interpolar.
+- **`grad: 'leve'`** na cena `foto` clareia o degradê de baixo, para não escurecer metade de uma
+  foto de gente. A legenda da fala continua legível por causa do contorno.
+- Frase longa numa cena `frase` fica miúda (a linha não quebra): partir com `corta('bloco.N', ' sep')`,
+  com o separador **na caixa do texto aprovado** (a maiúscula é do CSS, não do texto).
+- Palavra com hífen ("jiu-jitsu") não quebra mais no hífen na `legenda` da cena `foto`.
+- Narração do Beto saiu a −24 dB de média: subir com `volume=3.5dB,alimiter` na montagem.
+- Texto do kit dele vale como aprovado; textos de tela só com trechos literais da fala.
+
 ## Regras do modo
 
 - **Print de terceiro é assunto, não cenário.** Meme, post e tuíte entram pelas cenas `print`,

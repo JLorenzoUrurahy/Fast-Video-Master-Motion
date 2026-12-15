@@ -1,0 +1,95 @@
+{
+ "titulo": "Jiu-jitsu — Presença (Reel 1 do teste @joaoururahy, 14/12)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "trocas": [],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "quiet, intimate, unhurried",
+   "fala": "Seu filho acerta a posição. Antes de comemorar, ele procura você com o olhar... e você está no celular.",
+   "tela": []
+  },
+  {
+   "id": "segundo",
+   "tom": "soft, measured",
+   "fala": "É um segundo. Para você, é só um segundo. Para ele, é a resposta.",
+   "tela": [
+    "Para você, é só um segundo.",
+    "Para ele, é a resposta."
+   ]
+  },
+  {
+   "id": "lembrar",
+   "tom": "warm, reflective",
+   "fala": "Ele não vai lembrar de cada posição que acertou no tatame. Ele vai lembrar de quem estava olhando quando ele acertou.",
+   "tela": []
+  },
+  {
+   "id": "presenca",
+   "tom": "calm, firm",
+   "fala": "Presença não é estar no mesmo prédio. Não é levar, esperar e buscar. Presença é estar disponível na hora exata em que ele procura.",
+   "tela": [
+    "Presença não é estar no mesmo prédio.",
+    "Presença é estar disponível",
+    "na hora exata em que ele procura."
+   ]
+  },
+  {
+   "id": "perdi",
+   "tom": "lower, confiding, vulnerable",
+   "fala": "Eu falo isso porque eu já perdi esse olhar. E quem já perdeu sabe o peso que tem.",
+   "tela": []
+  },
+  {
+   "id": "celular",
+   "tom": "steady, sincere",
+   "fala": "Hoje, no treino dele, meu celular fica guardado. Não porque eu sou exemplo de nada. Porque eu aprendi que disciplina ele aprende com o professor. Segurança, ele aprende comigo, sabendo que eu estou ali.",
+   "tela": [
+    "Disciplina ele aprende com o professor.",
+    "Segurança, ele aprende comigo."
+   ]
+  },
+  {
+   "id": "olhar",
+   "tom": "tender, slow",
+   "fala": "Um dia ele não vai mais procurar meu olhar no tatame. Até lá, eu quero estar olhando de volta.",
+   "tela": []
+  },
+  {
+   "id": "cta",
+   "tom": "warm, inviting",
+   "fala": "Aqui eu falo de família, disciplina e jiu-jitsu. Se isso te pegou, me segue. E manda para um pai ou uma mãe que precisa ouvir.",
+   "tela": [
+    "Família, disciplina e jiu-jitsu.",
+    "Me segue."
+   ]
+  }
+ ],
+ "historico": [
+  {
+   "data": "2026-12-14",
+   "o_que": "fala copiada sem alteração do kit enviado pelo João (Áudio 1, versão narrada aprovada); textos de tela são trechos literais da fala"
+  }
+ ],
+ "ganchos": [],
+ "roteirizador": {
+  "perfil": "joao",
+  "lei": {
+   "n": 5,
+   "porque": "redefine presença (não é estar no prédio, é estar disponível quando ele procura); grupo tensão, que é o que o ritmo pedia"
+  },
+  "fonte": [
+   {
+    "tipo": "kit do João (Kit de domingo dos reels, 13/12)",
+    "ref": "Áudio 1 — Presença; texto dele, usado como está"
+   }
+  ],
+  "ideia": "Presença é estar disponível na hora exata em que o filho procura o olhar.",
+  "tom": "íntimo, de pai para pai"
+ },
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-12-14"
+ }
+}

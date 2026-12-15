@@ -23,6 +23,7 @@ Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.
 | 17 | 2026-11-30 | Frixzer | 4 Para onde foi o dinheiro | Criativos Comerciais · app (funcionalidade) | — | pt | 20,6 s | 1 · Lendário |
 | 18 | 2026-11-30 | Frixzer | 5 As contas da casa | Criativos Comerciais · app (funcionalidade) | — | pt | 21,6 s | 2 · Beto |
 | 19 | 2026-12-01 | Ideias | O efeito cobra | Motion Stories · explainer com cenas geradas | 1 | pt | 82,3 s | 3 · Vagner |
-| 20 | 2026-12-09 | Jiu-jitsu | 60 minutos tela ou tatame | Bonecos Palito · clipes gerados + cartão final com logotipo | 9 | pt | 61,2 s | 1 · Lendário |
+| 20 | 2026-12-09 | Jiu-jitsu | 60 minutos tela ou tatame | Bonecos Palito · clipes gerados + cartão final com logotipo | 9 | pt | 61,4 s | 1 · Lendário |
+| 21 | 2026-12-14 | Jiu-jitsu | Presença | Motion Stories · explainer com fotos e vídeo do João | 5 | pt | 55,6 s | 2 · Beto |
 
-Vídeos no rodízio de vozes: 19. Última voz do rodízio: **1 · Lendário**.
+Vídeos no rodízio de vozes: 20. Última voz do rodízio: **2 · Beto**.

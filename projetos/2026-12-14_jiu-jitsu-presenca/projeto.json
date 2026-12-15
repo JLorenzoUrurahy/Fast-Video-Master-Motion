@@ -1,0 +1,38 @@
+{
+ "id": "2026-12-14_jiu-jitsu-presenca",
+ "titulo": "Presença",
+ "tipo": "motion",
+ "modo": "explainer com fotos e vídeo do João",
+ "assunto": "Jiu-jitsu",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-12-14",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": {
+  "n": 5,
+  "nome": "Chave de mentalidade",
+  "grupo": "tensão"
+ },
+ "fontes": [
+  {
+   "tipo": "kit do João",
+   "ref": "Kit de domingo dos reels (13/12): texto dele, usado como está"
+  }
+ ],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "55,6 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-12-14",
+   "aprovado": "2026-12-15, pelo João, no chat (vídeo e legenda do post)"
+  }
+ ]
+}

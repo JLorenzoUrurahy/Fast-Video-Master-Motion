@@ -52,6 +52,7 @@ svg{position:absolute;overflow:visible}
 .qd{border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px var(--borda),0 24px 60px rgba(0,0,0,.6)}.qd img,.ft img{position:absolute;left:0;top:0;display:block;transform-origin:0 0;will-change:transform}
 .etq{white-space:nowrap;font-weight:900;font-size:38px;letter-spacing:.05em;text-transform:uppercase;padding:13px 22px 10px;border-radius:10px;background:var(--cor);color:var(--tinta);box-shadow:0 10px 26px rgba(0,0,0,.6)}
 .ft{position:absolute;inset:0;overflow:hidden;background:#000}.ft .gr{position:absolute;inset:0;background:linear-gradient(rgba(5,7,12,.75) 0,rgba(5,7,12,0) 22%,rgba(5,7,12,0) 48%,rgba(5,7,12,.88) 74%,rgba(5,7,12,.96) 100%)}
+.ft.leve .gr{background:linear-gradient(rgba(5,7,12,.4) 0,rgba(5,7,12,0) 14%,rgba(5,7,12,0) 60%,rgba(5,7,12,.66) 80%,rgba(5,7,12,.86) 100%)}   /* grad: 'leve' - foto de gente, com o assunto na metade de baixo */
 .ripa{position:absolute;top:0;bottom:0;background:#05070c;box-shadow:inset 2px 0 0 rgba(255,255,255,.07)}
 .leg{left:60px;width:960px;font-weight:900;line-height:1.06;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.9)}
 .iab{right:60px;font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(6,10,20,.72);border:2px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 13px 4px}
@@ -229,11 +230,11 @@ const TIPOS = {
   },
   // foto: imagem (ou sequencia de quadros de um video) em tela cheia, com movimento lento, legenda e credito
   foto(c, s) {
-    const ft = add(c, 'ft'), m = IMG[s.img || s.seq + '/f00001.jpg'], im = img(ft, s.img || s.seq + '/f00001.jpg'), k = cobre(m.w, m.h, 1080, 1920), mv = s.mov || [1, 1.1, .5, .5];
+    const ft = add(c, 'ft' + (s.grad === 'leve' ? ' leve' : '')), m = IMG[s.img || s.seq + '/f00001.jpg'], im = img(ft, s.img || s.seq + '/f00001.jpg'), k = cobre(m.w, m.h, 1080, 1920), mv = s.mov || [1, 1.1, .5, .5];
     im.style.width = m.w + 'px'; add(ft, 'gr');
     const N = 7, RP = s.revela === 'ripas' ? [...Array(N)].map((_, i) => add(ft, 'ripa', `left:${Math.floor(i * 1080 / N)}px;width:${Math.ceil(1080 / N) + 1}px;transform-origin:50% 50%`)) : [];
     const U = [];
-    if (s.legenda) { const t = tx(s.legenda), e = add(c, 'a leg', '', esc(t)); encolhe(e, () => e.offsetHeight <= 300, [96, 86, 76, 68, 60, 54, 48]); e.style.top = (BOT - 40 - e.offsetHeight) + 'px'; U.push(lt => E(e, (lt - Q(s, 0)) / .38)); }
+    if (s.legenda) { const t = tx(s.legenda), e = add(c, 'a leg', '', esc(t).replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`)); encolhe(e, () => e.offsetHeight <= 300, [96, 86, 76, 68, 60, 54, 48]); e.style.top = (BOT - 40 - e.offsetHeight) + 'px'; U.push(lt => E(e, (lt - Q(s, 0)) / .38)); }
     if (s.credito) { const e = add(c, 'a cred', `top:${BOT - 18}px`, esc(s.credito)); U.push(lt => { e.style.opacity = cl((lt - .3) / .4); }); }
     const dur = s.fim - s.t; let ultimo = 1;
     return lt => { const p = cl(lt / dur), z = lerp(mv[0], mv[1], p), S = k * z; im.style.transform = `translate(${540 - mv[2] * m.w * S}px,${960 - mv[3] * m.h * S}px) scale(${S})`;

@@ -1,0 +1,104 @@
+{
+ "titulo": "Perfil — Quem é o João (Reel 3 do teste @joaoururahy, 16/12)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "trocas": [
+  {
+   "escrito": "C-UAS",
+   "falado": "cê-uás"
+  },
+  {
+   "escrito": "UAS",
+   "falado": "uás"
+  },
+  {
+   "escrito": "HATI",
+   "falado": "ráti"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "calm, assured, low",
+   "fala": "Proteger não é reagir rápido. É perceber antes.",
+   "tela": [
+    "Proteger não é reagir rápido.",
+    "É perceber antes."
+   ]
+  },
+  {
+   "id": "antes",
+   "tom": "measured, thoughtful",
+   "fala": "Quem só reage, já chegou atrasado. Quem lê o ambiente antes, decide melhor depois. Isso vale para uma operação, vale para uma casa, vale para a vida.",
+   "tela": []
+  },
+  {
+   "id": "trabalho",
+   "tom": "professional, steady",
+   "fala": "No meu trabalho, eu estudo segurança, inteligência e estratégia, com foco em UAS, C-UAS, risco e proteção. É o bloco profissional, o bloco da HATI Defense and Security. Ali, o assunto é técnica, doutrina e preparo.",
+   "tela": [
+    "Técnica, doutrina e preparo."
+   ]
+  },
+  {
+   "id": "fora",
+   "tom": "warmer, personal",
+   "fala": "Fora do trabalho, a história é outra. Eu sou pai, marido e aluno permanente no tatame. Família, disciplina e jiu-jitsu. Ali, o assunto é presença, exemplo e constância.",
+   "tela": [
+    "Presença, exemplo e constância."
+   ]
+  },
+  {
+   "id": "mundos",
+   "tom": "plain, firm",
+   "fala": "São dois mundos. Eu não misturo. A HATI não é o meu tatame, e o meu tatame não é a HATI.",
+   "tela": [
+    "São dois mundos.",
+    "Eu não misturo."
+   ]
+  },
+  {
+   "id": "licao",
+   "tom": "reflective, confident",
+   "fala": "Mas os dois me ensinam a mesma lição: cabeça fria não é frieza. É preparo.",
+   "tela": [
+    "Cabeça fria não é frieza.",
+    "É preparo."
+   ]
+  },
+  {
+   "id": "cta",
+   "tom": "warm, inviting",
+   "fala": "Se você quer pensar proteção sem alarmismo, e disciplina sem discurso vazio, fica por aqui. É isso que você vai encontrar.",
+   "tela": [
+    "Fica por aqui."
+   ]
+  }
+ ],
+ "historico": [
+  {
+   "data": "2026-12-14",
+   "o_que": "fala copiada sem alteração do kit enviado pelo João (Áudio 3, versão narrada aprovada); grafia falada do kit (uás, cê-uás, ráti) virou troca, para a legenda mostrar UAS, C-UAS e HATI; textos de tela são trechos literais da fala"
+  }
+ ],
+ "ganchos": [],
+ "roteirizador": {
+  "perfil": "joao",
+  "lei": {
+   "n": 5,
+   "porque": "chave de mentalidade: proteger é perceber antes; cabeça fria não é frieza, é preparo"
+  },
+  "fonte": [
+   {
+    "tipo": "kit do João (Kit de domingo dos reels, 13/12)",
+    "ref": "Áudio 3 — Quem é o João; texto dele, usado como está"
+   }
+  ],
+  "ideia": "Dois mundos separados, HATI e tatame, que ensinam a mesma lição: preparo.",
+  "tom": "sóbrio, de apresentação"
+ },
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-12-14"
+ }
+}

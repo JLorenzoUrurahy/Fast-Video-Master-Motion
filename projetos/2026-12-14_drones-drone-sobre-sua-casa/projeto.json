@@ -1,0 +1,29 @@
+{
+ "id": "2026-12-14_drones-drone-sobre-sua-casa",
+ "titulo": "Drone sobre sua casa",
+ "tipo": "motion",
+ "modo": "explainer com fotos do João",
+ "assunto": "Drones",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "narrado",
+ "criado": "2026-12-14",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": {
+  "n": 6,
+  "nome": "Responder como mentor",
+  "grupo": "conversão"
+ },
+ "fontes": [
+  {
+   "tipo": "kit do João",
+   "ref": "Kit de domingo dos reels (13/12): texto dele, usado como está"
+  }
+ ],
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": []
+}
