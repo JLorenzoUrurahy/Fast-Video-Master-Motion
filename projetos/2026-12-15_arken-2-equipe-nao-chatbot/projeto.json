@@ -7,7 +7,7 @@
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "entregue",
  "criado": "2026-12-15",
  "formato": "9:16",
  "perfil": "",
@@ -20,8 +20,18 @@
    ]
   }
  ],
- "voz": {},
- "entregas": [],
+ "voz": {
+  "pt": "1 · Lendário"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "24,6 s",
+   "voz": "1 · Lendário",
+   "rodizio": true,
+   "data": "2026-12-15"
+  }
+ ],
  "ordem": 2,
  "decisoes": [
   "Série de 4: o João pediu os quatro ângulos como vídeos separados (15/12/2026)",

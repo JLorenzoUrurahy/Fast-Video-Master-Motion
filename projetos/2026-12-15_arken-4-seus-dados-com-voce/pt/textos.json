@@ -1,8 +1,11 @@
 {
  "titulo": "Arken System — Seus dados ficam com você (criativo 4 de 4, 15/12/2026)",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-15"
+ },
  "trocas": [
   {
    "escrito": "IA",

@@ -7,7 +7,7 @@
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "entregue",
  "criado": "2026-12-15",
  "formato": "9:16",
  "perfil": "",
@@ -20,8 +20,18 @@
    ]
   }
  ],
- "voz": {},
- "entregas": [],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "22,9 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-12-15"
+  }
+ ],
  "ordem": 3,
  "decisoes": [
   "Série de 4: o João pediu os quatro ângulos como vídeos separados (15/12/2026)",

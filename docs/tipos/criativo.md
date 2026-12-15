@@ -66,6 +66,24 @@ entregue: "5 motivos para usar o Frixzer" (27/11/2026). Arquivos em `tipos/criat
   a segunda em verde, com o ícone por cima) e `motivo` sem `num` (passo sem selo). Telas do
   material oficial do cliente (`03-telas/celular-claro`), recortadas sem alterar números nem textos.
 - Áudio mais curto que o vídeo (fecho com respiro): `-af apad=whole_dur=<DUR> -t <DUR>`.
+- Série Arken System (15/12/2026, 4 vídeos de ~23 s, um por ângulo): a fonte foi uma landing page
+  publicada como **artefato** do João. Lê-se com a ferramenta de artefatos (página e arquivos
+  publicados, que trazem as telas); `ler-site.py` não alcança esse endereço. A ficha e as telas da
+  série ficam no projeto 1 (`arken-1-voce-aprova`).
+- **Marca escura**: `cores` do `MARCA` aceita `'on-accent'` (cor do texto sobre o destaque: botão,
+  grifo e selo; sem ela é branco) e `ls` (espaçamento das letras do título; fonte já apertada como a
+  Inter Tight pede `-.02em`). Com fundo escuro, `mint` vira um verde fundo, senão o cadeado some.
+- `motivo` ganhou `grande: '100'` (número gigante no lugar da tela) e
+  `bolhas: [['me' | 'bot', texto, t], ...]` (conversa em balões, cada um entrando no seu tempo).
+- `acao` com `linhas: 3` encolhe a oferta até caber em três linhas; o endereço (e-mail comprido)
+  encolhe sozinho até caber na largura. `fecho` encolhe o nome da marca que não cabe e, com
+  `linhas: 1`, o slogan.
+- Um só diretório de trabalho serve a série inteira: `render.js PASTA v1 ...`, `v2`, etc. O segundo
+  argumento é só o nome da subpasta com `textos.js`, `words.js` e `cenas.js`.
+- Tela de desktop (1600x1000) não se lê em 9:16: recortar o trecho que importa (um cartão, três
+  etapas do fluxo) ou usar a tela de celular. Nome de modelo de IA, logotipo de terceiro e texto em
+  outra língua ficam fora do recorte.
+- Ação por e-mail: a fala diz "pelo e-mail da tela" e o endereço aparece escrito; não se soletra.
 
 O que o teste da HATI ensinou:
 - Material extra do cliente (PDF de apresentação, cases) entra como **fonte**, igual ao
