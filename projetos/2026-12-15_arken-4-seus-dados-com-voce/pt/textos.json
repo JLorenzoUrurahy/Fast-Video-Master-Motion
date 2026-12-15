@@ -1,0 +1,79 @@
+{
+ "titulo": "Arken System — Seus dados ficam com você (criativo 4 de 4, 15/12/2026)",
+ "idioma": "pt",
+ "estado": "rascunho",
+ "aprovacao": null,
+ "trocas": [
+  {
+   "escrito": "IA",
+   "falado": "i á"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "curious, light",
+   "fala": "Onde ficam as suas conversas com a IA?",
+   "tela": [
+    "Suas conversas com a IA",
+    "ficam onde?"
+   ]
+  },
+  {
+   "id": "passo1",
+   "tom": "calm, confident",
+   "fala": "No Arken System, conversas, chaves e eventos ficam no seu servidor.",
+   "tela": [
+    "Seus dados ficam com você",
+    "Conversas, chaves e eventos no seu servidor"
+   ]
+  },
+  {
+   "id": "passo2",
+   "tom": "",
+   "fala": "Você escolhe a IA de cada bot. E define o limite: quem pergunta antes de agir e quem age sozinho.",
+   "tela": [
+    "Você escolhe a IA de cada bot",
+    "E define o limite de cada um"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "warm, inviting",
+   "fala": "A equipe Arken instala no seu servidor. Peça o seu orçamento pelo e-mail da tela.",
+   "tela": [
+    "Instalado no seu servidor",
+    "Pedir meu orçamento",
+    "hatidefense@hatidefense.com"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, confident, low",
+   "fala": "Arken System. Monte sua equipe de IA.",
+   "tela": [
+    "Monte sua equipe de IA"
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "dor",
+   "fala": "Onde ficam as suas conversas com a IA?",
+   "tela": "Suas conversas com a IA",
+   "porque": "a dúvida do público que este ângulo responde"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "cliente",
+  "fonte": [
+   {
+    "tipo": "landing page do Arken System (artefato do João)",
+    "ref": "https://claude.ai/artifact/HRk5U2dMmcyygVcJFCpSsK"
+   }
+  ],
+  "ideia": "Seus dados ficam com você",
+  "tom": "o da marca: calmo e confiante, sem jargão de IA"
+ }
+}

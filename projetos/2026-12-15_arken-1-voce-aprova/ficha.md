@@ -1,5 +1,7 @@
 # Ficha do site — Arken System (landing page publicada como artefato, lida em 15/12/2026)
 
+Vale para os quatro criativos da série (`arken-1` a `arken-4`). O João pediu os quatro ângulos como vídeos separados e autorizou citar WhatsApp e Siri pelo nome (15/12/2026).
+
 Fonte: https://claude.ai/artifact/HRk5U2dMmcyygVcJFCpSsK (página do João). Produto: plataforma de
 assistentes de IA (ArkenBot, Arken Messenger e, em breve, Arken Vision), instalada no servidor do cliente.
 
