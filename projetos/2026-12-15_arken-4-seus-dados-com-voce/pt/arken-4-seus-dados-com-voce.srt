@@ -1,0 +1,36 @@
+1
+00:00:00,070 --> 00:00:02,650
+Onde ficam as suas conversas com a IA?
+
+2
+00:00:02,700 --> 00:00:04,620
+No Arken System, conversas,
+
+3
+00:00:04,640 --> 00:00:07,340
+chaves e eventos ficam no seu servidor.
+
+4
+00:00:07,360 --> 00:00:09,550
+Você escolhe a IA de cada bot.
+
+5
+00:00:09,570 --> 00:00:13,660
+E define o limite: quem pergunta antes de
+agir e quem age sozinho.
+
+6
+00:00:13,680 --> 00:00:16,300
+A equipe Arken instala no seu servidor.
+
+7
+00:00:16,320 --> 00:00:18,540
+Peça o seu orçamento pelo e-mail da tela.
+
+8
+00:00:18,560 --> 00:00:19,900
+Arken System.
+
+9
+00:00:19,920 --> 00:00:21,610
+Monte sua equipe de IA.

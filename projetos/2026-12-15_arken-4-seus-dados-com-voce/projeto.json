@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-15_arken-4-seus-dados-com-voce",
+ "titulo": "4 Seus dados com você",
+ "tipo": "criativo",
+ "modo": "app (funcionalidade)",
+ "assunto": "Arken",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-12-15",
+ "formato": "9:16",
+ "perfil": "",
+ "lei": null,
+ "fontes": [
+  {
+   "fato": "Todo o conteúdo do anúncio",
+   "urls": [
+    "https://claude.ai/artifact/HRk5U2dMmcyygVcJFCpSsK"
+   ]
+  }
+ ],
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "22,5 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-12-15"
+  }
+ ],
+ "ordem": 4,
+ "decisoes": [
+  "Série de 4: o João pediu os quatro ângulos como vídeos separados (15/12/2026)",
+  "Pronúncia da marca: ÁR-ken (grafia falada \"Árken\")",
+  "WhatsApp e Siri podem ser citados pelo nome, sem logotipo (autorizado pelo João em 15/12/2026)"
+ ]
+}
