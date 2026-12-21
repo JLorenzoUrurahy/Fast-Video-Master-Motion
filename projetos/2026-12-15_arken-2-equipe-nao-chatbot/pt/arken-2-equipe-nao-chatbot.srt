@@ -1,0 +1,36 @@
+1
+00:00:00,080 --> 00:00:03,010
+Você ainda usa uma IA só para tudo?
+
+2
+00:00:03,030 --> 00:00:05,860
+No Arken System, cada bot tem uma função,
+
+3
+00:00:05,880 --> 00:00:08,420
+um modelo de IA e uma memória própria.
+
+4
+00:00:08,440 --> 00:00:11,700
+Agenda, financeiro, pesquisa, atendimento.
+
+5
+00:00:11,720 --> 00:00:15,980
+Já vem com 100 habilidades prontas e uma
+equipe de agentes pré-treinados.
+
+6
+00:00:16,000 --> 00:00:18,340
+É bem mais que um bot de atendimento.
+
+7
+00:00:18,360 --> 00:00:20,700
+Peça o seu orçamento pelo e-mail da tela.
+
+8
+00:00:20,720 --> 00:00:21,980
+Arken System.
+
+9
+00:00:22,000 --> 00:00:23,770
+Monte sua equipe de IA.

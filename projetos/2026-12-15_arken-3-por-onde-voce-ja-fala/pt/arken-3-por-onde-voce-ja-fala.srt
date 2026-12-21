@@ -1,0 +1,41 @@
+1
+00:00:00,080 --> 00:00:01,820
+Mais um aplicativo para abrir?
+
+2
+00:00:01,840 --> 00:00:03,050
+Não precisa.
+
+3
+00:00:03,160 --> 00:00:04,460
+Mande um áudio no WhatsApp.
+
+4
+00:00:04,480 --> 00:00:07,900
+O áudio é transcrito e o bot responde no
+mesmo chat.
+
+5
+00:00:07,920 --> 00:00:11,660
+Ou pergunte pela Siri: qual é o meu
+primeiro compromisso amanhã?
+
+6
+00:00:11,680 --> 00:00:13,970
+E ouça a resposta em uma frase curta.
+
+7
+00:00:13,990 --> 00:00:16,580
+A mesma equipe atende em todos os canais.
+
+8
+00:00:16,600 --> 00:00:18,860
+Peça o seu orçamento pelo e-mail da tela.
+
+9
+00:00:18,880 --> 00:00:20,260
+Arken System.
+
+10
+00:00:20,280 --> 00:00:22,010
+Monte sua equipe de IA.

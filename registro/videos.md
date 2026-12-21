@@ -25,5 +25,9 @@ Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.
 | 19 | 2026-12-01 | Ideias | O efeito cobra | Motion Stories · explainer com cenas geradas | 1 | pt | 82,3 s | 3 · Vagner |
 | 20 | 2026-12-09 | Jiu-jitsu | 60 minutos tela ou tatame | Bonecos Palito · clipes gerados + cartão final com logotipo | 9 | pt | 61,4 s | 1 · Lendário |
 | 21 | 2026-12-14 | Jiu-jitsu | Presença | Motion Stories · explainer com fotos e vídeo do João | 5 | pt | 55,6 s | 2 · Beto |
+| 22 | 2026-12-15 | Arken | 1 Você aprova | Criativos Comerciais · app (funcionalidade) | — | pt | 23,6 s | 3 · Vagner |
+| 23 | 2026-12-15 | Arken | 2 Equipe, não chatbot | Criativos Comerciais · app (funcionalidade) | — | pt | 24,6 s | 1 · Lendário |
+| 24 | 2026-12-15 | Arken | 3 Por onde você já fala | Criativos Comerciais · app (funcionalidade) | — | pt | 22,9 s | 2 · Beto |
+| 25 | 2026-12-15 | Arken | 4 Seus dados com você | Criativos Comerciais · app (funcionalidade) | — | pt | 22,5 s | 3 · Vagner |
 
-Vídeos no rodízio de vozes: 20. Última voz do rodízio: **2 · Beto**.
+Vídeos no rodízio de vozes: 24. Última voz do rodízio: **3 · Vagner**.

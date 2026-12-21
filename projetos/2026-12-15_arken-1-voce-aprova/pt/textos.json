@@ -1,0 +1,86 @@
+{
+ "titulo": "Arken System — Você aprova pelo celular (criativo 1 de 4, 15/12/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-15"
+ },
+ "trocas": [
+  {
+   "escrito": "IA",
+   "falado": "i á"
+  },
+  {
+   "escrito": "Arken",
+   "falado": "Árken"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "curious, light",
+   "fala": "E se a IA mandar a resposta errada para o seu cliente?",
+   "tela": [
+    "E se a IA errar",
+    "com o seu cliente?"
+   ]
+  },
+  {
+   "id": "passo1",
+   "tom": "calm, confident",
+   "fala": "No Arken System, o bot faz o rascunho. E o pedido chega no seu celular, com o texto pronto.",
+   "tela": [
+    "O bot faz o rascunho",
+    "O pedido chega no seu celular"
+   ]
+  },
+  {
+   "id": "passo2",
+   "tom": "",
+   "fala": "Um toque envia, outro descarta. Você aprova o que importa antes de acontecer.",
+   "tela": [
+    "Você aprova",
+    "Um toque envia, outro descarta"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "warm, inviting",
+   "fala": "É um sistema completo, instalado para você. Peça o seu orçamento pelo e-mail da tela.",
+   "tela": [
+    "Um sistema completo, instalado para você",
+    "Pedir meu orçamento",
+    "hatidefense@hatidefense.com"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, confident, low",
+   "fala": "Arken System. Monte sua equipe de IA.",
+   "tela": [
+    "Monte sua equipe de IA"
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "dor",
+   "fala": "E se a IA mandar a resposta errada para o seu cliente?",
+   "tela": "E se a IA errar",
+   "porque": "a dúvida do público que este ângulo responde"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "cliente",
+  "fonte": [
+   {
+    "tipo": "landing page do Arken System (artefato do João)",
+    "ref": "https://claude.ai/artifact/HRk5U2dMmcyygVcJFCpSsK"
+   }
+  ],
+  "ideia": "Você aprova pelo celular",
+  "tom": "o da marca: calmo e confiante, sem jargão de IA"
+ }
+}

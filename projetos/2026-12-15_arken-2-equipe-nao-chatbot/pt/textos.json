@@ -1,0 +1,90 @@
+{
+ "titulo": "Arken System — Uma equipe, não um chatbot (criativo 2 de 4, 15/12/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-15"
+ },
+ "trocas": [
+  {
+   "escrito": "100 habilidades",
+   "falado": "cem habilidades"
+  },
+  {
+   "escrito": "IA",
+   "falado": "i á"
+  },
+  {
+   "escrito": "Arken",
+   "falado": "Árken"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "curious, light",
+   "fala": "Você ainda usa uma IA só para tudo?",
+   "tela": [
+    "Uma IA só",
+    "para tudo?"
+   ]
+  },
+  {
+   "id": "passo1",
+   "tom": "calm, confident",
+   "fala": "No Arken System, cada bot tem uma função, um modelo de IA e uma memória própria. Agenda, financeiro, pesquisa, atendimento.",
+   "tela": [
+    "Cada bot, uma função",
+    "Com modelo de IA e memória próprios"
+   ]
+  },
+  {
+   "id": "passo2",
+   "tom": "",
+   "fala": "Já vem com 100 habilidades prontas e uma equipe de agentes pré-treinados.",
+   "tela": [
+    "100 ultra skills",
+    "Agentes pré-treinados"
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "warm, inviting",
+   "fala": "É bem mais que um bot de atendimento. Peça o seu orçamento pelo e-mail da tela.",
+   "tela": [
+    "Bem mais que um bot de atendimento",
+    "Pedir meu orçamento",
+    "hatidefense@hatidefense.com"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, confident, low",
+   "fala": "Arken System. Monte sua equipe de IA.",
+   "tela": [
+    "Monte sua equipe de IA"
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "dor",
+   "fala": "Você ainda usa uma IA só para tudo?",
+   "tela": "Uma IA só",
+   "porque": "a dúvida do público que este ângulo responde"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "cliente",
+  "fonte": [
+   {
+    "tipo": "landing page do Arken System (artefato do João)",
+    "ref": "https://claude.ai/artifact/HRk5U2dMmcyygVcJFCpSsK"
+   }
+  ],
+  "ideia": "Uma equipe, não um chatbot",
+  "tom": "o da marca: calmo e confiante, sem jargão de IA"
+ }
+}

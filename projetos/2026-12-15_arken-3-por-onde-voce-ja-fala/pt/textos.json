@@ -1,0 +1,86 @@
+{
+ "titulo": "Arken System — Fale por onde você já fala (criativo 3 de 4, 15/12/2026)",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-15"
+ },
+ "trocas": [
+  {
+   "escrito": "IA",
+   "falado": "i á"
+  },
+  {
+   "escrito": "Arken",
+   "falado": "Árken"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "friendly, light",
+   "fala": "Mais um aplicativo para abrir? Não precisa.",
+   "tela": [
+    "Mais um aplicativo?",
+    "Não precisa"
+   ]
+  },
+  {
+   "id": "passo1",
+   "tom": "calm, confident",
+   "fala": "Mande um áudio no WhatsApp. O áudio é transcrito e o bot responde no mesmo chat.",
+   "tela": [
+    "Áudio no WhatsApp",
+    "O bot responde no mesmo chat"
+   ]
+  },
+  {
+   "id": "passo2",
+   "tom": "",
+   "fala": "Ou pergunte pela Siri: qual é o meu primeiro compromisso amanhã? E ouça a resposta em uma frase curta.",
+   "tela": [
+    "Pergunte pela Siri",
+    "Reunião com a equipe às 9h."
+   ]
+  },
+  {
+   "id": "acao",
+   "tom": "warm, inviting",
+   "fala": "A mesma equipe atende em todos os canais. Peça o seu orçamento pelo e-mail da tela.",
+   "tela": [
+    "A mesma equipe em todos os canais",
+    "Pedir meu orçamento",
+    "hatidefense@hatidefense.com"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "calm, confident, low",
+   "fala": "Arken System. Monte sua equipe de IA.",
+   "tela": [
+    "Monte sua equipe de IA"
+   ]
+  }
+ ],
+ "historico": [],
+ "ganchos": [
+  {
+   "tipo": "dor",
+   "fala": "Mais um aplicativo para abrir? Não precisa.",
+   "tela": "Mais um aplicativo?",
+   "porque": "a dúvida do público que este ângulo responde"
+  }
+ ],
+ "roteirizador": {
+  "perfil": "cliente",
+  "fonte": [
+   {
+    "tipo": "landing page do Arken System (artefato do João)",
+    "ref": "https://claude.ai/artifact/HRk5U2dMmcyygVcJFCpSsK"
+   }
+  ],
+  "ideia": "Fale por onde você já fala",
+  "tom": "o da marca: calmo e confiante, sem jargão de IA"
+ }
+}
