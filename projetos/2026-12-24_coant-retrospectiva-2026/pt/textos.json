@@ -1,0 +1,28 @@
+{
+ "titulo": "COANT — Retrospectiva 2026",
+ "idioma": "pt",
+ "estado": "rascunho",
+ "aprovacao": null,
+ "trocas": [
+  {"escrito": "135", "falado": "cento e trinta e cinco"},
+  {"escrito": "365", "falado": "trezentos e sessenta e cinco"},
+  {"escrito": "2026", "falado": "dois mil e vinte e seis"},
+  {"escrito": "2027", "falado": "dois mil e vinte e sete"},
+  {"escrito": "COANT", "falado": "Coânt"}
+ ],
+ "blocos": [
+  {"id": "abertura", "tom": "low, cinematic, solemn", "fala": "2026 foi um ano em que aprendemos a olhar ainda mais longe.", "tela": ["COANT", "RETROSPECTIVA 2026"]},
+  {"id": "criacao", "tom": "proud, measured", "fala": "Foi o ano da criação oficial da Coordenadoria de Operações Aéreas Não Tripuladas da Polícia Civil do Estado do Rio de Janeiro.", "tela": ["MARÇO DE 2026", "CRIAÇÃO OFICIAL DA COANT"]},
+  {"id": "operacoes", "tom": "building, energetic", "fala": "Foram 135 operações em 365 dias. Novos desafios, novas tecnologias e inúmeras missões.", "tela": ["135 OPERAÇÕES"]},
+  {"id": "capacidades", "tom": "firm, rhythmic", "fala": "Ampliamos nossas capacidades. Modernizamos nossos equipamentos. Fortalecemos nossa atuação operacional.", "tela": ["FROTA AMPLIADA E MODERNIZADA"]},
+  {"id": "pontes", "tom": "epic, steady", "fala": "Construímos pontes entre instituições, compartilhamos conhecimento e promovemos a evolução da segurança do espaço aéreo.", "tela": ["FÓRUM RIO C-UAS 2026", "INTEGRAÇÃO ENTRE INSTITUIÇÕES"]},
+  {"id": "eventos", "tom": "epic, proud", "fala": "Estivemos presentes em grandes eventos e investimos na formação de uma nova geração de pilotos policiais.", "tela": ["SEGURANÇA AÉREA DE GRANDES EVENTOS", "1º CURSO DE FORMAÇÃO DE PILOTO POLICIAL", "UAS E ANTI-DRONE (C-UAS)"]},
+  {"id": "pessoas", "tom": "slower, warm, human", "fala": "Mas, por trás de cada aeronave, cada operação e cada conquista, existem pessoas.", "tela": ["PESSOAS"]},
+  {"id": "missao", "tom": "warm, sincere", "fala": "Profissionais unidos pelo compromisso, pela dedicação e pela missão de proteger vidas.", "tela": ["PROTEGER VIDAS"]},
+  {"id": "agradecimento", "tom": "grateful, heartfelt", "fala": "Agradecemos a todos os integrantes, parceiros, amigos e familiares que fizeram parte dessa história.", "tela": ["OBRIGADO"]},
+  {"id": "natal", "tom": "hopeful, gentle", "fala": "Que o Natal renove nossa esperança e que 2027 nos traga saúde, proteção e novas conquistas.", "tela": []},
+  {"id": "bencao", "tom": "reverent, calm", "fala": "Que Deus abençoe nossas famílias e nossas próximas missões.", "tela": []},
+  {"id": "fecho", "tom": "warm, celebratory", "fala": "A COANT deseja a todos um Feliz Natal e um próspero Ano Novo.", "tela": ["FELIZ NATAL E UM PRÓSPERO 2027!", "Novos horizontes. Novos desafios. A mesma missão.", "Polícia Civil do Estado do Rio de Janeiro"]}
+ ],
+ "historico": []
+}
