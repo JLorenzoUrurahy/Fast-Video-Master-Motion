@@ -1,0 +1,35 @@
+{
+ "id": "2026-12-24_coant-retrospectiva-2026",
+ "titulo": "Retrospectiva 2026",
+ "tipo": "motion",
+ "modo": "arte pronta",
+ "assunto": "COANT",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "renderizado",
+ "criado": "2026-12-24",
+ "formato": "9:16",
+ "perfil": "",
+ "lei": null,
+ "fontes": [],
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "78 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-12-24"
+  }
+ ],
+ "assinatura": false,
+ "notas": [
+  "Pedido em 24/12: retrospectiva institucional de 90 s, com fotos reais e locução fechada do João.",
+  "Fora do vídeo por segurança: mapa operacional (alvos e base), foto de presos, escudo do dragão (grafia errada).",
+  "Pendências com o João: nome da coordenadoria na locução x escudo; 135 operações em 365 dias x criação em março; rostos dos policiais; trilha licenciada.",
+  "Editado pelo João em 24/12: nome corrigido para \"Operações com Aeronaves Não Tripuladas\"; saiu \"135 operações em 365 dias\" e entrou \"inúmeras operações\". Rostos entraram como nas fotos enviadas; placa da moto e marca do programa de TV cobertas."
+ ]
+}
