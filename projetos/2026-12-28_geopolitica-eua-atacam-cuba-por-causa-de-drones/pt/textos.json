@@ -1,7 +1,7 @@
 {
  "titulo": "Geopolítica — EUA atacam Cuba por causa de drones",
  "idioma": "pt",
- "estado": "rascunho",
+ "estado": "aprovado",
  "trocas": [
   {
    "escrito": "F-35",
@@ -218,7 +218,10 @@
    "para": "RÚSSIA · IRÃ → CUBA"
   }
  ],
- "aprovacao": null,
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-12-28"
+ },
  "notas": [
   "28/12: João pediu que o gancho não critique os EUA; saiu a palavra 'alegado'.",
   "28/12: João definiu posição firme pró-EUA e escolheu o gancho da distância. Roteiro reescrito; a versão neutra ficou no histórico do git."
