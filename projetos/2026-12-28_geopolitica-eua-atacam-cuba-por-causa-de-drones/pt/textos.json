@@ -45,7 +45,7 @@
   {
    "id": "origem",
    "tom": "measured, pointed",
-   "fala": "Autoridades americanas dizem que esses drones vinham da Rússia e do Irã desde 2023.",
+   "fala": "Autoridades americanas dizem que esses drones vinham da Rússia e do Irã, país com quem os Estados Unidos estão em guerra.",
    "tela": [
     "RÚSSIA · IRÃ → CUBA",
     "Fonte: autoridades dos EUA"
@@ -202,6 +202,20 @@
    "campo": "fala",
    "de": "Os Estados Unidos atacaram Cuba. O motivo alegado: drones.",
    "para": "Os Estados Unidos atacaram Cuba. O alvo: um programa de drones."
+  },
+  {
+   "data": "2026-12-28",
+   "bloco": "origem",
+   "campo": "fala",
+   "de": "Autoridades americanas dizem que esses drones vinham da Rússia e do Irã desde 2023.",
+   "para": "Autoridades americanas dizem que esses drones vinham da Rússia e do Irã, país com quem os Estados Unidos estão em guerra."
+  },
+  {
+   "data": "2026-12-28",
+   "bloco": "origem",
+   "campo": "tela.1",
+   "de": "RÚSSIA · IRÃ → CUBA",
+   "para": "RÚSSIA · IRÃ → CUBA"
   }
  ],
  "aprovacao": null,
