@@ -28,7 +28,7 @@
   {
    "id": "gancho",
    "tom": "grave, urgent, low",
-   "fala": "Os Estados Unidos atacaram Cuba. O motivo alegado: drones.",
+   "fala": "Os Estados Unidos atacaram Cuba. O alvo: um programa de drones.",
    "tela": [
     "EUA ATACAM CUBA"
    ]
@@ -115,21 +115,21 @@
  "ganchos": [
   {
    "tipo": "bastidor",
-   "fala": "Os Estados Unidos atacaram Cuba. O motivo alegado: drones.",
+   "fala": "Os Estados Unidos atacaram Cuba. O alvo: um programa de drones.",
    "tela": "EUA ATACAM CUBA",
-   "porque": "dá a notícia inteira em duas frases e deixa a palavra 'alegado' abrindo a dúvida"
+   "porque": "dá a notícia inteira em duas frases, sem juízo sobre nenhum dos lados"
   },
   {
    "tipo": "número",
-   "fala": "Quatro fotos. É a prova pública do ataque dos Estados Unidos a Cuba.",
-   "tela": "4 FOTOS",
-   "porque": "o número pequeno não fecha com o tamanho do ato"
+   "fala": "Menos de 200 quilômetros da Flórida. Foi ali que os Estados Unidos atacaram nesta madrugada.",
+   "tela": "A 200 KM DA FLÓRIDA",
+   "porque": "a distância mostra por que o assunto pesa para os americanos"
   },
   {
    "tipo": "pergunta",
-   "fala": "Um drone num galpão justifica bombardear um país?",
-   "tela": "DRONE JUSTIFICA ATAQUE?",
-   "porque": "abre direto na polêmica que o fecho devolve"
+   "fala": "Por que os Estados Unidos atacaram Cuba nesta madrugada?",
+   "tela": "POR QUE CUBA?",
+   "porque": "abre a pergunta que o vídeo responde"
   }
  ],
  "roteirizador": {
@@ -180,12 +180,25 @@
   ],
   "ideia": "Os EUA atacaram Cuba alegando um programa de drones; o que há de fato e o que há de alegação.",
   "promessa": "entender em um minuto o que se sabe e o que ainda é só versão",
-  "laco": "'motivo alegado' abre no bloco 1 e fecha na prova (blocos 5 a 7)",
+  "laco": "'programa de drones' abre no bloco 1 e é detalhado nos blocos 3 a 7",
   "virada": "a própria inteligência americana via poucos drones quatro dias antes",
   "tom": "sóbrio",
   "sobras": [
    "o que é um drone marítimo de ataque",
    "a base legal: Congresso americano e Carta da ONU"
   ]
- }
+ },
+ "historico": [
+  {
+   "data": "2026-12-28",
+   "bloco": "gancho",
+   "campo": "fala",
+   "de": "Os Estados Unidos atacaram Cuba. O motivo alegado: drones.",
+   "para": "Os Estados Unidos atacaram Cuba. O alvo: um programa de drones."
+  }
+ ],
+ "aprovacao": null,
+ "notas": [
+  "28/12: João pediu que o gancho não critique os EUA; saiu a palavra 'alegado'."
+ ]
 }
