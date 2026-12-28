@@ -1,0 +1,191 @@
+{
+ "titulo": "Geopolítica — EUA atacam Cuba por causa de drones",
+ "idioma": "pt",
+ "estado": "rascunho",
+ "trocas": [
+  {
+   "escrito": "Wall Street Journal",
+   "falado": "Uól Strit Jôrnal"
+  },
+  {
+   "escrito": "Díaz-Canel",
+   "falado": "Dí-as Canél"
+  },
+  {
+   "escrito": "Itamaraty",
+   "falado": "Itamaratí"
+  },
+  {
+   "escrito": "28 de dezembro",
+   "falado": "vinte e oito de dezembro"
+  },
+  {
+   "escrito": "200 quilômetros",
+   "falado": "duzentos quilômetros"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "grave, urgent, low",
+   "fala": "Os Estados Unidos atacaram Cuba. O motivo alegado: drones.",
+   "tela": [
+    "EUA ATACAM CUBA"
+   ]
+  },
+  {
+   "id": "onde",
+   "tom": "sober, reporting",
+   "fala": "Madrugada de 28 de dezembro. O alvo foi um estaleiro naval no porto de Havana, a menos de 200 quilômetros da Flórida.",
+   "tela": [
+    "HAVANA · 28/12",
+    "Menos de 200 km da Flórida"
+   ]
+  },
+  {
+   "id": "versao-eua",
+   "tom": "measured, reporting",
+   "fala": "Segundo Trump, ali Cuba montava e testava drones de ataque, aéreos e marítimos, capazes de ameaçar o território americano.",
+   "tela": [
+    "VERSÃO DOS EUA"
+   ]
+  },
+  {
+   "id": "versao-cuba",
+   "tom": "measured, neutral",
+   "fala": "Cuba confirma o ataque, mas nega a ameaça. O presidente Díaz-Canel fala em uma pessoa ferida e chama a ação de injustificada.",
+   "tela": [
+    "VERSÃO DE CUBA",
+    "1 ferido, segundo Havana"
+   ]
+  },
+  {
+   "id": "prova",
+   "tom": "curious, pointed",
+   "fala": "E a prova? Até agora, quatro fotos. Drones pequenos de asa fixa, cascos de barco e um cilindro que lembra um torpedo.",
+   "tela": [
+    "A PROVA: 4 FOTOS"
+   ]
+  },
+  {
+   "id": "lacuna",
+   "tom": "dry, precise",
+   "fala": "Sem data, sem local, sem alcance e sem quantidade. Ninguém de fora confirmou o que foi destruído.",
+   "tela": [
+    "SEM DATA · SEM LOCAL",
+    "SEM ALCANCE · SEM QUANTIDADE"
+   ]
+  },
+  {
+   "id": "wsj",
+   "tom": "low, pointed",
+   "fala": "Quatro dias antes, o Wall Street Journal relatava que a própria inteligência americana via poucos drones em Cuba. E nenhum plano claro de usá-los.",
+   "tela": [
+    "POUCOS DRONES, NENHUM PLANO CLARO",
+    "Fonte: Wall Street Journal, 24/12"
+   ]
+  },
+  {
+   "id": "mundo",
+   "tom": "sober, reporting",
+   "fala": "Brasil, China e Rússia condenaram. O Itamaraty falou em flagrante violação do direito internacional.",
+   "tela": [
+    "BRASIL · CHINA · RÚSSIA",
+    "\"Flagrante violação\" — Itamaraty"
+   ]
+  },
+  {
+   "id": "ameaca",
+   "tom": "tense, low",
+   "fala": "E Trump avisa: se Cuba reagir, vem um ataque muito mais forte.",
+   "tela": [
+    "E SE CUBA REAGIR?"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "grave, then direct question",
+   "fala": "O que muda: um drone barato, guardado num galpão, virou motivo declarado para bombardear um país. Para você, quatro fotos justificam um ataque?",
+   "tela": [
+    "4 FOTOS JUSTIFICAM UM ATAQUE?",
+    "Situação até a tarde de 28/12"
+   ]
+  }
+ ],
+ "ganchos": [
+  {
+   "tipo": "bastidor",
+   "fala": "Os Estados Unidos atacaram Cuba. O motivo alegado: drones.",
+   "tela": "EUA ATACAM CUBA",
+   "porque": "dá a notícia inteira em duas frases e deixa a palavra 'alegado' abrindo a dúvida"
+  },
+  {
+   "tipo": "número",
+   "fala": "Quatro fotos. É a prova pública do ataque dos Estados Unidos a Cuba.",
+   "tela": "4 FOTOS",
+   "porque": "o número pequeno não fecha com o tamanho do ato"
+  },
+  {
+   "tipo": "pergunta",
+   "fala": "Um drone num galpão justifica bombardear um país?",
+   "tela": "DRONE JUSTIFICA ATAQUE?",
+   "porque": "abre direto na polêmica que o fecho devolve"
+  }
+ ],
+ "roteirizador": {
+  "fonte": [
+   {
+    "tipo": "print",
+    "ref": "posts de Pete Hegseth e Marco Rubio no X, 28/12/2026"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.nbcmiami.com/news/local/cuba/miguel-diaz-canel-responds-us-strike-havana-cuba/3904752/"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://dronexl.co/2026/12/28/us-strikes-cuba-drone-program/"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.nacionale.com/en/articles/does-cuba-have-missiles-and-drones-what-us-intelligence-says-trump-claim"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.cnnbrasil.com.br/politica/governo-brasileiro-diz-que-ataque-dos-eua-contra-cuba-e-flagrante-violacao-do-direito-internacional/"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://exame.com/brasil/brasil-condena-ataque-dos-eua-a-cuba-e-aponta-flagrante-violacao-da-carta-da-onu/"
+   }
+  ],
+  "perfil": "joao",
+  "lei": {
+   "n": 10,
+   "porque": "notícia de poucas horas, cheia de versões: o serviço é separar o que é fato do que é alegação; e o ritmo do perfil pede técnica"
+  },
+  "alternativas": [
+   {
+    "n": 1,
+    "porque": "explicar por analogia por que drone barato muda a conta da guerra"
+   },
+   {
+    "n": 3,
+    "porque": "quebrar a crença de que 'drone de ataque' é sempre arma sofisticada"
+   }
+  ],
+  "ideia": "Os EUA atacaram Cuba alegando um programa de drones; o que há de fato e o que há de alegação.",
+  "promessa": "entender em um minuto o que se sabe e o que ainda é só versão",
+  "laco": "'motivo alegado' abre no bloco 1 e fecha na prova (blocos 5 a 7)",
+  "virada": "a própria inteligência americana via poucos drones quatro dias antes",
+  "tom": "sóbrio",
+  "sobras": [
+   "o que é um drone marítimo de ataque",
+   "a base legal: Congresso americano e Carta da ONU"
+  ]
+ }
+}
