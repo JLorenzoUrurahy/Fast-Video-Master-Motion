@@ -4,132 +4,123 @@
  "estado": "rascunho",
  "trocas": [
   {
-   "escrito": "Wall Street Journal",
-   "falado": "Uól Strit Jôrnal"
-  },
-  {
-   "escrito": "Díaz-Canel",
-   "falado": "Dí-as Canél"
-  },
-  {
-   "escrito": "Itamaraty",
-   "falado": "Itamaratí"
-  },
-  {
-   "escrito": "28 de dezembro",
-   "falado": "vinte e oito de dezembro"
+   "escrito": "F-35",
+   "falado": "éfe trinta e cinco"
   },
   {
    "escrito": "200 quilômetros",
    "falado": "duzentos quilômetros"
+  },
+  {
+   "escrito": "2023",
+   "falado": "dois mil e vinte e três"
+  },
+  {
+   "escrito": "68 anos",
+   "falado": "sessenta e oito anos"
+  },
+  {
+   "escrito": "Little Havana",
+   "falado": "Lítol Havana"
   }
  ],
  "blocos": [
   {
    "id": "gancho",
-   "tom": "grave, urgent, low",
-   "fala": "Os Estados Unidos atacaram Cuba. O alvo: um programa de drones.",
+   "tom": "grave, firm, low",
+   "fala": "Menos de 200 quilômetros da Flórida. Foi ali que os Estados Unidos atacaram nesta madrugada.",
    "tela": [
-    "EUA ATACAM CUBA"
+    "A 200 KM DA FLÓRIDA"
    ]
   },
   {
-   "id": "onde",
+   "id": "alvo",
    "tom": "sober, reporting",
-   "fala": "Madrugada de 28 de dezembro. O alvo foi um estaleiro naval no porto de Havana, a menos de 200 quilômetros da Flórida.",
+   "fala": "Caças F-35 atingiram um estaleiro militar em Casablanca, na baía de Havana. Segundo o Pentágono, ali Cuba montava e testava drones de ataque, aéreos e navais.",
    "tela": [
     "HAVANA · 28/12",
-    "Menos de 200 km da Flórida"
+    "ALVO: ESTALEIRO MILITAR"
    ]
   },
   {
-   "id": "versao-eua",
-   "tom": "measured, reporting",
-   "fala": "Segundo Trump, ali Cuba montava e testava drones de ataque, aéreos e marítimos, capazes de ameaçar o território americano.",
+   "id": "origem",
+   "tom": "measured, pointed",
+   "fala": "Autoridades americanas dizem que esses drones vinham da Rússia e do Irã desde 2023.",
    "tela": [
-    "VERSÃO DOS EUA"
+    "RÚSSIA · IRÃ → CUBA",
+    "Fonte: autoridades dos EUA"
    ]
   },
   {
-   "id": "versao-cuba",
-   "tom": "measured, neutral",
-   "fala": "Cuba confirma o ataque, mas nega a ameaça. O presidente Díaz-Canel fala em uma pessoa ferida e chama a ação de injustificada.",
+   "id": "logica",
+   "tom": "firm, direct",
+   "fala": "Agora pense como quem mora ali. Nenhum país aceita um arsenal desses a 200 quilômetros da própria costa, ao alcance dos seus navios.",
    "tela": [
-    "VERSÃO DE CUBA",
+    "NENHUM PAÍS ACEITARIA"
+   ]
+  },
+  {
+   "id": "precisao",
+   "tom": "firm, precise",
+   "fala": "E repare no alvo. Não foi bairro, não foi prédio civil: foi instalação militar. A própria Cuba chamou o ataque de limitado e fala em um ferido.",
+   "tela": [
+    "ALVO MILITAR",
     "1 ferido, segundo Havana"
    ]
   },
   {
-   "id": "prova",
-   "tom": "curious, pointed",
-   "fala": "E a prova? Até agora, quatro fotos. Drones pequenos de asa fixa, cascos de barco e um cilindro que lembra um torpedo.",
+   "id": "condenacao",
+   "tom": "dry, slightly ironic",
+   "fala": "Mesmo assim, Brasil, China e Rússia correram para condenar.",
    "tela": [
-    "A PROVA: 4 FOTOS"
+    "BRASIL · CHINA · RÚSSIA CONDENAM"
    ]
   },
   {
-   "id": "lacuna",
-   "tom": "dry, precise",
-   "fala": "Sem data, sem local, sem alcance e sem quantidade. Ninguém de fora confirmou o que foi destruído.",
+   "id": "virada",
+   "tom": "warm, rising",
+   "fala": "Mas tem uma imagem que quem condena não mostra. Miami, antes do sol nascer: cubanos que fugiram da ditadura nas ruas, de bandeira na mão, comemorando.",
    "tela": [
-    "SEM DATA · SEM LOCAL",
-    "SEM ALCANCE · SEM QUANTIDADE"
+    "MIAMI · LITTLE HAVANA",
+    "\"CUBA LIBRE\""
    ]
   },
   {
-   "id": "wsj",
-   "tom": "low, pointed",
-   "fala": "Quatro dias antes, o Wall Street Journal relatava que a própria inteligência americana via poucos drones em Cuba. E nenhum plano claro de usá-los.",
+   "id": "regime",
+   "tom": "grave, heartfelt",
+   "fala": "São quase 68 anos de regime. Quem precisou deixar a ilha para trás sabe bem o que foi atingido nesta madrugada.",
    "tela": [
-    "POUCOS DRONES, NENHUM PLANO CLARO",
-    "Fonte: Wall Street Journal, 24/12"
-   ]
-  },
-  {
-   "id": "mundo",
-   "tom": "sober, reporting",
-   "fala": "Brasil, China e Rússia condenaram. O Itamaraty falou em flagrante violação do direito internacional.",
-   "tela": [
-    "BRASIL · CHINA · RÚSSIA",
-    "\"Flagrante violação\" — Itamaraty"
-   ]
-  },
-  {
-   "id": "ameaca",
-   "tom": "tense, low",
-   "fala": "E Trump avisa: se Cuba reagir, vem um ataque muito mais forte.",
-   "tela": [
-    "E SE CUBA REAGIR?"
+    "DESDE 1959"
    ]
   },
   {
    "id": "fecho",
-   "tom": "grave, then direct question",
-   "fala": "O que muda: um drone barato, guardado num galpão, virou motivo declarado para bombardear um país. Para você, quatro fotos justificam um ataque?",
+   "tom": "firm, then direct question",
+   "fala": "Por isso a minha posição é clara: eu apoio. Quem viveu a ditadura comemorou. E você, de que lado fica?",
    "tela": [
-    "4 FOTOS JUSTIFICAM UM ATAQUE?",
+    "EU APOIO. E VOCÊ?",
     "Situação até a tarde de 28/12"
    ]
   }
  ],
  "ganchos": [
   {
-   "tipo": "bastidor",
-   "fala": "Os Estados Unidos atacaram Cuba. O alvo: um programa de drones.",
-   "tela": "EUA ATACAM CUBA",
-   "porque": "dá a notícia inteira em duas frases, sem juízo sobre nenhum dos lados"
-  },
-  {
    "tipo": "número",
    "fala": "Menos de 200 quilômetros da Flórida. Foi ali que os Estados Unidos atacaram nesta madrugada.",
    "tela": "A 200 KM DA FLÓRIDA",
-   "porque": "a distância mostra por que o assunto pesa para os americanos"
+   "porque": "escolhido pelo João: a distância mostra por que o assunto pesa para os americanos"
   },
   {
-   "tipo": "pergunta",
-   "fala": "Por que os Estados Unidos atacaram Cuba nesta madrugada?",
-   "tela": "POR QUE CUBA?",
-   "porque": "abre a pergunta que o vídeo responde"
+   "tipo": "bastidor",
+   "fala": "Os Estados Unidos atacaram Cuba. O alvo: um programa de drones.",
+   "tela": "EUA ATACAM CUBA",
+   "porque": "dá a notícia inteira em duas frases"
+  },
+  {
+   "tipo": "cena",
+   "fala": "Miami, cinco da manhã: cubanos comemorando na rua um ataque a Cuba.",
+   "tela": "MIAMI COMEMORA",
+   "porque": "abre pela imagem que surpreende"
   }
  ],
  "roteirizador": {
@@ -161,28 +152,44 @@
    {
     "tipo": "link",
     "ref": "https://exame.com/brasil/brasil-condena-ataque-dos-eua-a-cuba-e-aponta-flagrante-violacao-da-carta-da-onu/"
+   },
+   {
+    "tipo": "print",
+    "ref": "11 fotos divulgadas pelo governo dos EUA, enviadas pelo João (em fonte/)"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.france24.com/en/live-news/20261228-congratulations-and-thank-you-cubans-in-miami-react-to-us-strikes"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.scmp.com/news/china/diplomacy/article/3379531/us-carries-out-precision-strike-against-cuba-targeting-drone-missile-programme-trump"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://world.storm.mg/articles/1195312"
    }
   ],
   "perfil": "joao",
   "lei": {
-   "n": 10,
-   "porque": "notícia de poucas horas, cheia de versões: o serviço é separar o que é fato do que é alegação; e o ritmo do perfil pede técnica"
+   "n": 5,
+   "porque": "o João pediu posição firme pró-EUA: o vídeo vira a chave de 'ataque condenável' para 'quem viveu a ditadura comemorou'"
   },
   "alternativas": [
    {
-    "n": 1,
-    "porque": "explicar por analogia por que drone barato muda a conta da guerra"
+    "n": 10,
+    "porque": "versão anterior, neutra: separar fato de alegação"
    },
    {
     "n": 3,
-    "porque": "quebrar a crença de que 'drone de ataque' é sempre arma sofisticada"
+    "porque": "quebrar a crença de que todo o mundo condenou"
    }
   ],
-  "ideia": "Os EUA atacaram Cuba alegando um programa de drones; o que há de fato e o que há de alegação.",
-  "promessa": "entender em um minuto o que se sabe e o que ainda é só versão",
-  "laco": "'programa de drones' abre no bloco 1 e é detalhado nos blocos 3 a 7",
-  "virada": "a própria inteligência americana via poucos drones quatro dias antes",
-  "tom": "sóbrio",
+  "ideia": "Os EUA atacaram um alvo militar a 200 km da sua costa, e os cubanos que fugiram do regime comemoraram.",
+  "promessa": "o lado da história que as notas de condenação não mostram",
+  "laco": "'foi ali que atacaram' abre no bloco 1; o porquê fecha nos blocos 4 e 7",
+  "virada": "a imagem que quem condena não mostra: Miami comemorando",
+  "tom": "firme, opinativo",
   "sobras": [
    "o que é um drone marítimo de ataque",
    "a base legal: Congresso americano e Carta da ONU"
@@ -199,6 +206,7 @@
  ],
  "aprovacao": null,
  "notas": [
-  "28/12: João pediu que o gancho não critique os EUA; saiu a palavra 'alegado'."
+  "28/12: João pediu que o gancho não critique os EUA; saiu a palavra 'alegado'.",
+  "28/12: João definiu posição firme pró-EUA e escolheu o gancho da distância. Roteiro reescrito; a versão neutra ficou no histórico do git."
  ]
 }
