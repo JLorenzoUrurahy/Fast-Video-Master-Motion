@@ -29,5 +29,10 @@
  },
  "notas": [
   "O leitor de site pegou só o texto (site em página única, imagens carregadas por script); as 19 imagens foram baixadas com o navegador. Folha numerada em fonte/folha.jpg."
+ ],
+ "angulo": "2 · Inspeção: síndico, administradora, dono de prédio · fachada e telhado sem ninguém pendurado",
+ "angulos_guardados": [
+  "1 · Institucional (\"Um voo mostra...\")",
+  "3 · Imóveis (drone estabilizado e FPV)"
  ]
 }

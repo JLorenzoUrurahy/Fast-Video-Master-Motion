@@ -1,16 +1,66 @@
 {
- "titulo": "Skylink — Criativo do site",
+ "titulo": "Skylink — Criativo · Inspeção",
  "idioma": "pt",
  "estado": "rascunho",
- "aprovacao": null,
- "trocas": [],
+ "trocas": [
+  {
+   "escrito": "Skylink",
+   "falado": "Escailink"
+  },
+  {
+   "escrito": "WhatsApp",
+   "falado": "Uatsáp"
+  }
+ ],
  "blocos": [
   {
    "id": "gancho",
-   "tom": "",
-   "fala": "",
-   "tela": []
+   "tom": "calm, confident, slightly provocative",
+   "fala": "Vai pendurar alguém na fachada só para olhar?",
+   "tela": [
+    "INSPEÇÃO"
+   ],
+   "imagem": "9"
+  },
+  {
+   "id": "oque",
+   "tom": "calm, assured",
+   "fala": "A Skylink inspeciona fachadas e telhados de perto, com todo mundo no chão.",
+   "tela": [
+    "Fachadas e telhados",
+    "Todo mundo no chão"
+   ],
+   "imagem": "8"
+  },
+  {
+   "id": "como",
+   "tom": "clear, steady",
+   "fala": "Um voo mostra o estado do telhado e cada detalhe da fachada, em foto e vídeo.",
+   "tela": [
+    "O estado real, em imagem"
+   ],
+   "imagem": "11, 14"
+  },
+  {
+   "id": "prova",
+   "tom": "low, assured",
+   "fala": "Com pilotos certificados e equipamentos homologados, no Rio de Janeiro.",
+   "tela": [
+    "Pilotos certificados",
+    "Equipamentos homologados"
+   ],
+   "imagem": "1"
+  },
+  {
+   "id": "acao",
+   "tom": "warm, direct",
+   "fala": "Peça o seu orçamento pelo WhatsApp. Skylink: visto do alto.",
+   "tela": [
+    "Visto do alto",
+    "Pedir orçamento",
+    "skylinkimagens.com.br"
+   ],
+   "imagem": "logotipo"
   }
- ],
- "historico": []
+ ]
 }
