@@ -7,14 +7,25 @@
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "renderizado",
  "criado": "2026-12-29",
  "formato": "9:16",
  "perfil": "",
  "lei": null,
  "fontes": [],
- "voz": {},
- "entregas": [],
+ "voz": {
+  "pt": "2 · Beto"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "video": "Inspeção",
+   "duracao": "25,6 s",
+   "voz": "2 · Beto",
+   "rodizio": true,
+   "data": "2026-12-29"
+  }
+ ],
  "site": "https://www.skylinkimagens.com.br",
  "ficha": {
   "1 o que faz": "Mapeamento, fotos e vídeos com drone para imóveis, obras, inspeções e eventos no Rio de Janeiro.",
@@ -29,7 +40,8 @@
  },
  "notas": [
   "O leitor de site pegou só o texto (site em página única, imagens carregadas por script); as 19 imagens foram baixadas com o navegador. Folha numerada em fonte/folha.jpg.",
-  "29/12: João declarou ter autorização para citar terceiros; entram o letreiro da PRIO (inspeção para a ITS) e a foto 16."
+  "29/12: João declarou ter autorização para citar terceiros; entram o letreiro da PRIO (inspeção para a ITS) e a foto 16.",
+  "Montagem: pt/cenas.js. Na cópia de trabalho do index.html: botão azul, endereço em minúsculas, rótulo longo em fonte menor. Logotipo do site tem fundo preto; virou PNG com transparência. Fonte da marca (Mona Sans) não foi usada: ficou a Montserrat do template."
  ],
  "angulo": "2 · Inspeção: síndico, administradora, dono de prédio · fachada e telhado sem ninguém pendurado",
  "angulos_guardados": [

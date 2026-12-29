@@ -1,7 +1,7 @@
 {
  "titulo": "Skylink — Criativo · Inspeção",
  "idioma": "pt",
- "estado": "rascunho",
+ "estado": "aprovado",
  "trocas": [
   {
    "escrito": "Skylink",
@@ -90,5 +90,8 @@
    "para": "Pilotos certificados · equipamentos homologados"
   }
  ],
- "aprovacao": null
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-12-29"
+ }
 }
