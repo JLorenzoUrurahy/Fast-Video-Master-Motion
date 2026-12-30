@@ -7,7 +7,7 @@
  "idiomas": [
   "pt"
  ],
- "estado": "roteiro",
+ "estado": "renderizado",
  "criado": "2026-12-30",
  "formato": "9:16",
  "perfil": "joao",
@@ -17,6 +17,20 @@
   "grupo": "técnica"
  },
  "fontes": [],
- "voz": {},
- "entregas": []
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "video": "Cargueiro russo em Brasília",
+   "duracao": "82,6 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-12-30"
+  }
+ ],
+ "notas": [
+  "Montagem (Motion · checagem, zero créditos): pt/index.html + pt/cenas.js + pt/mundo.js (mapa gerado com world-atlas e d3-geo); legenda com palavras.json e trocas.json, margem 380."
+ ]
 }

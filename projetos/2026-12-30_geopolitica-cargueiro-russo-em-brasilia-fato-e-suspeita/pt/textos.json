@@ -1,8 +1,11 @@
 {
  "titulo": "geopolitica — Cargueiro russo em Brasília: fato e suspeita",
  "idioma": "pt",
- "estado": "rascunho",
- "aprovacao": null,
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-30"
+ },
  "trocas": [
   {
    "escrito": "Ilyushin IL-76",

@@ -22,5 +22,6 @@ Gerado por `python3 nucleo/projeto.py registro` a partir de `projetos/*/projeto.
 | 16 | 2026-12-24 | COANT | Retrospectiva 2026 | Motion Stories · arte pronta | — | pt | 78 s | 3 · Vagner |
 | 17 | 2026-12-28 | Geopolítica | EUA atacam Cuba por causa de drones | Histórias com Mapas | 5 | pt | 72,5 s | 1 · Lendário |
 | 18 | 2026-12-29 | Skylink | Criativo do site | Criativos Comerciais | — | pt | 25,6 s | 2 · Beto |
+| 19 | 2026-12-30 | geopolitica | Cargueiro russo em Brasília: fato e suspeita | Motion Stories · checagem | 10 | pt | 82,6 s | 3 · Vagner |
 
-Vídeos no rodízio de vozes: 17. Última voz do rodízio: **2 · Beto**.
+Vídeos no rodízio de vozes: 18. Última voz do rodízio: **3 · Vagner**.
