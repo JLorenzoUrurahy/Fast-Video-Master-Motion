@@ -1,0 +1,195 @@
+{
+ "titulo": "geopolitica — Cargueiro russo em Brasília: fato e suspeita",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "aprovacao": {
+  "modo": "integra",
+  "data": "2026-12-30"
+ },
+ "trocas": [
+  {
+   "escrito": "Ilyushin IL-76",
+   "falado": "Iliúchin IL setenta e seis"
+  },
+  {
+   "escrito": "10 de agosto de 2025",
+   "falado": "dez de agosto de dois mil e vinte e cinco"
+  },
+  {
+   "escrito": "2023",
+   "falado": "dois mil e vinte e três"
+  },
+  {
+   "escrito": "Aviacon Zitotrans",
+   "falado": "Aviacôn Zitotrâns"
+  },
+  {
+   "escrito": "Defense News",
+   "falado": "Difêns Nius"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "grave, intrigued",
+   "fala": "Os drones destruídos em Cuba podem ter passado por Brasília. É o que estão dizendo. Eu separei o fato da suspeita.",
+   "tela": [
+    "PASSARAM POR BRASÍLIA?",
+    "FATO × SUSPEITA"
+   ]
+  },
+  {
+   "id": "pouso",
+   "tom": "sober, reporting",
+   "fala": "Fato: em 10 de agosto de 2025, um cargueiro russo Ilyushin IL-76 pousou na Base Aérea de Brasília. Ficou três dias.",
+   "tela": [
+    "FATO",
+    "BASE AÉREA DE BRASÍLIA · 10 A 13/8/2025"
+   ]
+  },
+  {
+   "id": "sancao",
+   "tom": "firm",
+   "fala": "Fato: a empresa que opera o avião é a Aviacon Zitotrans. Ela está sancionada pelos Estados Unidos desde 2023, por transportar material bélico.",
+   "tela": [
+    "FATO",
+    "SANCIONADA PELOS EUA DESDE 2023"
+   ]
+  },
+  {
+   "id": "rota",
+   "tom": "steady, building",
+   "fala": "Fato: de Brasília, ele passou por Bolívia, Colômbia, Venezuela e México. Destino final: Havana.",
+   "tela": [
+    "FATO",
+    "BRASÍLIA → HAVANA"
+   ]
+  },
+  {
+   "id": "aeronautica",
+   "tom": "measured",
+   "fala": "Segundo a Revista Oeste, a Aeronáutica respondeu, pela Lei de Acesso à Informação, que o pouso foi autorizado como missão diplomática. O pedido veio da Embaixada da Rússia.",
+   "tela": [
+    "SEGUNDO A REVISTA OESTE",
+    "“MISSÃO DIPLOMÁTICA”"
+   ]
+  },
+  {
+   "id": "carga",
+   "tom": "pointed",
+   "fala": "A bordo, doze tripulantes e quatro passageiros. A carga, a Aeronáutica não informou.",
+   "tela": [
+    "12 TRIPULANTES · 4 PASSAGEIROS",
+    "CARGA: NÃO INFORMADA"
+   ]
+  },
+  {
+   "id": "suspeita",
+   "tom": "lower, serious",
+   "fala": "Agora, a suspeita. Ela vem de fontes ouvidas pelo jornalista David Ágape, do site A Investigação. Segundo elas, parte dos drones destruídos em Havana pode ter viajado nesse voo.",
+   "tela": [
+    "SUSPEITA",
+    "SEGUNDO FONTES · A INVESTIGAÇÃO"
+   ]
+  },
+  {
+   "id": "ressalva",
+   "tom": "clear, honest",
+   "fala": "Não há confirmação oficial. Ninguém provou o que havia a bordo. Mas, segundo o Defense News, o mesmo avião voltou a Cuba mais duas vezes.",
+   "tela": [
+    "SEM CONFIRMAÇÃO OFICIAL",
+    "MAIS 2 VIAGENS A CUBA · DEFENSE NEWS"
+   ]
+  },
+  {
+   "id": "fecho",
+   "tom": "firm, direct",
+   "fala": "Um avião sancionado, três dias numa base militar brasileira e uma carga que ninguém revela. Suspeita não é prova. Mas o Brasil precisa responder: o que esse avião levava?",
+   "tela": [
+    "SUSPEITA NÃO É PROVA",
+    "O QUE ESSE AVIÃO LEVAVA?"
+   ]
+  }
+ ],
+ "historico": [],
+ "roteirizador": {
+  "fonte": [
+   {
+    "tipo": "print",
+    "ref": "post de terceiro enviado pelo João em 30/12 (fonte/post-referencia-1..5.jpg): só assunto, texto e mapas não foram usados"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://aeroin.net/aviao-russo-ilyushin-il-76-sancionado-pelos-eua-pousa-em-brasilia-apos-voo-de-moscou/"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://aeroin.net/apos-deixar-brasilia-e-passar-pela-bolivia-e-colombia-aviao-russo-il-76-pousa-na-venezuela/"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.defensenews.com/global/the-americas/2025/11/04/after-caracas-stop-mysterious-russian-plane-flew-to-cuba-nicaragua/"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.defensenews.com/global/the-americas/2026/02/02/russian-cargo-plane-arrives-in-cuba-echoing-frantic-caracas-buildup/"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://www.band.com.br/nacional/brasil/brasil-e-citado-em-rota-de-drones-destruidos-pelos-eua-em-cuba"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://diariodopoder.com.br/brasil-e-regioes/ttc-brasil/drones-militares-destruidos-por-trump-em-cuba-podem-ter-passado-por-brasilia-em-aviao-cargueiro-russo"
+   },
+   {
+    "tipo": "link",
+    "ref": "https://en.wikipedia.org/wiki/Aviacon_Zitotrans"
+   }
+  ],
+  "perfil": "joao",
+  "lei": {
+   "n": 10,
+   "porque": "o ritmo pede técnica, e a história pede separar o fato da suspeita na frente do público"
+  },
+  "ideia": "Um cargueiro russo sancionado ficou três dias em Brasília a caminho de Havana; a suspeita de que levava os drones circula sem prova.",
+  "promessa": "o que é fato e o que é suspeita",
+  "laco": "a pergunta do gancho volta no fecho: o que esse avião levava?",
+  "tom": "sóbrio, firme",
+  "fatos": {
+   "confirmado": [
+    "pouso em Brasília 10 a 13/8/2025",
+    "rota",
+    "sanção desde 2023",
+    "viagens de out/2025 e fev/2026"
+   ],
+   "atribuido": [
+    "missão diplomática, 12 tripulantes e 4 passageiros (Revista Oeste, via LAI; resposta não localizada em fonte direta)",
+    "drones a bordo (fontes de A Investigação)"
+   ]
+  }
+ },
+ "notas": [
+  "30/12: João pediu Motion e que as informações não confirmadas entrem no vídeo com atribuição (segundo fontes, segundo a revista), sem dar como certas."
+ ],
+ "ganchos": [
+  {
+   "tipo": "pergunta",
+   "fala": "Os drones destruídos em Cuba podem ter passado por Brasília. É o que estão dizendo. Eu separei o fato da suspeita.",
+   "tela": "PASSARAM POR BRASÍLIA?",
+   "porque": "diz o burburinho e promete a separação entre fato e suspeita"
+  },
+  {
+   "tipo": "número",
+   "fala": "Três dias. Foi o tempo que um cargueiro russo sancionado ficou parado numa base militar de Brasília.",
+   "tela": "3 DIAS EM BRASÍLIA",
+   "porque": "abre só pelo que é fato"
+  },
+  {
+   "tipo": "cena",
+   "fala": "Um avião russo pousa em Brasília, some por três dias e reaparece em Havana.",
+   "tela": "DE BRASÍLIA A HAVANA",
+   "porque": "abre pela imagem da rota"
+  }
+ ]
+}

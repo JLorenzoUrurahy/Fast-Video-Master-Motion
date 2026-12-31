@@ -1,0 +1,16 @@
+{
+ "titulo": "Drones — Drone alimentado por laser (SolaNika)",
+ "idioma": "pt",
+ "estado": "rascunho",
+ "aprovacao": null,
+ "trocas": [],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "",
+   "fala": "",
+   "tela": []
+  }
+ ],
+ "historico": []
+}

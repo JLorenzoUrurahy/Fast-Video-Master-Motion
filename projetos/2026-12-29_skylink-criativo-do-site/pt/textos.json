@@ -1,0 +1,97 @@
+{
+ "titulo": "Skylink — Criativo · Inspeção",
+ "idioma": "pt",
+ "estado": "aprovado",
+ "trocas": [
+  {
+   "escrito": "Skylink",
+   "falado": "Escailink"
+  },
+  {
+   "escrito": "WhatsApp",
+   "falado": "Uatsáp"
+  },
+  {
+   "escrito": "PRIO",
+   "falado": "Prio"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "gancho",
+   "tom": "calm, confident, slightly provocative",
+   "fala": "Vai pendurar alguém na fachada só para olhar?",
+   "tela": [
+    "INSPEÇÃO"
+   ],
+   "imagem": "9"
+  },
+  {
+   "id": "oque",
+   "tom": "calm, assured",
+   "fala": "A Skylink inspeciona fachadas e telhados de perto, com todo mundo no chão.",
+   "tela": [
+    "Fachadas e telhados",
+    "Todo mundo no chão"
+   ],
+   "imagem": "8"
+  },
+  {
+   "id": "como",
+   "tom": "clear, steady",
+   "fala": "Um voo mostra o estado do telhado e cada detalhe da fachada, em foto e vídeo.",
+   "tela": [
+    "O estado real, em imagem"
+   ],
+   "imagem": "11, 14"
+  },
+  {
+   "id": "prova",
+   "tom": "low, assured",
+   "fala": "Foi assim a inspeção do letreiro da PRIO: pilotos certificados e equipamentos homologados.",
+   "tela": [
+    "Letreiro da PRIO · inspeção para a ITS",
+    "Pilotos certificados · equipamentos homologados"
+   ],
+   "imagem": "16"
+  },
+  {
+   "id": "acao",
+   "tom": "warm, direct",
+   "fala": "Peça o seu orçamento pelo WhatsApp. Skylink: visto do alto.",
+   "tela": [
+    "Visto do alto",
+    "Pedir orçamento",
+    "skylinkimagens.com.br"
+   ],
+   "imagem": "logotipo"
+  }
+ ],
+ "historico": [
+  {
+   "data": "2026-12-29",
+   "bloco": "prova",
+   "campo": "fala",
+   "de": "Com pilotos certificados e equipamentos homologados, no Rio de Janeiro.",
+   "para": "Foi assim a inspeção do letreiro da PRIO: pilotos certificados e equipamentos homologados."
+  },
+  {
+   "data": "2026-12-29",
+   "bloco": "prova",
+   "campo": "tela.1",
+   "de": "Pilotos certificados",
+   "para": "Letreiro da PRIO · inspeção para a ITS"
+  },
+  {
+   "data": "2026-12-29",
+   "bloco": "prova",
+   "campo": "tela.2",
+   "de": "Equipamentos homologados",
+   "para": "Pilotos certificados · equipamentos homologados"
+  }
+ ],
+ "aprovacao": {
+  "modo": "editado",
+  "data": "2026-12-29"
+ }
+}

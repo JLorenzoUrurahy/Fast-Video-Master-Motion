@@ -1,0 +1,36 @@
+{
+ "id": "2026-12-30_geopolitica-cargueiro-russo-em-brasilia-fato-e-suspeita",
+ "titulo": "Cargueiro russo em Brasília: fato e suspeita",
+ "tipo": "motion",
+ "modo": "checagem",
+ "assunto": "geopolitica",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-12-30",
+ "formato": "9:16",
+ "perfil": "joao",
+ "lei": {
+  "n": 10,
+  "nome": "Clareza cirúrgica",
+  "grupo": "técnica"
+ },
+ "fontes": [],
+ "voz": {
+  "pt": "3 · Vagner"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "video": "Cargueiro russo em Brasília",
+   "duracao": "82,6 s",
+   "voz": "3 · Vagner",
+   "rodizio": true,
+   "data": "2026-12-30"
+  }
+ ],
+ "notas": [
+  "Montagem (Motion · checagem, zero créditos): pt/index.html + pt/cenas.js + pt/mundo.js (mapa gerado com world-atlas e d3-geo); legenda com palavras.json e trocas.json, margem 380."
+ ]
+}

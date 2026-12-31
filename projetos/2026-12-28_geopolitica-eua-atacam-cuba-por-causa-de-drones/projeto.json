@@ -1,0 +1,37 @@
+{
+ "id": "2026-12-28_geopolitica-eua-atacam-cuba-por-causa-de-drones",
+ "titulo": "EUA atacam Cuba por causa de drones",
+ "tipo": "mapa",
+ "modo": "",
+ "assunto": "Geopolítica",
+ "idiomas": [
+  "pt"
+ ],
+ "estado": "entregue",
+ "criado": "2026-12-28",
+ "formato": "9:16",
+ "perfil": "",
+ "lei": {
+  "n": 5,
+  "nome": "Chave de mentalidade",
+  "grupo": "tensão"
+ },
+ "fontes": [],
+ "voz": {
+  "pt": "1 · Lendário"
+ },
+ "entregas": [
+  {
+   "idioma": "pt",
+   "duracao": "72,5 s",
+   "voz": "1 · Lendário",
+   "rodizio": true,
+   "data": "2026-12-28"
+  }
+ ],
+ "notas": [
+  "Posição editorial definida pelo João: firme, pró-EUA. Arsenal atribuído ao Pentágono; comemoração atribuída aos exilados em Miami (em Havana os relatos são de medo e raiva).",
+  "Mídias de terceiros usadas com autorização declarada pelo João e crédito na tela: vídeo da Veja (explosões), vídeo de Jaime Guerrero (Miami), foto de Ramón Espinosa/AP. Fotos do governo dos EUA em fonte/.",
+  "Montagem: pt/cenas.html (index do mapa com cartões de foto e vídeo), pt/prep.js e pt/render.js adaptados; vídeos viram quadros em build/v/ (exp: 4,5 s a 9,7 s, recorte do topo; miami: 1 s a 10 s, recorte do topo)."
+ ]
+}
